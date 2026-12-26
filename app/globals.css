@@ -82,6 +82,11 @@ textarea:focus {background:var(--paper)}
 .options button {width:100%;justify-content:flex-start;padding-inline:var(--m)}
 .controls small {font-size:var(--tiny)}
 .manual>summary {color:var(--accent);margin-bottom:var(--s)}
+.install {padding:var(--l) var(--pad);display:grid;gap:var(--m)}
+.install p,.install ol {font-size:var(--sm)}
+.install ol {margin:0;padding-left:var(--gap)}
+.download {display:flex;align-items:center;justify-content:center;gap:var(--s);min-height:var(--big);border-radius:var(--r);background:var(--accent);color:var(--paper);font-weight:600;text-decoration:none}
+.download:hover {background:var(--hover)}
 .teams {padding:var(--m) var(--l);display:grid;gap:var(--s)}
 .teams .row {flex-wrap:wrap}
 .feed,.agenda,.month,.changes {overflow:hidden;min-width:0}

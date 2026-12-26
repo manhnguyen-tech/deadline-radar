@@ -1,4 +1,5 @@
 if (["http://127.0.0.1:3030/"].includes(location.href) && window===top) {
+  document.documentElement.dataset.radarExtension="1";
   let channel;
   const target=()=>["http://127.0.0.1:3030/"].includes(location.href) && document.getElementById("radar-teams");
   chrome.runtime.onMessage.addListener((data,sender,reply)=>{

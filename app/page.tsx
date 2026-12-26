@@ -16,6 +16,7 @@ import { Profile } from "../components/Profile";
 import { Overview } from "../components/Overview";
 import { DeadlineList } from "../components/DeadlineList";
 import { NoticeInput } from "../components/NoticeInput";
+import { ExtensionPrompt } from "../components/ExtensionPrompt";
 import { ReviewPanel } from "../components/ReviewPanel";
 
 export default function Page() {
@@ -190,6 +191,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     <main>
       <Overview sources={sources} feed={feed} total={items.length} read={read} accepted={accepted}/>
       <div className="inbox">
+        {!demo && <ExtensionPrompt/>}
         {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
         {profile && <div id="radar-teams" data-profile={imports.key} data-exams={!demo} ref={imports.ref}>
           <LiveStatus imports={imports} feed={feed} />
