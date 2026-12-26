@@ -10,11 +10,11 @@ Một tin đổi hạn có thể trôi giữa hàng loạt tin nhắn nhóm. B�
 
 ## 2. Người dùng mục tiêu
 
-Nhóm tập trung vào sinh viên Đồ án 2 của Khoa Toán - Tin, Đại học Bách khoa Hà Nội (HUST), muốn tắt thông báo nhóm lớp mà vẫn theo dõi được hạn đăng ký và nộp báo cáo.
+Deadline Radar dành cho sinh viên Đại học Bách khoa Hà Nội (HUST) ở mọi ngành và khóa học, giúp họ theo dõi hạn đăng ký, nộp bài và các thay đổi của từng lớp dù đã tắt thông báo nhóm.
 
 ## 3. Vì sao dễ lỡ hạn?
 
-Sinh viên Đồ án 2 phải đăng ký nguyện vọng trước 15:00 ngày 10/01/2027. Nếu nhầm với hạn giảng viên duyệt lúc 15:00 ngày 12/01/2027, sinh viên sẽ trễ hai ngày.
+Cùng một học phần có thể có nhiều lớp với hạn nộp khác nhau. Nếu chỉ một lớp được gia hạn, sinh viên lớp khác có thể đọc nhầm tin, nghĩ mình còn thời gian và nộp bài muộn.
 
 ## 4. Giải pháp đề xuất
 
@@ -24,7 +24,7 @@ Với Deadline Radar, sinh viên có thể yên tâm tắt thông báo nhóm mà
 
 **Tổng hợp các hạn cần duyệt vào một bản tin theo lớp.** Radar tách tin ngoài lề sang một bảng riêng để sinh viên có thể xem lại. Bản tin chính chỉ hiện việc liên quan, kèm câu gốc và nguồn. Radar đối chiếu từng hạn với lịch để sinh viên so sánh hạn cũ và mới trước khi duyệt gia hạn. Tin khác lớp hoặc mâu thuẫn không làm đổi lịch.
 
-## 6. Trước và sau khi dùng Deadline Radar
+## 6. Trước và sau · Ví dụ đăng ký Đồ án 2
 
 **Trước · Tự đối chiếu 3 mốc**
 Sinh viên đọc lại thông báo để tách hạn đăng ký (10/01), hạn giảng viên duyệt (12/01) và hạn đăng ký thực tập (25/03).
