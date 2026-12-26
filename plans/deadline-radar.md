@@ -124,7 +124,8 @@ Sau từng phần đã kiểm tra, cập nhật thực trạng và đánh dấu 
 
 ### Bằng chứng triển khai ngày 26/12
 
-- [x] Bước 09:15–10:45 hoàn thành phần ứng dụng mẫu ở commit `f8e2ba3`. PDF CP1 một trang A4. Chưa xác minh biểu mẫu và người có quyền push. Không coi hồ sơ cục bộ là đã nộp.
+- [x] Bước 09:15–10:45 hoàn thành phần ứng dụng mẫu ở commit `f8e2ba3`. PDF CP1 một trang A4. Chưa xác minh người có quyền push.
+- [x] Đã đối chiếu [biểu mẫu CP1](https://docs.google.com/forms/d/e/1FAIpQLSfLSXAfZhQqkrA4RvYq8eUqFEWzJ0HznH1V7eG9YY443rpFMA/viewform) với bản PDF một trang và soạn đủ bảy câu trả lời. Ví dụ FAMI có 3 mốc và 1 hạn cần duyệt, chưa đo thời gian. Tệp trả lời có email chỉ lưu cục bộ, ngoài Git. Chưa xác nhận nộp CP1.
 - [x] Bước 10:45–12:15 hoàn thành sớm phần xử lý tại máy. Không thấy biến GEMINI_API_KEY hoặc .env.local khi kiểm tra. Mẫu đăng ký rút gọn theo FAMI, chỉ dùng khi chọn đúng ví dụ. Câu tự nhập theo cấu trúc ở [README](../README.md), một việc mỗi lần, mặc định kỳ đang chọn. Không có Route Handler hay kết nối AI ở nhánh này.
 - [x] Đã làm sớm phần tách hồ sơ mẫu, sửa ngày và nơi thực hiện của bước 12:30–13:00. Ngày 26/12 lúc 09:27, bản sản xuất ở 127.0.0.1:3000 build đạt, 7/7 kiểm thử logic và 10/10 lượt kiểm thử Chrome đạt. Mỗi cỡ 390×844 và 1366×768 chạy 5 kịch bản gồm luồng mẫu, tin mới ngoại tuyến sau khi tải trang, lỗi ghi, xung đột hai tab và đổi hồ sơ khi đang xử lý. Thử Esc, Enter, trả focus và giảm chuyển động. Đây là kiểm thử phần mềm, không phải phép đo người dùng.
 - [ ] Kiểm tra lại khóa lúc 10:45 theo lịch. Chưa thử API, timeout hoặc đầu ra Gemini sai cấu trúc. Chưa đo trước/sau, diễn tập HDMI, làm slide CP3 hoặc xác minh nộp. Tiếp tục theo các mốc còn mở.

@@ -1,48 +1,43 @@
 # Deadline Radar
 
-MINIHACK 2026     /     SYNAPSE 7  
-CP1     /     ĐỀ XUẤT Ý TƯỞNG
+MiniHack 2026 · CP1 · Đội Damn · HUST
 
 **Hạn nào áp dụng cho mình?**
 
 ## 1. Vấn đề
 
-Một thông báo có thể ghi cả hạn sinh viên đăng ký lẫn hạn giảng viên duyệt. Khi có tin gia hạn riêng cho một lớp, sinh viên phải đọc lại các thông báo để tìm đúng hạn của mình.
+Một thông báo của khoa có thể gộp hạn đăng ký, hạn duyệt và hạn của học phần khác. Mỗi lần có tin mới, sinh viên lại phải tìm đúng dòng, kiểm tra lớp rồi chép hạn vào lịch.
 
-## 2. Sinh viên mục tiêu
+## 2. Người dùng mục tiêu
 
-Ứng dụng dành cho sinh viên Đại học Bách khoa Hà Nội (HUST) học nhiều lớp cùng kỳ. Nhóm tập trung trước vào sinh viên Khoa Toán - Tin đang đăng ký Đồ án 2.
+Nhóm tập trung vào sinh viên Khoa Toán - Tin, Đại học Bách khoa Hà Nội (HUST), đang học Đồ án 2 và cần đăng ký nguyện vọng giảng viên hướng dẫn trên eHUST.
 
-**Ví dụ từ thông báo FAMI kỳ 2026.2**
+## 3. Vì sao dễ lỡ hạn?
 
-- **15:00 ngày 10/01/2027** Hạn sinh viên Đồ án 2 đăng ký nguyện vọng giảng viên hướng dẫn trên eHUST.
-- **15:00 ngày 12/01/2027** Hạn giảng viên duyệt nguyện vọng. Ứng dụng loại mốc này khỏi lịch sinh viên.
+Cả hai mốc của Đồ án 2 đều rơi vào 15 giờ. Nếu đợi đến 15:00 ngày 12/01/2027 để đăng ký, sinh viên sẽ trễ hai ngày vì đó là hạn giảng viên duyệt. Hạn của sinh viên là 15:00 ngày 10/01/2027.
 
-## 3. Giải pháp
+## 4. Giải pháp đề xuất
 
-Sinh viên nhập khóa, khoa, học phần và mã lớp một lần. Sau đó, họ dán thông báo từ eHUST, FAMI Số hóa, LMS, Teams, Outlook hoặc Zalo. Ứng dụng hiển thị việc cần làm, hạn áp dụng, nơi thực hiện và câu gốc để sinh viên kiểm tra.
+Sinh viên khai báo học phần và mã lớp một lần, sau đó dán thông báo theo mẫu. Deadline Radar hiển thị việc cần làm, nơi thực hiện và thời hạn ngay cạnh câu gốc để sinh viên kiểm tra.
 
-## 4. Tính năng cốt lõi
+## 5. Tính năng cốt lõi
 
-Deadline Radar đối chiếu thông báo mới với hạn đã lưu theo từng công việc và mã lớp. Nếu chỉ một lớp được gia hạn, sinh viên lớp đó thấy hạn cũ và hạn mới cạnh nhau. Các lớp khác giữ nguyên lịch. Nếu hai nguồn mâu thuẫn, ứng dụng giữ hạn cũ và yêu cầu xác minh.
+**Lưu đúng hạn cho lớp của mình.** Ứng dụng lọc theo vai trò, học phần và mã lớp rồi so với lịch hiện có. Khi lớp được gia hạn, sinh viên xem hạn cũ và mới cạnh nhau, sau đó xác nhận để cập nhật. Nếu tin khác lớp hoặc hai hạn mâu thuẫn, lịch giữ nguyên.
 
-## 5. Công nghệ dự kiến
+## 6. Trước và sau khi dùng Deadline Radar
 
-Nhóm xây dựng một trang web bằng Next.js và TypeScript. Trình duyệt lưu hồ sơ và các hạn đã duyệt. Việc dùng văn bản dán vào giúp nhóm tránh phụ thuộc vào quyền truy cập hệ thống trường.
+**Trước · Tự đối chiếu 3 mốc**
+Sinh viên phải phân biệt hạn đăng ký (10/01), hạn giảng viên duyệt (12/01) và hạn đăng ký thực tập (25/03).
 
-## 6. Cách dùng AI
+**Sau · Chỉ duyệt 1 hạn**
+Sinh viên Đồ án 2 kiểm tra câu gốc rồi lưu hạn đăng ký nguyện vọng trên eHUST trước 15:00 ngày 10/01/2027.
 
-Nhóm dự kiến dùng Gemini API để trích xuất việc cần làm, đối tượng, hạn, nơi thực hiện và câu gốc. Ứng dụng kiểm tra mã lớp, gắn nhãn AI cho từng đề xuất và cho phép sinh viên sửa hoặc bỏ qua. Chỉ những thay đổi đã xác nhận mới được lưu.
+So sánh trên cùng ví dụ FAMI kỳ 2026.2, với các mốc đã trích sẵn. Nhóm chưa đo thời gian tiết kiệm.
 
-## 7. Nguồn dữ liệu
+## 7. Công nghệ, AI và nguồn dữ liệu
 
-Nhóm dùng thông báo công khai của HUST và hội thoại tự tạo, không dùng dữ liệu cá nhân thật hay huấn luyện mô hình riêng. Với cùng một bộ thông báo, nhóm sẽ đo thời gian tìm đúng hạn và số lần chọn nhầm lớp khi đọc thủ công và khi dùng ứng dụng.
+Website dùng Next.js, React và TypeScript. Trình duyệt lưu hồ sơ và lịch, xử lý tin theo quy tắc. Nhóm dùng thông báo công khai của FAMI, còn hồ sơ, mã lớp và tin gia hạn do nhóm tự tạo.
 
-## Kế hoạch trong 7 giờ
+Codex hỗ trợ phát triển. Gemini chưa tích hợp. Nhóm dự kiến dùng Gemini để trích hạn từ văn bản tự do, gắn nhãn AI và chỉ lưu khi sinh viên duyệt.
 
-- **08:30 - 10:00** Chốt tình huống và nộp đề xuất CP1.
-- **10:00 - 12:30** Hoàn thiện luồng chính và nộp sơ đồ CP2.
-- **12:30 - 14:06** Kiểm thử gia hạn riêng, tin trùng và sai mã lớp.
-- **14:06 - 15:30** Sửa lỗi, tập demo và kiểm tra bản nộp CP3.
-
-Nguồn [Thông báo đăng ký đồ án và thực tập kỳ 2026.2 của Khoa Toán - Tin, HUST](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/)
+Nguồn [Khoa Toán - Tin, HUST · Thông báo đăng ký đồ án và thực tập kỳ 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/)

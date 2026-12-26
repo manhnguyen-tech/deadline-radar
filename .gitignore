@@ -6,3 +6,4 @@ out/
 next-env.d.ts
 *.log
 .checks/
+output/pdf/CP1-tra-loi-rieng.txt
