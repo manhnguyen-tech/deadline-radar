@@ -42,6 +42,12 @@ npm run build
 npm start -- --port 3030
 ```
 
+Gemini là tùy chọn. Để bật, sao chép [.env.example](.env.example) thành `.env.local`, điền `GEMINI_API_KEY` rồi khởi động lại máy chủ. Không đưa tệp chứa khóa lên Git.
+
+```sh
+cp .env.example .env.local
+```
+
 Mở một tab [Deadline Radar trên máy](http://127.0.0.1:3030/) và [thử ba tin mẫu](#thử-luồng-mẫu). Đây là bản chạy cục bộ. Đội chưa công bố đường dẫn triển khai trực tuyến.
 
 Để phát triển, chạy `npm run dev -- --port 3030` sau `npm ci`. Dừng máy chủ cũ trước khi chuyển chế độ. [Tiện ích Chrome](#thử-teams-web-trên-chrome) chỉ kết nối với đúng địa chỉ trên.
@@ -51,21 +57,22 @@ Mở một tab [Deadline Radar trên máy](http://127.0.0.1:3030/) và [thử ba
 | Thành phần | Công nghệ và cách dùng |
 |---|---|
 | Frontend | Next.js, React và TypeScript hiển thị bản tin, bảng duyệt và lịch tháng. |
-| Backend và hosting | Máy chủ Next.js chạy trên máy trình diễn. Trình duyệt [đọc tin](lib/extract.ts) và [đối chiếu hạn](lib/match.ts) theo quy tắc. |
+| Backend và hosting | Máy chủ Next.js chạy trên máy trình diễn. Trình duyệt [đọc tin](lib/extract.ts) và [đối chiếu hạn](lib/match.ts) theo quy tắc. Khi người dùng chọn Gemini, [route API](app/api/extract/route.ts) trên máy chủ gọi Gemini và giữ khóa ở phía máy chủ. |
 | Database | [localStorage](lib/storage.ts) lưu hồ sơ và lịch trên trình duyệt. Không có cơ sở dữ liệu từ xa. |
-| Công nghệ Google | [Tiện ích Google Chrome Manifest V3](extension/manifest.json) dùng `activeTab` và `scripting` để nhập tin từ tab người dùng chọn. |
+| Công nghệ Google | [Tiện ích Google Chrome Manifest V3](extension/manifest.json) dùng `activeTab` và `scripting` để nhập tin từ tab người dùng chọn. [Gemini API](https://ai.google.dev/gemini-api/docs) với mô hình `gemini-3.1-flash-lite` trích tên môn và việc cần nộp khi người dùng chọn. |
 
-## AI Usage
+## AI Usage (MANDATORY)
 
 | Tool | Used for |
 |---|---|
 | OpenAI Codex | Hỗ trợ lập kế hoạch, xây dựng giao diện, viết bộ lọc theo lớp, xử lý hạn trùng và xung đột, duyệt từng mục, nhận hàng loạt và hoàn tác. |
 | OpenAI Codex | Hỗ trợ viết tiện ích cho Teams, Messenger, Outlook và các cổng trường, nhập lịch thi FAMI, tự mở nguồn đã lưu, theo dõi nhiều tab, tạo dữ liệu mẫu, kiểm thử trên Chrome, sửa lỗi và soạn tài liệu CP3. |
+| Claude Code | Rà soát README theo mẫu của ban tổ chức, bổ sung hướng dẫn cấu hình Gemini và tệp `.env.example`. |
 | UI/UX Pro Max (bộ hướng dẫn dùng với Codex) | Hỗ trợ thiết kế và rà soát bố cục bản tin, bảng duyệt và lịch trên điện thoại và máy tính. |
 
-**AI trong sản phẩm.** Mặc định Radar dùng quy tắc trên trình duyệt. Codex hỗ trợ tích hợp và kiểm thử [Gemini API](https://ai.google.dev/gemini-api/docs) qua [máy chủ Next.js](app/api/extract/route.ts). Đặt `GEMINI_API_KEY` trong `.env.local` rồi khởi động lại máy chủ. Dán một dòng tối đa 500 ký tự có tên môn, mã lớp 4–7 chữ số, một ngày và một giờ cụ thể. Tích ô gửi Gemini rồi bấm **Phân tích**. Với lớp mẫu 162345, thử “Lớp 162345 môn Đồ án 2 nộp Bài tập số 5 trước 09:30 ngày 19/02/2027.” Gemini 3.1 Flash-Lite trích tên môn và việc cần nộp. Radar kiểm tra hai cụm có trong tin và đọc mã lớp, ngày, giờ bằng quy tắc. Nếu thiếu khóa, lỗi, quá 8 giây hoặc kết quả không hợp lệ, Radar dùng bộ đọc cục bộ. Kết quả có nhãn Gemini AI cần được đối chiếu vì AI có thể chọn sai cụm từ. Người dùng xem câu gốc rồi duyệt từng mục hoặc bấm **Nhận các mục rõ ràng**. Mục thiếu căn cứ và xung đột không được ghi hàng loạt. Có thể hoàn tác lần ghi gần nhất trong phiên đang mở.
+**AI trong sản phẩm.** Mặc định Radar dùng quy tắc trên trình duyệt. Codex hỗ trợ tích hợp và kiểm thử [Gemini API](https://ai.google.dev/gemini-api/docs) qua [máy chủ Next.js](app/api/extract/route.ts). Cách đặt khóa nằm ở mục [How to Run](#how-to-run). Dán một dòng tối đa 500 ký tự có tên môn, mã lớp 4–7 chữ số, một ngày và một giờ cụ thể. Tích ô gửi Gemini rồi bấm **Phân tích**. Với lớp mẫu 162345, thử “Lớp 162345 môn Đồ án 2 nộp Bài tập số 5 trước 09:30 ngày 19/02/2027.” Gemini 3.1 Flash-Lite trích tên môn và việc cần nộp. Radar kiểm tra hai cụm có trong tin và đọc mã lớp, ngày, giờ bằng quy tắc. Nếu thiếu khóa, lỗi, quá 8 giây hoặc kết quả không hợp lệ, Radar dùng bộ đọc cục bộ. Kết quả có nhãn Gemini AI cần được đối chiếu vì AI có thể chọn sai cụm từ. Người dùng xem câu gốc rồi duyệt từng mục hoặc bấm **Nhận các mục rõ ràng**. Mục thiếu căn cứ và xung đột không được ghi hàng loạt. Có thể hoàn tác lần ghi gần nhất trong phiên đang mở.
 
-## Pre-existing Code & Templates
+## Pre-existing Code & Templates (MANDATORY)
 
 - [Next.js](https://nextjs.org/), [React và React DOM](https://react.dev/) cho trang và trạng thái giao diện. [TypeScript](https://www.typescriptlang.org/) và các gói @types cho kiểm tra kiểu.
 - [Lucide React](https://lucide.dev/) cho SVG và [Be Vietnam Pro qua Fontsource](https://fontsource.org/fonts/be-vietnam-pro) cho chữ cục bộ. [Playwright Test](https://playwright.dev/) cho kiểm thử trên Chrome.
@@ -194,8 +201,8 @@ Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ 
 ### Dữ liệu và kiểm tra
 
 - Bỏ thông tin cá nhân trước khi dán. Hồ sơ, hạn đã duyệt và câu dẫn được lưu tại localStorage theo địa chỉ trang. Với tin một dòng, câu dẫn có thể là cả dòng. Bản nháp chỉ ở bộ nhớ trang. Hai lớp mẫu có vùng lưu riêng. Đặt lại chỉ tác động đến lớp mẫu đang mở.
-- Sau khi mở ứng dụng, việc phân tích và duyệt không cần Internet. Để tải lại trang cần máy chủ cục bộ. Liên kết nguồn FAMI cần Internet.
-- `npm test` chạy kiểm thử logic. Mở bản chạy trên cổng 3030, đặt `$env:RADAR_URL='http://127.0.0.1:3030'` trong PowerShell rồi chạy `npx playwright test --grep-invert Gemini` với Chrome đã cài. Để kiểm tra riêng với Gemini thật, cấu hình khóa như mục AI Usage và chạy `npx playwright test gemini.spec.ts` khi có mạng. Nếu không đặt biến, bộ thử dùng cổng 3030.
+- Sau khi mở ứng dụng, việc phân tích theo quy tắc và duyệt không cần Internet. Lựa chọn Gemini cần Internet và khóa API. Để tải lại trang cần máy chủ cục bộ. Liên kết nguồn FAMI cần Internet.
+- `npm test` chạy kiểm thử logic. Mở bản chạy trên cổng 3030, đặt `$env:RADAR_URL='http://127.0.0.1:3030'` trong PowerShell rồi chạy `npx playwright test --grep-invert Gemini` với Chrome đã cài. Để kiểm tra riêng với Gemini thật, cấu hình khóa như mục How to Run và chạy `npx playwright test gemini.spec.ts` khi có mạng. Nếu không đặt biến, bộ thử dùng cổng 3030.
 - Chạy `npx playwright install chromium --no-shell` một lần, sau đó `node tests/teams.mjs` khi Radar đang ở cổng 3030. Bài thử mở Chrome for Testing với hồ sơ tách biệt và dùng ba cổng trường, Outlook, Teams và Messenger mô phỏng. [Bộ mẫu](fixtures/sohoa.ts) dùng ngày giờ quan sát trên cổng số hóa ngày 26/12/2026 với mã lớp giả lập.
 - [Bộ ca](tests/cases.md) · [Kịch bản](DEMO.md) · [Sơ đồ CP2](output/cp2/luong.png) · [Kỹ thuật](output/cp2/ky-thuat.md)
 
