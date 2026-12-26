@@ -204,7 +204,8 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
           </details>
         </div>}
         {feed && <ClassFeed listening={imports.active?imports.chat:""} feed={feed} open={open} markRead={markRead}
-          locate={id=>setLocate({id})} acceptAll={approveMany}/>}`r`n      </div>
+          locate={id=>setLocate({id})} acceptAll={approveMany}/>}
+      </div>
       <DeadlineList key={imports.key} items={items} savedId={savedId} proposals={feed?.proposals ?? []}
         open={open} locate={locate} acknowledge={id=>{
           if(save({...data,deadlines:deadlines.map(d=>d.id===id?{...d,acknowledged:true}:d)})) {
