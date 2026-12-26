@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Deadline Radar · Teams thử nghiệm",
+  "version": "0.1.0",
+  "description": "Lọc tin có dấu hiệu deadline trong cuộc trò chuyện Teams Web được bạn chọn.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {"default_title": "Chọn nhóm Teams cho Deadline Radar", "default_popup": "popup.html"},
+  "background": {"service_worker": "relay.js"},
+  "content_scripts": [{"matches":["http://127.0.0.1/*"], "include_globs":["http://127.0.0.1:3000/"], "js":["bridge.js"]}]
+}

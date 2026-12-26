@@ -68,6 +68,9 @@ time strong {font-size:var(--title);line-height:1.25}
 .hour {font-size:var(--sub);letter-spacing:-.03em}
 .source {font-size:var(--sm)}
 .source summary {color:var(--muted)}
+.manual summary {color:var(--accent);justify-content:start}
+.teams {padding:var(--m) var(--l);margin-bottom:var(--m);background:var(--soft);border-radius:var(--r);flex-wrap:wrap}
+.teams small {color:var(--accent);font-weight:600}
 .fami {margin-bottom:var(--l);flex-wrap:wrap}
 .feed {margin-bottom:var(--xl)}
 .feed .card {overflow:hidden}

@@ -6,6 +6,7 @@ import { initialCalendar, modes, type Mode } from "../fixtures/demo";
 import { initialProfile } from "../lib/domain";
 import { buildFeed, emptyReview, readBatch, type Notice } from "../lib/feed";
 import { acceptsFami } from "../lib/fami";
+import { useTeams } from "../lib/useTeams";
 import { useFami } from "../lib/useFami";
 import { ClassFeed } from "../components/ClassFeed";
 import { commitItem, visible } from "../lib/match";
@@ -48,10 +49,12 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   const live=!demo && !!profile && acceptsFami(profile);
   const {article,retry}=useFami(live);
   const includeLive=live && example!==0;
-  const sources=includeLive && article ? [...notices,article] : notices;
+  const teams=useTeams(profile);
+  const sources=[...teams.notices,...notices];
+  if(includeLive && article) sources.push(article);
   const feed=profile && buildFeed(sources,profile,deadlines,review);
   const proposal=feed?.proposals.find(p=>p.id===selected);
-  const resume=notices.length===1 && !!selected && !selected.startsWith("fami:") && !review.skipped.includes(selected);
+  const resume=notices.length===1 && !!selected && !/^(fami:|teams-)/.test(selected) && !review.skipped.includes(selected);
   const [message,setMessage] = useState("");
   const [highlight,setHighlight] = useState("");
   const request = useRef(0);
@@ -62,8 +65,8 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   },[highlight]);
   function resetInputReview() {
     setReview({
-      edits:Object.fromEntries(Object.entries(review.edits).filter(([id])=>id.startsWith("fami:"))),
-      skipped:review.skipped.filter(id=>id.startsWith("fami:"))
+      edits:Object.fromEntries(Object.entries(review.edits).filter(([id])=>/^(fami:|teams-)/.test(id))),
+      skipped:review.skipped.filter(id=>/^(fami:|teams-)/.test(id))
     });
   }
   function invalidate() {
@@ -121,6 +124,8 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       finish(decision.kind==="new"?"Đã lưu hạn vào lịch.":"Đã cập nhật hạn.");
     }
   }
+  const composer=<NoticeInput count={compact?notices.length:0} expand={()=>setCompact(false)} text={text}
+    setText={input} example={example} busy={busy} resume={resume} run={analyze}/>;
   return <div className={panel==="review"?"workspace split":"workspace"}>
     <header><div className="row bar">
       <div className="line brand"><Radar/><span>Deadline <b>Radar</b></span></div>
@@ -137,7 +142,15 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       <div className="row context"><span>HUST &nbsp;/&nbsp; {profile?.faculty || "Chưa chọn lớp"}</span>
         <span>Học kỳ {profile?.term || initialProfile.term}</span></div>
       {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
-      <NoticeInput count={compact?notices.length:0} expand={()=>setCompact(false)} text={text} setText={input} example={example} busy={busy} resume={resume} run={analyze}/>
+      {profile && <div id="radar-teams" data-profile={teams.key} ref={teams.ref}>
+        {teams.status && <div className="row teams">
+          <small aria-live="polite">{teams.status} · {teams.notices.length} tin có dấu hiệu về hạn</small>
+          {teams.active && <button onClick={teams.stop}>Dừng theo dõi</button>}
+        </div>}
+      </div>}
+      {teams.active ? <details className="manual" open={!!text}>
+        <summary>Dán thông báo khác</summary>{composer}
+      </details> : composer}
       <div role="status">{busy?"Đang phân tích…":message}</div>
       {!panel && error && <p role="alert">{error}</p>}
       {includeLive && <div className="line fami">
@@ -147,7 +160,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
             <button onClick={retry}>Thử lại</button>
           </> : <small>Đang đọc thông báo FAMI…</small>}
       </div>}
-      {feed && <ClassFeed feed={feed} open={open}/>}
+      {feed && <ClassFeed listening={teams.active} feed={feed} open={open}/>}
       <DeadlineList items={profile?visible(deadlines,profile):[]} highlight={highlight}/>
     </main>
     {panel==="profile" && <Profile value={draft} change={setDraft} close={()=>setPanel(null)} error={error}

@@ -2,7 +2,7 @@ import { ChevronRight, Inbox } from "lucide-react";
 import { displayTime } from "../lib/domain";
 import { canApprove, type Feed, type Proposal } from "../lib/feed";
 
-export function ClassFeed({feed,open}:{feed:Feed;open:(id:string)=>void}) {
+export function ClassFeed({feed,open,listening}:{listening:boolean;feed:Feed;open:(id:string)=>void}) {
   const {proposals,chatter,warnings}=feed;
   const active=proposals.filter(p=>!p.skipped);
   const ready=active.filter(canApprove);
@@ -29,7 +29,7 @@ export function ClassFeed({feed,open}:{feed:Feed;open:(id:string)=>void}) {
       <span className="badge">{ready.length} cần duyệt</span>
     </div>
     {!proposals.length && !warnings.length && !chatter.length ?
-      <p className="hint">Chưa có tin. Dán tin hoặc chọn ví dụ mẫu. Khi tải lại trang, bạn cần dán lại tin.</p> :
+      <p className="hint">{listening?"Đang chờ tin về hạn trong nhóm Teams đã chọn.":"Chưa có tin. Dán tin hoặc chọn ví dụ mẫu. Khi tải lại trang, bạn cần dán lại tin."}</p> :
       <div className="card">
         {!ready.length && <p className="hint">Không có việc cần duyệt.</p>}
         {ready.map(row)}
