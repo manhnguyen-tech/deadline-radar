@@ -2,8 +2,36 @@ const statusLine=document.querySelector("#status");
 const button=document.querySelector("button");
 async function init() {
   const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
+  if(tab.url && new URL(tab.url).origin==="https://fami.hust.edu.vn") {
+    if(new URL(tab.url).pathname!=="/sohoa/lich-thi") {
+      statusLine.textContent="Đăng nhập trên cổng số hóa FAMI và mở mục Lịch thi.";
+      return;
+    }
+    statusLine.textContent="Chỉ nhập các dòng đang hiển thị vào hồ sơ cá nhân trên Radar.";
+    button.hidden=false;
+    button.textContent="Nhập lịch thi";
+    button.onclick=async()=>{
+      button.disabled=true;
+      try {
+        const [result]=await chrome.scripting.executeScript({target:{tabId:tab.id},files:["fami.js"]});
+        const rows=result?.result;
+        if(!rows?.length) {
+          statusLine.textContent="Chưa đọc được lịch thi. Kiểm tra bảng và cuộn đến dòng cần nhập.";
+          return;
+        }
+        const response=await Promise.race([
+          chrome.runtime.sendMessage({type:"exams",rows}),
+          new Promise(resolve=>setTimeout(()=>resolve(null),4000))
+        ]);
+        statusLine.textContent=response?.ok?"Đã gửi "+rows.length+" dòng. Mở Radar để xem lịch phù hợp và duyệt.":
+          "Mở đúng một tab Radar tại http://127.0.0.1:3000/ với hồ sơ cá nhân đã lưu, đóng hộp thoại rồi thử lại.";
+      } catch {failed();}
+      finally {button.disabled=false;}
+    };
+    return;
+  }
   if (!tab.url || new URL(tab.url).origin!=="https://teams.microsoft.com") {
-    statusLine.textContent="Hãy mở nhóm thử nghiệm trên teams.microsoft.com rồi bấm lại biểu tượng Radar.";
+    statusLine.textContent="Mở Lịch thi trên cổng số hóa FAMI hoặc nhóm trên Teams Web rồi bấm lại biểu tượng Radar.";
     return;
   }
   const target={tabId:tab.id};

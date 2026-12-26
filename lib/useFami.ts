@@ -1,27 +1,24 @@
-import { useEffect,useState } from "react";
-import { readFami } from "./fami";
-import type { Notice } from "./feed";
+import { useEffect, useState, type RefObject } from "react";
+import type { Profile } from "./domain";
+import { readExams } from "./fami";
 
-export function useFami(enabled:boolean) {
-  const [attempt,retry]=useState(0);
-  const [result,setResult]=useState<Notice|null>();
+export function useFami(ref:RefObject<HTMLDivElement|null>,profile:Profile|null) {
+  const [batch,setBatch]=useState<ReturnType<typeof readExams>>();
   useEffect(()=>{
-    if (!enabled) return;
-    const controller=new AbortController();
-    const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(8000)]);
-    async function load() {
-      setResult(undefined);
-      try {
-        const response=await fetch("/api/fami",{signal,cache:"no-store"});
-        if (!response.ok) throw new Error("FAMI");
-        const article=readFami(await response.json());
-        if (!controller.signal.aborted) setResult(article);
-      } catch {
-        if (!controller.signal.aborted) setResult(null);
+    setBatch(undefined);
+    const element=ref.current;
+    if(!element || !profile) return;
+    function receive(event:Event) {
+      if(!(event instanceof CustomEvent) || typeof event.detail!=="string") return;
+      let rows;
+      try {rows=JSON.parse(event.detail);} catch {return;}
+      if(profile && Array.isArray(rows) && rows.length<=100) {
+        setBatch(readExams(rows,profile));
+        event.preventDefault();
       }
     }
-    load();
-    return ()=>controller.abort();
-  },[enabled,attempt]);
-  return {article:enabled?result:undefined,retry:()=>retry(n=>n+1)};
+    element.addEventListener("radar-exams",receive);
+    return ()=>element.removeEventListener("radar-exams",receive);
+  },[ref,profile]);
+  return batch;
 }

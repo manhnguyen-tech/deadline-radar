@@ -1,6 +1,17 @@
 if (location.href==="http://127.0.0.1:3000/" && window===top) {
   let channel;
   const target=()=>location.href==="http://127.0.0.1:3000/" && document.getElementById("radar-teams");
+  chrome.runtime.onMessage.addListener((data,sender,reply)=>{
+    if(sender.id!==chrome.runtime.id || data?.type!=="exams") return;
+    const el=target();
+    const ok=!!el && el.dataset.exams==="true" && channel?.element===el &&
+      channel.key===el.dataset.profile && !document.querySelector("dialog[open]");
+    if(!ok) {reply({ok:false});return;}
+    const accepted=!el.dispatchEvent(new CustomEvent("radar-exams",{
+      detail:JSON.stringify(data.rows),cancelable:true
+    }));
+    reply({ok:accepted});
+  });
   function send(element,data) {
     element.dispatchEvent(new CustomEvent("radar-import",{detail:JSON.stringify(data)}));
   }

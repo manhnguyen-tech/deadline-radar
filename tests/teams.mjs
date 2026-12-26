@@ -3,6 +3,8 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { examples } from "../fixtures/demo.ts";
+import { examRows,examProfile } from "../fixtures/sohoa.ts";
+import { examUrl } from "../lib/fami.ts";
 
 // An inactive test tab renders the popup, so Chrome won't issue an activeTab grant.
 // Grant only the intercepted test origin in a temporary copy, never in extension/.
@@ -12,7 +14,7 @@ const path=resolve(ext,"manifest.json");
 const manifest=JSON.parse(readFileSync(path,"utf8"));
 expect(manifest.permissions).toEqual(["activeTab","scripting"]);
 expect(manifest.host_permissions).toBeUndefined();
-manifest.host_permissions=["https://teams.microsoft.com/*"];
+manifest.host_permissions=["https://teams.microsoft.com/*","https://fami.hust.edu.vn/*"];
 writeFileSync(path,JSON.stringify(manifest));
 const ctx=await chromium.launchPersistentContext("",{channel:"chromium",headless:true,
   args:["--disable-extensions-except="+ext,"--load-extension="+ext]});
@@ -34,8 +36,8 @@ try {
     '<meta charset="utf-8"><h2 data-tid="chat-header-title">Nhóm thử A</h2><div role="log">'+
     row("Ai nhặt được bút?")+row(task)+'<div hidden>'+row(other)+'</div></div><aside>'+other+'</aside>'}));
   await teams.goto("https://teams.microsoft.com/v2/");
-  const launch=async()=>{
-    await teams.bringToFront();
+  const launch=async(tab=teams)=>{
+    await tab.bringToFront();
     const opened=ctx.waitForEvent("page");
     await worker.evaluate(()=>chrome.tabs.create({active:false,url:chrome.runtime.getURL("popup.html")}));
     return opened;
@@ -96,4 +98,54 @@ try {
   expect(await radar.evaluate(()=>JSON.stringify(localStorage))).not.toMatch(/Bài tập 8|tối mai/);
   expect(errors).toEqual([]);
   console.log("Teams fixture passed");
+  const portal=await ctx.newPage();
+  const columns=["ki_hoc","ma","ma_hp","ten_hp","loai","ngay_thi","kip_thi","phong_thi"];
+  const render=cells=>'<div role="row">'+cells.map((v,i)=>
+    '<span role="gridcell" col-id="'+columns[i]+'">'+v+'</span>').join('')+'</div>';
+  await portal.route("**/*",route=>route.fulfill({contentType:"text/html",body:
+    '<meta charset="utf-8">'+examRows.map(r=>render(r.with(4,""))).join("")+
+    '<div hidden>'+render(examRows[0])+'</div><div style="height:200vh"></div>'+render(examRows[1])}));
+  await portal.goto(examUrl);
+  popup=await launch(portal);
+  await popup.getByText("Nhập lịch thi",{exact:true}).click();
+  await expect(popup.locator("#status")).toContainText("hồ sơ cá nhân");
+  await popup.close();
+  await radar.clock.setFixedTime(new Date("2026-12-26T09:00:00+07:00"));
+  await radar.getByLabel("Hồ sơ đang dùng").selectOption("Cá nhân");
+  for(const [label,value] of [["Khóa",examProfile.cohort],["Khoa",examProfile.faculty],["Học kỳ",examProfile.term]])
+    await radar.getByLabel(label,{exact:true}).fill(value);
+  for(const [i,c] of examProfile.courses.entries()){
+    if(i) await radar.getByText("Thêm học phần").click();
+    for(const [label,value] of [["Học phần",c.name],["Mã lớp",c.section],["Mã HP",c.code]])
+      await radar.getByLabel(label,{exact:true}).nth(i).fill(value);
+  }
+  await radar.getByText("Lưu hồ sơ").click();
+  await expect(radar.locator(".fami")).toContainText("Nhập lịch thi");
+  const importExams=async()=>{
+    popup=await launch(portal);
+    await popup.getByText("Nhập lịch thi",{exact:true}).click();
+    await expect(popup.locator("#status")).toContainText("Đã gửi 4 dòng");
+    await popup.close();
+    await radar.bringToFront();
+  };
+  await importExams();
+  await expect(radar.locator(".fami")).toContainText("2 lịch thi phù hợp · 2 đã qua");
+  await expect(radar.locator(".feed")).toContainText("2 cần duyệt");
+  await expect(radar.locator("article")).toHaveCount(0);
+  for(const row of examRows.slice(0,2)){
+    await radar.locator(".feedRow").filter({hasText:row[3]}).click();
+    await expect(radar.locator("dialog")).toContainText("09:30 · "+row[5]);
+    await expect(radar.locator("dialog")).toContainText("Lớp thi "+row[1]);
+    await expect(radar.locator("dialog")).toContainText(row[7]);
+    await radar.getByText("Lưu hạn",{exact:true}).click();
+  }
+  await radar.reload();
+  await expect(radar.locator("article")).toHaveCount(2);
+  await expect(radar.locator("article").first()).toContainText("Giải tích I");
+  await importExams();
+  await expect(radar.locator(".feed")).toContainText("Đã có trong lịch (2)");
+  expect(await radar.evaluate(()=>JSON.stringify(localStorage))).not.toContain("08/11/2026");
+  await radar.screenshot({path:".checks/fami-portal.png"});
+  expect(errors).toEqual([]);
+  console.log("FAMI Số hóa fixture passed");
 } finally {await ctx.close();}

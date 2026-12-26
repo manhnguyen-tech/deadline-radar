@@ -1,3 +1,4 @@
+import { examRows } from "../fixtures/sohoa";
 import {expect,test} from "@playwright/test";
 
 test("Quy tắc ngoại tuyến, sửa ngày, giữ nháp và đổi hồ sơ",async({page,context})=>{
@@ -106,40 +107,39 @@ test("Đổi hồ sơ trước khi phân tích xong",async({page})=>{
   await expect(page.locator("dialog")).toContainText("Không áp dụng");
 });
 
-test("FAMI chậm hoặc sai dữ liệu không chặn tin dán, không tải cho khoa khác",async({page})=>{
+test("Lịch thi số hóa chỉ nhập khi có lệnh, dữ liệu lỗi không chặn tin dán",async({page})=>{
   const click=(name:string)=>page.getByRole("button",{name,exact:true}).click();
-  let calls=0;
-  await page.route("**/api/fami",async route=>{
-    calls++;
-    if (calls===1) return; // Simulate a stalled server until the client's timeout.
-    if (calls===2) return route.fulfill({json:{text:"Thiếu thông tin"}});
-    return route.fulfill({status:502});
-  });
+  await page.clock.setFixedTime(new Date("2026-12-26T09:00:00+07:00"));
   await page.goto("/");
-  await page.getByLabel("Khóa",{exact:true}).fill("K70");
-  await page.getByLabel("Khoa",{exact:true}).fill("Toán-Tin");
-  await page.getByLabel("Học phần",{exact:true}).fill("Đồ án 2");
-  await page.getByLabel("Mã lớp",{exact:true}).fill("012345");
+  for(const [name,value] of [["Khóa","K70"],["Khoa","Toán-Tin"],["Học kỳ","2026.1"],["Học phần","Giải tích I"],["Mã lớp","900002"]])
+    await page.getByLabel(name,{exact:true}).fill(value);
   await click("Lưu hồ sơ");
-  await expect(page.locator(".fami")).toContainText("Đang đọc");
-  await page.locator("#notice").fill("Đồ án 2, lớp 012345, Bài tập 1, hạn 11:00 ngày 01/03/2027");
+  const send=(rows:unknown[])=>page.locator("#radar-teams").evaluate((el,batch)=>{
+    el.dispatchEvent(new CustomEvent("radar-exams",{detail:JSON.stringify(batch)}));
+  },rows);
+  await expect(page.locator(".fami")).toContainText("Nhập lịch thi");
+  await send([["invalid"]]);
+  await expect(page.locator(".fami")).toContainText("1 dòng cần kiểm tra");
+  await page.locator("#notice").fill("Giải tích I, lớp 900002, Bài tập 1, hạn 11:00 ngày 01/03/2027");
   await click("Phân tích");
   await click("Lưu hạn");
-  await expect(page.locator("article")).toContainText("11:00");
-  await expect(page.locator(".fami")).toContainText("Chưa đọc được",{timeout:10000});
-  for(const count of [2,3]) {
-    await click("Thử lại");
-    await expect.poll(()=>calls).toBe(count);
-    await expect(page.locator(".fami")).toContainText("Chưa đọc được");
-  }
-  await expect(page.locator(".feed")).toContainText("0 cần duyệt");
+  await send(examRows);
+  await expect(page.locator(".fami")).toContainText("1 lịch thi phù hợp");
+  await expect(page.locator(".feed")).toContainText("1 cần duyệt");
+  const row=page.locator(".feedRow").filter({hasText:"Thi cuối kỳ"});
+  await row.click();
+  await expect(page.locator("dialog")).toContainText("09:30 · 16/01/2027");
+  await expect(page.locator("dialog")).toContainText("Lớp thi 800002");
+  await expect(page.locator("dialog a")).toHaveAttribute("href","https://fami.hust.edu.vn/sohoa/lich-thi");
+  await click("Bỏ qua");
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator(".fami")).toContainText("Nhập lịch thi");
+  await expect(page.locator(".feed")).not.toContainText("Thi cuối kỳ");
   await click("Lớp của tôi");
   await page.getByLabel("Khoa",{exact:true}).fill("Điện tử");
+  await page.getByLabel("Học kỳ",{exact:true}).fill("2026.2");
   await click("Lưu hồ sơ");
-  await page.reload();
-  await expect(page.locator("article")).toHaveCount(1);
-  await expect(page.locator(".fami")).toHaveCount(0);
-  expect(calls).toBe(3);
   await page.getByText("Ví dụ mẫu",{exact:true}).click();
   await click("Đăng ký Đồ án 2");
   await click("Phân tích");

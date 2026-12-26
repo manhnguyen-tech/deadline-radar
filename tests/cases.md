@@ -17,3 +17,11 @@ Hạn nộp bài tập số 5 dời sang tối mai nhé.
 Lớp 162345 có 1 gia hạn cần duyệt, 1 tin cần xác minh và 1 tin ngoài lề. Lớp 162346 không có việc cần duyệt, có 1 tin không áp dụng. Không suy ra giờ cho “tối mai”. Lặp dòng thứ hai chỉ tạo một đề xuất. Thêm dòng giống dòng thứ hai nhưng đổi 20:00 thành 21:00 thì chặn cả hai, giữ lịch ban đầu.
 
 Đo nội bộ khi có người thử. Bấm giờ từ khi thấy tin đến khi ghi đúng việc, lớp, hạn, nơi. Đo thiết lập riêng, đổi thứ tự thủ công và dùng ứng dụng, ghi cả ca sai hoặc bỏ trống.
+
+## Lịch thi FAMI Số hóa
+
+[Bộ mẫu](../fixtures/sohoa.ts) giữ giờ và tên học phần từ [Lịch thi](https://fami.hust.edu.vn/sohoa/lich-thi) ngày 26/12/2026, dùng mã lớp học và lớp thi tự tạo. Cố định thời gian kiểm thử tại ngày này. Hồ sơ 2026.1 có MI1111E và MI1141E.
+
+- Trong 4 dòng, loại 2 lịch tháng 11. Giải tích I lúc 09:30 ngày 16/01/2027 tại D9-305 và Đại số lúc 09:30 ngày 21/01/2027 tại D9-401 chờ duyệt. Nhập lại sau khi lưu không tạo thêm mục.
+- Thử cả bảng thiếu phòng và bảng trống đợt thi. Sai kỳ, sai mã, tên trùng không có mã, ngày sai hoặc kíp thiếu giờ đều không được tự gán. Hồ sơ mẫu không nhận dữ liệu tài khoản.
+- Chạy `node tests/teams.mjs` với Radar cổng 3000 để kiểm tra tiện ích bằng bảng mô phỏng. Ảnh kết quả lưu tại `.checks/fami-portal.png`. Trình duyệt thử cấp quyền cho hai trang mô phỏng trong bản sao tạm. Bản cài dùng quyền tạm thời khi bấm biểu tượng.

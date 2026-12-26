@@ -1,5 +1,5 @@
 import { CalendarDays, CalendarPlus, ChevronDown, Clock3, MapPin, Quote } from "lucide-react";
-import { displayTime, type Deadline } from "../lib/domain";
+import { classLabel, displayTime, type Deadline } from "../lib/domain";
 
 export function DeadlineList({items,highlight}:{items:Deadline[];highlight:string}) {
   return <section className="card calendar" aria-label="Lịch đã xác nhận">
@@ -18,7 +18,7 @@ export function DeadlineList({items,highlight}:{items:Deadline[];highlight:strin
         </time>
         <div className="grow">
           <div className="row task"><h3>{item.task}</h3><strong>{item.due.slice(11)}</strong></div>
-          <small>{item.course} · {item.section ? "Lớp "+item.section : "Toàn học phần"}</small>
+          <small>{item.course} · {classLabel(item)}</small>
           <div className="meta">
             <small className="line"><MapPin/>{item.place || "Chưa rõ nơi thực hiện"}</small>
             <details className="source">

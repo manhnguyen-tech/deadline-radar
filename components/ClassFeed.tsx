@@ -1,5 +1,5 @@
 import { ChevronRight, Inbox, MailOpen } from "lucide-react";
-import { displayTime } from "../lib/domain";
+import { classLabel, displayTime } from "../lib/domain";
 import { canApprove, type Feed, type Proposal } from "../lib/feed";
 
 export function ClassFeed({feed,open,listening}:{listening:boolean;feed:Feed;open:(id:string)=>void}) {
@@ -15,7 +15,7 @@ export function ClassFeed({feed,open,listening}:{listening:boolean;feed:Feed;ope
     return <button key={p.id} className="feedRow" onClick={()=>open(p.id)}>
       <span className="grow">
         <strong>{item.task}</strong>
-        <small>{item.course} · {item.section?"Lớp "+item.section:"Toàn học phần"}
+        <small>{item.course} · {classLabel(item)}
           {!p.evidence[0].notice.id.startsWith("line-") && " · "+item.source}</small>
         {!canApprove(p) && !p.skipped && <small>{decision.reason}</small>}
       </span>

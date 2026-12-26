@@ -8,7 +8,7 @@ Sinh viên HUST chọn lớp, dán thông báo và kiểm tra hạn phù hợp t
 |---|---|---|
 | Hồ sơ HUST | Mở lại hồ sơ đã lưu, phát hiện trùng mã lớp | Nhập hoặc sửa khóa, khoa, kỳ, học phần, mã lớp. Thêm, bỏ hoặc hoàn tác bỏ lớp |
 | Teams Web thử nghiệm | Lọc tin đang hiển thị, nhận tin mới, dừng khi phát hiện đổi nhóm | Cài tiện ích, bật theo dõi trên một nhóm được phép, giữ hai tab mở, dừng khi muốn |
-| FAMI | Thử đọc một bài 2026.2 cho hồ sơ phù hợp, báo lỗi sau tối đa 8 giây | Thử lại hoặc chọn ví dụ rút gọn nếu lỗi |
+| FAMI Số hóa | Lọc lịch thi sắp tới theo kỳ và học phần, đối chiếu lịch đã lưu | Đăng nhập tại FAMI, mở Lịch thi, bấm Nhập lịch thi trong tiện ích Chrome và duyệt ở Radar |
 | Tin tự nhập, Messenger | Tách từng dòng sau khi bấm phân tích | Bỏ dữ liệu riêng, dán và bấm Phân tích |
 | Bản tin | Đọc theo quy tắc, lọc lớp, vai trò, tách tin cần xác minh, ngoài lề và không áp dụng | Mở xem lý do, đối chiếu câu gốc, xác minh tin chưa rõ |
 | Hạn mới, gia hạn | Gộp trùng, so sánh hai hạn, chặn xung đột | Sửa ngày giờ, nơi thực hiện, duyệt từng việc hoặc bỏ qua |
@@ -41,7 +41,7 @@ Mỗi dòng một tin, tối đa 6.000 ký tự mỗi lượt, bỏ qua dòng tr
 
 > Đồ án 2, lớp 162345, Bài tập số 5 trên LMS, gia hạn từ 09:30 ngày 19/02/2027 đến 15:00 ngày 21/02/2027
 
-**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Không đăng nhập hệ thống trường. Messenger cần dán thủ công. Outlook và Microsoft Graph chưa kết nối. Teams có bản thử qua tiện ích Chrome.
+**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Radar không nhận thông tin đăng nhập của trường. Messenger cần dán thủ công. Outlook và Microsoft Graph chưa kết nối. Teams có bản thử qua tiện ích Chrome.
 
 ## Thử Teams Web trên Chrome
 
@@ -58,21 +58,26 @@ Tiện ích chỉ xét phần nội dung tin nhắn hiển thị lúc bật và 
 
 ## Nguồn FAMI
 
-Hồ sơ **cá nhân** khoa Toán - Tin, kỳ 2026.2 có Đồ án 2 hoặc Thực tập kỹ thuật sẽ thử đọc một bài đăng ký nguyện vọng khi mở bản tin. Máy chủ kiểm tra [danh sách công khai](https://fami.hust.edu.vn/thong-bao-sinh-vien/) và chỉ tải bài 2026.2 đã chọn, bỏ dòng liên hệ. Không gửi hồ sơ, tin dán hoặc lịch. Trình duyệt đọc mốc theo cấu trúc bài, kèm ngày đăng, liên kết và câu gốc. Chỉ hỗ trợ hai học phần trên trong bài này.
+1. Trong Chrome, tải [tiện ích](extension) theo bước 1 ở trên. Nếu đã cài bản Teams, mở `chrome://extensions`, bấm tải lại tiện ích và tải lại [Radar](http://127.0.0.1:3000/).
+2. Mở một tab Radar, vào **Lịch cá nhân → Lớp của tôi**. Lưu đúng kỳ và học phần, ưu tiên điền mã HP. Kỳ 20261 trên FAMI tương ứng 2026.1 trong Radar. Dùng mã lớp **học** trong hồ sơ.
+3. Cùng hồ sơ Chrome, đăng nhập trực tiếp trên [cổng số hóa](https://fami.hust.edu.vn/sohoa/), chọn [Lịch thi](https://fami.hust.edu.vn/sohoa/lich-thi). Khi các dòng cần nhập đã hiện, mở tiện ích Radar → **Nhập lịch thi**. Mỗi lần bấm chỉ đọc một lần, tối đa 100 dòng đang hiển thị. Đóng hộp thoại đang mở ở Radar trước khi nhập.
+4. Quay lại Radar. Kiểm tra giờ bắt đầu, phòng nếu có, mã lớp **thi** và dòng nguồn. Duyệt từng việc rồi mới chuyển trang ở FAMI để nhập đợt khác. Lần nhập tiếp theo thay các dòng FAMI trong bản tin. Lịch đã lưu vẫn còn.
 
-Nếu mạng lỗi, quá 8 giây, không còn bài trong danh sách hoặc không xác minh được cấu trúc, chọn **Thử lại** hoặc **Ví dụ mẫu → Đăng ký Đồ án 2**. Ví dụ dùng kết quả soạn sẵn có nhãn và hiển thị riêng thay cho bài trực tiếp. Hai lớp mẫu không gọi FAMI.
+Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ và một mã học phần khớp duy nhất. Khi hồ sơ bỏ trống mã, chỉ nhận nếu tên khớp một lớp duy nhất. Mã lớp thi và mã lớp học được lưu riêng. Khi thiếu đợt thi, Radar ghi “Lịch thi”. Nếu thiếu cột, mở rộng cửa sổ FAMI và thử lại. Tiện ích chờ phản hồi từ Radar tối đa 4 giây. Nếu không nhập được, đối chiếu trên cổng trường trước khi dùng đường dán tay.
+
+Đây là thay đổi sau CP2. Radar đã bỏ chức năng tự tải bài đăng công khai. **Ví dụ mẫu → Đăng ký Đồ án 2** là bản rút gọn ngoại tuyến của bài cũ. Tiện ích chỉ lấy các cột lịch thi trong trình duyệt, không đọc mật khẩu, cookie, điểm hay hồ sơ tài khoản, không gửi dữ liệu thi tới máy chủ hoặc AI.
 
 ## Dữ liệu và kiểm tra
 
 - Bỏ thông tin cá nhân trước khi dán. Hồ sơ, hạn đã duyệt và câu dẫn được lưu tại localStorage theo địa chỉ trang. Với tin một dòng, câu dẫn có thể là cả dòng. Bản nháp chỉ ở bộ nhớ trang. Hai lớp mẫu có vùng lưu riêng. Đặt lại chỉ tác động đến lớp mẫu đang mở.
 - Sau khi mở ứng dụng, việc phân tích và duyệt không cần Internet. Để tải lại trang cần máy chủ cục bộ. Liên kết nguồn FAMI cần Internet.
 - `npm test` chạy kiểm thử logic. Mở bản chạy trên cổng 3000, đặt `$env:RADAR_URL='http://127.0.0.1:3000'` trong PowerShell rồi chạy `npx playwright test` với Chrome đã cài. Nếu không đặt biến, bộ thử dùng cổng 3030.
-- Chạy `npx playwright install chromium --no-shell` một lần, sau đó `node tests/teams.mjs` khi Radar đang ở cổng 3000. Bài thử mở Chrome for Testing với hồ sơ tách biệt và chặn yêu cầu trang Teams để dùng HTML tự tạo.
+- Chạy `npx playwright install chromium --no-shell` một lần, sau đó `node tests/teams.mjs` khi Radar đang ở cổng 3000. Bài thử mở Chrome for Testing với hồ sơ tách biệt và dùng bảng FAMI và nhóm Teams mô phỏng. [Bộ mẫu](fixtures/sohoa.ts) dùng ngày giờ quan sát trên cổng số hóa ngày 26/12/2026 với mã lớp giả lập.
 - [Bộ ca](tests/cases.md) · [Kịch bản](DEMO.md) · [Sơ đồ CP2](output/cp2/luong.png) · [Kỹ thuật](output/cp2/ky-thuat.md)
 
 ## AI Usage
 
-OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, lịch và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, đường đọc FAMI công khai, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
+OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, lịch và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
 
 ## Pre-existing Code & Templates
 
@@ -80,4 +85,4 @@ OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố c
 - [Lucide React](https://lucide.dev/) cho SVG và [Be Vietnam Pro qua Fontsource](https://fontsource.org/fonts/be-vietnam-pro) cho chữ cục bộ. [Playwright Test](https://playwright.dev/) cho kiểm thử trên Chrome.
 - Tiện ích Manifest V3 tự viết, dùng [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) và [content scripts](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts). Tham khảo mô tả các thuộc tính HTML của tin nhắn trong [teams-browser](https://github.com/RyosukeMondo/teams-browser/blob/main/README.md), không dùng mã của dự án đó.
 - Tự viết luồng xử lý, không dùng template sản phẩm. Phiên bản ghi trong package-lock.json.
-- [FAMI kỳ 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/) là bài công khai được đọc trực tiếp và là nguồn cho bản rút gọn có hai câu trích về đăng ký và duyệt. Mã lớp, hồ sơ, báo cáo và gia hạn là giả lập.
+- [FAMI kỳ 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/) là nguồn cho bản rút gọn có hai câu trích về đăng ký và duyệt. Mã lớp, hồ sơ, báo cáo và gia hạn là giả lập.

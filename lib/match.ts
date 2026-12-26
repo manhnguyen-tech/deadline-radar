@@ -7,7 +7,8 @@ function exclusion(item: Scope, p: Profile) {
   if (item.term !== p.term) return "Khác học kỳ";
   if (item.faculty && facultyName(item.faculty) !== facultyName(p.faculty)) return "Khác khoa";
   if (item.cohort && normalize(item.cohort) !== normalize(p.cohort)) return "Khác khóa";
-  const courses = p.courses.filter(c => normalize(c.name) === normalize(item.course));
+  const courses = p.courses.filter(c => normalize(c.name) === normalize(item.course) &&
+    (!item.courseCode || !c.code || normalize(c.code)===normalize(item.courseCode)));
   if (!courses.length) return item.course + " không thuộc hồ sơ";
   if (item.section && !courses.some(c => c.section === item.section)) return "Chỉ dành cho lớp " + item.section;
   return "";
@@ -47,17 +48,22 @@ export function decide(item: Candidate, text:string, profile:Profile, saved: Dea
     return verify("Kiểm tra lại tên việc, ngày và giờ.");
   const candidates = saved.filter(d => !exclusion(d,profile) && normalize(d.course) === normalize(item.course)
     && (d.section === item.section || !d.section));
-  const exact = candidates.filter(d => normalize(d.task) === normalize(item.task));
+  const exact = candidates.filter(d => (item.examClass && d.examClass===item.examClass) ||
+    (normalize(d.task)===normalize(item.task) && !(item.examClass && item.task==="Lịch thi")));
   const same = exact.filter(d => d.section === item.section);
   const matches = same.length ? same : exact;
   if (matches.length > 1) return verify("Có nhiều việc cùng tên. Hãy xác minh với lớp.");
   const current = matches[0];
   if (!current) {
-    const similar = candidates.find(d => related(d.task,item.task));
+    const similar = candidates.find(d => !item.examClass && related(d.task,item.task));
     if (similar) return verify("Tên gần giống một việc đã lưu. Kiểm tra lại tên việc.",similar);
     if (item.previous) return verify("Chưa có hạn cũ để đối chiếu gia hạn.");
+    if(item.examClass) return {kind:"new",reason:"Khớp học kỳ và học phần. Kiểm tra lớp thi và giờ bắt đầu."};
     return {kind:"new",reason:item.section ? "Đúng học phần và mã lớp." : "Dành cho sinh viên toàn học phần."};
   }
+  if (item.examClass!==current.examClass) return verify("Lớp thi khác với lịch đã lưu.",current);
+  if (item.examClass && item.place && current.place && item.place!==current.place)
+    return verify("Phòng thi khác với lịch đã lưu. Kiểm tra lại trên FAMI.",current);
   if (current.due === item.due) return {kind:"duplicate",reason:"Việc này đã có trong lịch với cùng thời hạn.",current};
   if (!item.previous) return verify("Hai hạn mâu thuẫn. Tin mới không nói rõ việc đổi hạn.",current);
   if (current.due !== item.previous) return verify("Hạn cũ trong tin khác với lịch đã lưu.",current);

@@ -1,5 +1,12 @@
 // One pair of open tabs. Never persist message contents or tab identifiers.
 const dashboards=new Set();
+chrome.runtime.onMessage.addListener((data,sender,reply)=>{
+  if(sender.url!==chrome.runtime.getURL("popup.html") || data?.type!=="exams") return;
+  if(dashboards.size!==1) {reply({ok:false});return;}
+  const [dashboard]=dashboards;
+  chrome.tabs.sendMessage(dashboard.sender.tab.id,data,{frameId:0}).then(reply,()=>reply({ok:false}));
+  return true;
+});
 let source;
 chrome.runtime.onConnect.addListener(port=>{
   const sender=port.sender;

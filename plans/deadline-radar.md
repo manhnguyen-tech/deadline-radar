@@ -53,7 +53,7 @@ Thời lượng dự kiến, **chưa đo**. Khi thay đổi luồng, cập nhậ
 
 | Nguồn | Đường vào bản tin | Bằng chứng và phương án dự phòng |
 |---|---|---|
-| [FAMI công khai](https://fami.hust.edu.vn/thong-bao-sinh-vien/) | Thử tải danh sách tin khi mở bản tin của hồ sơ phù hợp. Nếu lấy được bài chi tiết, giữ tiêu đề, liên kết, ngày đăng và câu gốc. | Đọc được danh sách chưa chứng minh trích được hạn. Kiểm chứng riêng từng bước với [bài 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/). Khi lỗi, báo trạng thái nguồn, giữ tin khác, cho chọn bản rút gọn có nhãn. |
+| [FAMI Số hóa](https://fami.hust.edu.vn/sohoa/lich-thi) | Sau CP2, người dùng chọn nhập từng lần bằng tiện ích Chrome từ bảng Lịch thi đang mở. Chỉ ghép kỳ và học phần khớp duy nhất, giữ riêng lớp thi. | [Cách dùng](../README.md#nguồn-fami). Giữ ví dụ Đồ án 2 ngoại tuyến có nhãn. Đã bỏ đường tự tải bài công khai. |
 | Messenger | Sinh viên chọn đoạn hội thoại, bỏ thông tin riêng và dán một lần. Với bản theo quy tắc, mỗi dòng là một tin. | Thử tin tự tạo chưa có trong mẫu. Không đọc tài khoản, không tự nhận biết nền tảng qua tên nơi nộp. Nếu chưa khai báo nguồn thì ghi “Văn bản tự nhập”. |
 | Teams | Đội duyệt bản thử Chrome trên một nhóm được phép, chỉ xét tin hiển thị. Chưa dùng Graph. | [Cách thử](../README.md#thử-teams-web-trên-chrome). Chưa xác minh trên Teams HUST, giữ tin dán làm phương án dự phòng. |
 | Outlook | Khi có quyền, dùng Microsoft Graph đọc nội dung thư được phép để lọc hạn. | Chưa có quyền thì dùng thư tự tạo có nhãn. Không thu mật khẩu hay đưa mã truy cập vào hồ sơ. |
@@ -122,6 +122,8 @@ Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin
 2. [output/cp2/ky-thuat.md](../output/cp2/ky-thuat.md) gồm 3–5 dòng. Nội dung đã cập nhật theo bản chạy, lấy trực tiếp từ tệp kỹ thuật khi nộp.
 
 ### Sau CP2 đến CP3
+
+- [x] **FAMI Số hóa · 26/12/2026.** Đăng nhập tại trường và bấm Nhập lịch thi. Đã đọc 4 dòng trên bảng thật. [Mẫu](../fixtures/sohoa.ts) thay mã lớp, giữ giờ thi, có 2 dòng sắp tới. Lọc trong trình duyệt ở `lib/fami.ts`. Thử đường truyền bằng `node tests/teams.mjs` với trang mô phỏng. Chưa kiểm tra nút tiện ích trên chính tab FAMI đăng nhập. Ghi chú API và biểu mẫu trước mục này mô tả bản CP2.
 
 - [ ] **12:30–13:00.** B chốt phương thức trích xuất. Nếu có khóa, quyền sử dụng và đủ thời gian thử, kiểm tra `app/api/extract/route.ts`, `lib/server/gemini.ts`, `lib/extract.ts` với tin chưa có trong mẫu, sai cấu trúc, timeout và ngoại tuyến. Nếu không đạt thì giữ bộ đọc cục bộ, công bố giới hạn ở README, DEMO và slide. A kiểm tra lại khôi phục hai hồ sơ và bản nháp. C chuẩn bị phép đo.
 - [ ] **13:00–13:30.** Chạy các ca bên dưới, ghi số đo thực tế hoặc “chưa đo” trong DEMO. C làm 5–7 slide ở `output/cp3/Deadline-Radar.pptx`. Đối chiếu với bản chạy và CP1. Ghi thay đổi phạm vi trong README.

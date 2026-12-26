@@ -3,7 +3,12 @@ export type Profile = { cohort: string; faculty: string; term: string; courses: 
 export type Scope = {
   course: string; section?: string; term: string;
   cohort?: string; faculty?: string; group?: string;
+  examClass?: string; courseCode?: string;
 };
+export function classLabel(item:Scope) {
+  if(item.examClass) return "Lớp thi "+item.examClass;
+  return item.section?"Lớp "+item.section:"Toàn học phần";
+}
 export type Entry = Scope & {
   task: string; due: string; place: string; quote: string; source: string;
 };

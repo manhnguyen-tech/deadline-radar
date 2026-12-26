@@ -5,7 +5,7 @@ import { ChevronDown, ClipboardPaste, GraduationCap, Radar, Radio, RotateCcw } f
 import { initialCalendar, modes, type Mode } from "../fixtures/demo";
 import { initialProfile } from "../lib/domain";
 import { buildFeed, emptyReview, readBatch, type Notice } from "../lib/feed";
-import { acceptsFami } from "../lib/fami";
+import { examUrl } from "../lib/fami";
 import { useTeams } from "../lib/useTeams";
 import { useFami } from "../lib/useFami";
 import { ClassFeed } from "../components/ClassFeed";
@@ -46,12 +46,9 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   const [notices,setNotices] = useState<Notice[]>([]);
   const [review,setReview] = useState(emptyReview);
   const [selected,setSelected] = useState("");
-  const live=!demo && !!profile && acceptsFami(profile);
-  const {article,retry}=useFami(live);
-  const includeLive=live && example!==0;
   const teams=useTeams(profile);
-  const sources=[...teams.notices,...notices];
-  if(includeLive && article) sources.push(article);
+  const exams=useFami(teams.ref,demo?null:profile);
+  const sources=[...teams.notices,...notices,...(exams?.notices ?? [])];
   const feed=profile && buildFeed(sources,profile,deadlines,review);
   const proposal=feed?.proposals.find(p=>p.id===selected);
   const resume=notices.length===1 && !!selected && !/^(fami:|teams-)/.test(selected) && !review.skipped.includes(selected);
@@ -146,7 +143,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     <main>
       <div className="inbox">
         {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
-        {profile && <div id="radar-teams" data-profile={teams.key} ref={teams.ref}>
+        {profile && <div id="radar-teams" data-profile={teams.key} data-exams={!demo} ref={teams.ref}>
           {teams.status && <div className="row teams card">
             <small className="line" aria-live="polite"><Radio/>{teams.status} · {teams.notices.length} tin</small>
             {teams.active && <button onClick={teams.stop}>Dừng theo dõi</button>}
@@ -157,12 +154,10 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
         </details> : composer}
         <div role="status">{message}</div>
         {!panel && error && <p role="alert">{error}</p>}
-        {includeLive && <div className="line fami">
-          {article ? <small>FAMI · <a href={article.url} target="_blank" rel="noreferrer">Đăng ký nguyện vọng {profile.term}</a> · đăng {article.published}</small>
-            : article===null ? <>
-              <small>Chưa đọc được FAMI. Bạn vẫn có thể dán tin.</small>
-              <button onClick={retry}>Thử lại</button>
-            </> : <small>Đang đọc thông báo FAMI…</small>}
+        {!demo && profile && <div className="line fami">
+          <small><a href={examUrl} target="_blank" rel="noreferrer">Lịch thi FAMI</a> · <span aria-live="polite">
+            {exams?.status ?? "Trên Chrome, mở tiện ích Radar và chọn Nhập lịch thi."}
+          </span></small>
         </div>}
         {feed && <ClassFeed listening={teams.active} feed={feed} open={open}/>}
       </div>

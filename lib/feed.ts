@@ -44,9 +44,10 @@ export function buildFeed(notices:Notice[],profile:Profile,saved:Deadline[],revi
       // Only compare applicable, sourced dates. Never let a different class veto them.
       if (decision.kind!=="excluded" && item.role==="Sinh viên" && !item.group &&
           original.quote.trim() && notice.text.includes(original.quote)) {
-        const key=JSON.stringify([item.term,normalize(item.course),item.section,normalize(item.task)]);
+        const key=JSON.stringify([item.term,normalize(item.course),item.section,
+          item.examClass && item.task==="Lịch thi" ? item.examClass : normalize(item.task)]);
         const group=groups.get(key) ?? [];
-        const same=group.find(q=>q.evidence[0].original.due===original.due &&
+        const same=group.find(q=>q.evidence[0].original.due===original.due && q.item.examClass===item.examClass &&
           (!q.item.previous || !item.previous || q.item.previous===item.previous));
         if (same) {
           // Prefer the explicit change over a reminder with no previous date.
