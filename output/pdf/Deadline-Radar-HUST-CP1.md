@@ -2,7 +2,7 @@
 
 MiniHack 2026 · CP1 · Đội Damn · HUST
 
-**Tắt thông báo nhóm, vẫn nắm đúng hạn.**
+**Tắt thông báo nhóm, vẫn nắm tin quan trọng.**
 
 ## 1. Vấn đề
 
@@ -18,11 +18,11 @@ Sinh viên Đồ án 2 phải đăng ký nguyện vọng trước 15:00 ngày 10
 
 ## 4. Giải pháp đề xuất
 
-Sinh viên khai báo lớp một lần. Khi mở Deadline Radar, họ xem một bản tin học tập cá nhân mà không cần bật lại thông báo nhóm. Radar dự kiến lấy tin công khai từ FAMI và đọc tin từ Teams, Outlook khi được cấp quyền. Với Messenger, sinh viên chọn và dán đoạn chat cần lọc.
+Với Deadline Radar, sinh viên có thể yên tâm tắt thông báo nhóm mà vẫn theo dõi được tin quan trọng, không phải lần lượt kiểm tra từng nền tảng. Sau khi khai báo học phần và mã lớp một lần, sinh viên chỉ cần mở bản tin của lớp để xem những việc cần làm.
 
 ## 5. Tính năng cốt lõi
 
-**Lọc tin để tìm đúng hạn của từng lớp.** Radar bỏ qua trò chuyện ngoài lề, đối chiếu vai trò, học phần và mã lớp rồi hiện việc cần làm kèm nguồn và câu gốc. Khi có gia hạn, sinh viên so sánh hạn cũ với hạn mới và xác nhận để cập nhật lịch. Tin mâu thuẫn hoặc khác lớp không làm đổi lịch.
+**Tổng hợp các hạn cần duyệt vào một bản tin theo lớp.** Radar tách tin ngoài lề sang một bảng riêng để sinh viên có thể xem lại. Bản tin chính chỉ hiện việc liên quan, kèm câu gốc và nguồn. Radar đối chiếu từng hạn với lịch để sinh viên so sánh hạn cũ và mới trước khi duyệt gia hạn. Tin khác lớp hoặc mâu thuẫn không làm đổi lịch.
 
 ## 6. Trước và sau khi dùng Deadline Radar
 
@@ -36,8 +36,8 @@ Ví dụ FAMI kỳ 2026.2 dùng các mốc trích sẵn. Bản tin là mục ti�
 
 ## 7. Công nghệ, AI và nguồn dữ liệu
 
-Web dùng Next.js, React và TypeScript, lưu hồ sơ và lịch trên trình duyệt. Bản thử nghiệm đọc từng tin theo mẫu, dùng thông báo FAMI công khai và dữ liệu lớp tự tạo. Chưa đồng bộ trực tiếp các nguồn.
+Web dùng Next.js, React và TypeScript, lưu hồ sơ và lịch trên trình duyệt. Nhóm dự kiến lấy tin công khai từ FAMI, kết nối Teams và Outlook qua Microsoft Graph khi được cấp quyền và lọc đoạn chat Messenger do sinh viên chọn dán.
 
-Codex hỗ trợ phát triển. Nhóm dự kiến dùng Microsoft Graph cho Teams và Outlook, dùng Gemini để trích hạn từ văn bản đã bỏ thông tin cá nhân. Đề xuất AI sẽ có nhãn và cần sinh viên duyệt.
+Bản thử nghiệm đọc từng tin theo mẫu, dùng dữ liệu FAMI và tình huống lớp tự tạo, chưa đồng bộ trực tiếp. Codex hỗ trợ phát triển. Nhóm dự kiến dùng Gemini để trích hạn từ tin đã bỏ thông tin cá nhân. Đề xuất AI sẽ có nhãn và cần sinh viên duyệt.
 
 Nguồn [Khoa Toán - Tin, HUST · Thông báo đăng ký đồ án và thực tập kỳ 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/)
