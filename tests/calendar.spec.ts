@@ -52,3 +52,20 @@ test("Lịch tháng, số tin, gia hạn và xác nhận đã biết",async({pag
   }
   expect(errors).toEqual([]);
 });
+
+test("Nhận hàng loạt rồi hoàn tác vẫn giữ luồng duyệt từng mục",async({page})=>{
+  await page.goto("/");
+  await page.getByRole("button",{name:"Dùng hồ sơ mẫu",exact:true}).click();
+  await page.locator("#notice").fill([
+    "Đồ án 2, lớp 162345, Bài tập số 5 trên LMS, hạn 09:30 ngày 19/02/2027",
+    "Đồ án 2, lớp 162345, Bài tập số 6 trên LMS, hạn 09:30 ngày 20/02/2027"
+  ].join("\n"));
+  await page.getByRole("button",{name:"Phân tích",exact:true}).click();
+  await expect(page.getByRole("button",{name:/Nhận các mục rõ ràng \(2\)/})).toBeVisible();
+  await page.getByRole("button",{name:/Nhận các mục rõ ràng \(2\)/}).click();
+  await expect(page.getByRole("status")).toContainText("Đã lưu 2 hạn");
+  await expect(page.locator(".agenda article")).toHaveCount(3);
+  await page.getByRole("button",{name:"Hoàn tác",exact:true}).click();
+  await expect(page.getByRole("status")).toContainText("Đã hoàn tác cập nhật lịch.");
+  await expect(page.locator(".agenda article")).toHaveCount(1);
+});

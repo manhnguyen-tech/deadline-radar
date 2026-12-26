@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CalendarSearch, CircleCheck, ChevronRight, ChevronDown, ClipboardPaste, GraduationCap, Radar, RotateCcw } from "lucide-react";
 import { initialCalendar, modes, type Mode } from "../fixtures/demo";
 import { initialProfile } from "../lib/domain";
-import { buildFeed, emptyReview, readBatch, type Notice } from "../lib/feed";
+import { buildFeed, canApprove, emptyReview, readBatch, type Notice } from "../lib/feed";
 import { examUrl } from "../lib/fami";
 import { LiveStatus } from "../components/LiveStatus";
 import { useSources } from "../lib/useSources";
@@ -63,6 +63,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   const resume=notices.length===1 && !!selected && /^(line-|sample:)/.test(selected) && !review.skipped.includes(selected);
   const [message,setMessage] = useState("");
   const [savedId,setSavedId] = useState("");
+  const [undoData,setUndoData] = useState<typeof data | null>(null);
   const request = useRef(0);
   function resetInputReview() {
     const keepExternal=(ids:Set<string>)=>new Set([...ids].filter(id=>!/^(line-|sample)/.test(id)));
@@ -127,10 +128,27 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     const next=commitItem(item,decision,deadlines);
     if(next===deadlines) return;
     if(save({...data,deadlines:next})) {
+      setUndoData(data);
       setAccepted(last=>new Set([...last,proposal.id]));
       setSavedId(next.at(-1)!.id);
       finish(decision.kind==="new"?"Đã lưu hạn vào lịch.":"Đã cập nhật hạn.");
     }
+  }
+  function approveMany(ids:string[]) {
+    const selectedProposals=feed?.proposals.filter(p=>ids.includes(p.id) && canApprove(p) && !p.skipped) ?? [];
+    if(!selectedProposals.length) return;
+    const next=selectedProposals.reduce((calendar,p)=>commitItem(p.item,p.decision,calendar),deadlines);
+    if(save({...data,deadlines:next})) {
+      setUndoData(data);
+      setAccepted(last=>new Set([...last,...selectedProposals.map(p=>p.id)]));
+      setSavedId(next.at(-1)?.id ?? "");
+      finish(`Đã lưu ${selectedProposals.length} hạn vào lịch.`);
+    }
+  }
+  function undoLastSave() {
+    if(!undoData || !save(undoData)) return;
+    setUndoData(null);setAccepted(new Set());setSavedId("");setSelected("");
+    setMessage("Đã hoàn tác cập nhật lịch.");
   }
   const composer=<NoticeInput count={compact?notices.length:0} expand={()=>setCompact(false)} text={text}
     setText={input} example={example} busy={busy} resume={resume} run={analyze}/>;
@@ -163,7 +181,10 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
         </details> : composer}
         {savedId ? <div className="confirmation row">
           <span className="line" role="status"><CircleCheck/>{message}</span>
-          <button className="plain" onClick={()=>setLocate({id:savedId})}><CalendarSearch/>Xem lịch</button>
+          <div className="line">
+            {undoData && <button className="plain" onClick={undoLastSave}>Hoàn tác</button>}
+            <button className="plain" onClick={()=>setLocate({id:savedId})}><CalendarSearch/>Xem lịch</button>
+          </div>
         </div> : <div role="status">{message}</div>}
         {!panel && error && <p role="alert">{error}</p>}
         {!demo && profile && <div className="fami">
@@ -182,8 +203,8 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
               <a href="https://www.messenger.com/" target="_blank" rel="noreferrer">Messenger</a>. Mỗi nhóm dùng một tab.</p>
           </details>
         </div>}
-        {feed && <ClassFeed listening={imports.active?imports.chat:""} feed={feed} open={open} markRead={markRead} locate={id=>setLocate({id})}/>}
-      </div>
+        {feed && <ClassFeed listening={imports.active?imports.chat:""} feed={feed} open={open} markRead={markRead}
+          locate={id=>setLocate({id})} acceptAll={approveMany}/>}`r`n      </div>
       <DeadlineList key={imports.key} items={items} savedId={savedId} proposals={feed?.proposals ?? []}
         open={open} locate={locate} acknowledge={id=>{
           if(save({...data,deadlines:deadlines.map(d=>d.id===id?{...d,acknowledged:true}:d)})) {

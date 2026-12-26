@@ -1,6 +1,6 @@
 # Deadline Radar cho HUST — Kế hoạch triển khai từ CP1 đến CP2
 
-**Ngày 26/12/2026, giờ Hà Nội.** Đội xác nhận đã nộp CP1. Đội đã duyệt kế hoạch, hoàn thiện luồng chính trước, Gemini để sau. **CP2 lúc 12:30**. Chốt nội dung lúc 12:15. Dừng thêm tính năng lúc 14:06, CP3 trước 15:30.
+**Ngày 26/12/2026, giờ Hà Nội.** Đội xác nhận đã nộp CP1. Đội đã duyệt kế hoạch, hoàn thiện luồng chính trước, Gemini để sau. **CP2 lúc 11:00** theo [form BTC](https://docs.google.com/forms/d/e/1FAIpQLSdXCo_jQFJqyTowKyflAfaRDIhWmGWPfIsc-Ko0aY2uQf8QFA/viewform). Dừng thêm tính năng lúc 14:06, CP3 trước 15:30.
 
 Đọc [quy tắc dự án](../AGENTS.md), [CP1 chốt ở 9e26a01](../output/pdf/Deadline-Radar-HUST-CP1.md), [README](../README.md) và [DEMO](../DEMO.md). Khi tiếp tục, kiểm tra giờ, Git và ô chưa xong ở mục 6. Giữ nguyên các mốc nộp nếu bắt đầu muộn.
 
@@ -107,22 +107,51 @@ Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin
 
 ### Từ 10:00 đến CP2
 
-- [x] **1 · 10:05–10:15 · Hồ sơ và đáp án.** A bỏ khoa mặc định cho hồ sơ mới trong `lib/domain.ts`, `app/page.tsx`, `components/Profile.tsx`. Giữ trường khoa theo kiểm tra hiện có. Đồng bộ `tests/demo.spec.ts` để điền khoa rõ ràng. B ghi bộ ba dòng và đáp án vào `tests/cases.md`, dùng lại `fixtures/demo.ts` cho lịch ban đầu. Kiểm tra hồ sơ mới ngoài Toán - Tin, đọc lại lịch cũ, chuyển lớp và đặt lại mẫu. Đã đạt 2 ca Chrome 1366×768, gồm hồ sơ Điện tử, Mạch điện, lớp 012347.
-- [x] **2 · 10:15–10:45 · Lọc nhiều tin.** B giữ `extract` cho từng tin, bổ sung xử lý theo đợt trong `lib/extract.ts` hoặc `lib/feed.ts` nếu cần. Dùng lại `lib/domain.ts`, `lib/match.ts` và `lib/validate.ts`. Viết `tests/feed.test.ts` cho bộ ba dòng, mâu thuẫn trong cùng đợt, tin lặp, đổi nguồn và mẫu FAMI. A chuẩn bị hiển thị theo dữ liệu đã thống nhất, chưa đổi luồng đang chạy. Kiểm tra bằng `npm.cmd test` và một tin cũ ngoài mẫu. Đạt 11/11 ca logic khi hoàn tất bước này.
-- [x] **3 · 10:45–11:15 · Bản tin chạy từ đầu đến cuối.** B kiểm tra tình trạng khóa Gemini lúc 10:45, không chờ khóa. A nối `components/NoticeInput.tsx` và `app/page.tsx` vào bản tin, tách `components/ClassFeed.tsx` nếu cần. Dùng lại `components/ReviewPanel.tsx` và `components/DeadlineList.tsx`. B kiểm tra quyết định trên từng tin khi sửa, duyệt và bỏ qua. Đồng bộ nhãn, số đếm, phần ngoài lề, lịch trống và cách thử trong README, DEMO. Chạy đủ bốn khung hình và tải lại. Đã chạy 14/14 lượt Chrome trên hai cỡ, gồm chọn việc thứ hai trước và đối chiếu hai lớp ngoại tuyến. Ô dán thu gọn sau khi lọc nhiều tin để lịch luôn thấy được trong ví dụ. Chưa tích hợp Gemini theo yêu cầu.
+- [x] **1 · Hồ sơ và đáp án.** A bỏ khoa mặc định cho hồ sơ mới trong `lib/domain.ts`, `app/page.tsx`, `components/Profile.tsx`. Giữ trường khoa theo kiểm tra hiện có. Đồng bộ `tests/demo.spec.ts` để điền khoa rõ ràng. B ghi bộ ba dòng và đáp án vào `tests/cases.md`, dùng lại `fixtures/demo.ts` cho lịch ban đầu. Kiểm tra hồ sơ mới ngoài Toán - Tin, đọc lại lịch cũ, chuyển lớp và đặt lại mẫu. Đã đạt 2 ca Chrome 1366×768, gồm hồ sơ Điện tử, Mạch điện, lớp 012347.
+- [x] **2 · Lọc nhiều tin.** B giữ `extract` cho từng tin, bổ sung xử lý theo đợt trong `lib/extract.ts` hoặc `lib/feed.ts` nếu cần. Dùng lại `lib/domain.ts`, `lib/match.ts` và `lib/validate.ts`. Viết `tests/feed.test.ts` cho bộ ba dòng, mâu thuẫn trong cùng đợt, tin lặp, đổi nguồn và mẫu FAMI. A chuẩn bị hiển thị theo dữ liệu đã thống nhất, chưa đổi luồng đang chạy. Kiểm tra bằng `npm.cmd test` và một tin cũ ngoài mẫu. Đạt 11/11 ca logic khi hoàn tất bước này.
+- [x] **3 · Bản tin chạy từ đầu đến cuối.** B kiểm tra tình trạng khóa Gemini lúc 10:45, không chờ khóa. A nối `components/NoticeInput.tsx` và `app/page.tsx` vào bản tin, tách `components/ClassFeed.tsx` nếu cần. Dùng lại `components/ReviewPanel.tsx` và `components/DeadlineList.tsx`. B kiểm tra quyết định trên từng tin khi sửa, duyệt và bỏ qua. Đồng bộ nhãn, số đếm, phần ngoài lề, lịch trống và cách thử trong README, DEMO. Chạy đủ bốn khung hình và tải lại. Đã chạy 14/14 lượt Chrome trên hai cỡ, gồm chọn việc thứ hai trước và đối chiếu hai lớp ngoại tuyến. Ô dán thu gọn sau khi lọc nhiều tin để lịch luôn thấy được trong ví dụ. Chưa tích hợp Gemini theo yêu cầu.
 - [x] **Nhánh song song · 10:05–10:35 · Thử FAMI, không chặn bước 1–3.** C phác trước khung CP2 theo mục 5 và thử nguồn công khai trên máy thi và so sánh bài gốc với `fixtures/demo.ts`. Nếu khả thi, dùng đường đọc phía máy chủ `app/api/fami/route.ts` giới hạn ở trang FAMI đã chọn, không nhận URL tùy ý, giới hạn thời gian 8 giây, không gửi hồ sơ. Thử danh sách, bài chi tiết, trang lỗi và mất mạng. Ghi mức đạt ở đây. Nếu sau 15 phút chưa rõ cách đọc ổn định, chuyển sang bản rút gọn có nhãn. Đã kiểm tra danh sách, ngày đăng 19/12/2026, tiêu đề, liên kết, ba mốc và câu dẫn trên máy thi. Bài trực tiếp dùng giờ lấy từ văn bản. Bản rút gọn diễn đạt lại mốc thực tập, giữ hai câu trích đầu.
-- [x] **4 · 11:15–11:40 · Kiểm tra nguồn và trường hợp sai.** Chỉ khi bước 3 đạt và thử FAMI thành công mới nối kết quả qua cùng luồng trong `app/page.tsx`. `components/ReviewPanel.tsx` hiện gắn cứng liên kết FAMI mẫu, cần dùng đúng URL của từng bài. Nếu chỉ lấy được tiêu đề, báo đúng giới hạn. Không ghép mốc trích sẵn vào bài vừa tải. Đồng bộ `tests/local.spec.ts`, README và DEMO. Thử FAMI không phản hồi trong khi tin dán vẫn dùng được, nhầm khoa, hai lớp và xung đột. Giữ AI ngoài luồng bắt buộc đến CP2. Đã nối một bài qua API chỉ cho hồ sơ cá nhân phù hợp. Đạt kiểm tra nguồn thật khi lưu rồi tải lại, ca đổi ngày tổng hợp, ca nguồn treo 8 giây, JSON thiếu, HTTP 502 và sai khoa trên hai cỡ Chrome.
-- [x] **5 · 11:40–12:00 · Chốt bản minh họa.** A và B chạy `npm.cmd test`, `npm.cmd run build`, `npm.cmd start`. Đặt `RADAR_URL` trỏ đến `http://127.0.0.1:3000` rồi chạy `npx.cmd playwright test` theo [cấu hình](../playwright.config.ts). Kiểm tra Chrome 390×844 và 1366×768, console, bàn phím, một đầu vào sai, mất mạng sau khi mở và khôi phục. C chụp hoặc phác thảo bốn khung. Kết quả 10:24 trên máy phát triển, build thành công, 13/13 ca logic và 18/18 lượt Chrome. Đã thử riêng nguồn thật trên bản production từ hồ sơ đến tải lại. Đã kiểm tra tràn ngang và console trong luồng chính. Chưa thử máy chiếu HDMI.
-- [x] **6 · 12:00–12:15 · Hoàn thiện hồ sơ CP2.** C cập nhật đúng hai tệp bên dưới, giữ đường dẫn trong README và DEMO. A đọc thử trên máy chiếu, B đối chiếu từng tuyên bố với bản được kiểm tra. Đã xuất 4 ảnh Chrome 390×844 thành một sơ đồ, kiểm tra bố cục ở 1366×768 và đối chiếu 5 dòng kỹ thuật. Đội cần đối chiếu mẫu BTC, kiểm tra trên thiết bị chiếu thực tế và nộp.
+- [x] **4 · Kiểm tra nguồn và trường hợp sai.** Chỉ khi bước 3 đạt và thử FAMI thành công mới nối kết quả qua cùng luồng trong `app/page.tsx`. `components/ReviewPanel.tsx` hiện gắn cứng liên kết FAMI mẫu, cần dùng đúng URL của từng bài. Nếu chỉ lấy được tiêu đề, báo đúng giới hạn. Không ghép mốc trích sẵn vào bài vừa tải. Đồng bộ `tests/local.spec.ts`, README và DEMO. Thử FAMI không phản hồi trong khi tin dán vẫn dùng được, nhầm khoa, hai lớp và xung đột. Giữ AI ngoài luồng bắt buộc đến CP2. Đã nối một bài qua API chỉ cho hồ sơ cá nhân phù hợp. Đạt kiểm tra nguồn thật khi lưu rồi tải lại, ca đổi ngày tổng hợp, ca nguồn treo 8 giây, JSON thiếu, HTTP 502 và sai khoa trên hai cỡ Chrome.
+- [x] **5 · Chốt bản minh họa.** A và B chạy `npm.cmd test`, `npm.cmd run build`, `npm.cmd start`. Đặt `RADAR_URL` trỏ đến `http://127.0.0.1:3000` rồi chạy `npx.cmd playwright test` theo [cấu hình](../playwright.config.ts). Kiểm tra Chrome 390×844 và 1366×768, console, bàn phím, một đầu vào sai, mất mạng sau khi mở và khôi phục. C chụp hoặc phác thảo bốn khung. Kết quả 10:24 trên máy phát triển, build thành công, 13/13 ca logic và 18/18 lượt Chrome. Đã thử riêng nguồn thật trên bản production từ hồ sơ đến tải lại. Đã kiểm tra tràn ngang và console trong luồng chính. Chưa thử máy chiếu HDMI.
+- [x] **6 · Hoàn thiện hồ sơ CP2.** C cập nhật đúng hai tệp bên dưới, giữ đường dẫn trong README và DEMO. A đọc thử trên máy chiếu, B đối chiếu từng tuyên bố với bản được kiểm tra. Đã xuất 4 ảnh Chrome 390×844 thành một sơ đồ, kiểm tra bố cục ở 1366×768 và đối chiếu 5 dòng kỹ thuật. Đã đối chiếu form. Kiểm tra máy chiếu dành cho phần demo sau CP2.
 - [x] **Thử Teams theo phê duyệt bổ sung.** Thư mục extension dùng quyền activeTab và scripting. lib/useSources.ts chuyển tin sang bộ đọc hiện có. Dừng khi đổi nhóm hoặc hồ sơ. Kiểm tra với tests/teams.mjs trong trình duyệt tách biệt, không dùng tài khoản thật. Giữ demo CP2 bằng dữ liệu tự tạo.
-- [ ] **7 · 12:15–12:30 · Đội nộp CP2.** Đối chiếu mẫu BTC nếu đã có. Mở ảnh xuất cuối và kiểm tra liên kết ở chế độ người xem nếu dùng liên kết. Đại diện đội gửi và lưu xác nhận. Chỉ đánh dấu đã nộp khi đội xác nhận. Nếu chưa có biểu mẫu, liên hệ BTC qua đầu mối của đội và giữ bộ hồ sơ sẵn sàng.
+- [ ] **7 · Nộp CP2 trước 11:00.** Thực hiện theo sáu mục bên dưới. Chờ đội xác nhận đã gửi.
 
 **Điểm kiểm tra.** Sau bước 2 phải phân loại đúng ba dòng mà không làm hỏng luồng một tin. Sau bước 4 chạy được ít nhất bản cục bộ ngay cả khi mọi kết nối ngoài đều lỗi. Sau bước 6, người không tham gia làm ảnh phải lần theo được một lần duyệt từ đầu tới cuối.
 
-### Hai tệp CP2 đã chuẩn bị
+### CP2 · Deadline Radar · Đội Damn · HUST
 
-1. [output/cp2/luong.png](../output/cp2/luong.png) dùng bốn khung ở mục 5, nằm trong giới hạn 2–5 màn hình. Có mũi tên vào bản tin, mở duyệt, lưu và quay lại. Thể hiện tin ngoài lề, nhánh giữ hạn, kết quả thực tế và nguồn dữ liệu. Có thể dùng liên kết Figma/FigJam nếu đội chọn. Bỏ dòng phụ khiến người xem hiểu sản phẩm chỉ dành cho một khoa.
-2. [output/cp2/ky-thuat.md](../output/cp2/ky-thuat.md) gồm 3–5 dòng. Nội dung đã cập nhật theo bản chạy, lấy trực tiếp từ tệp kỹ thuật khi nộp.
+**Hạn trên [form BTC](https://docs.google.com/forms/d/e/1FAIpQLSdXCo_jQFJqyTowKyflAfaRDIhWmGWPfIsc-Ko0aY2uQf8QFA/viewform) là 11:00 ngày 26/12/2026, giờ Hà Nội.** Nếu trễ, nộp ngay. BTC chỉ nhắc nhở, không trừ điểm CP2. Phải hoàn tất cả ba checkpoint trước 15:30 để được xét giải.
+
+**Bốn màn hình đã có trong ảnh**, đáp ứng yêu cầu 2–5 màn hình. Form không yêu cầu sản phẩm chạy được.
+
+| Màn hình | Điều cần thấy |
+|---|---|
+| 1. Khai báo lớp | Lưu mã lớp 162345 để lọc bản tin. |
+| 2. Bản tin | Dán ba tin. Một gia hạn cần duyệt, một tin thiếu ngày cần xác minh và một tin tìm bút ngoài lề. |
+| 3. Đối chiếu | Mở Báo cáo tuần 3, kiểm tra mã lớp, nguồn và câu gốc. Lịch vẫn ghi 17:00 ngày 06/01/2027 cho đến khi sinh viên duyệt. |
+| 4. Kết quả | Chọn Cập nhật hạn. Lịch chỉ có một Báo cáo tuần 3, hạn mới 20:00 ngày 08/01/2027. |
+
+Bỏ qua hoặc Esc giữ hạn cũ. Hai hạn mâu thuẫn cần xác minh. Lớp 162346 vẫn nộp theo hạn cũ.
+
+**Điền sáu mục trên form**
+
+- [ ] 1–3. Điền Damn, chọn Hanoi University of Science and Technology (HUST), kiểm tra email đại diện theo hồ sơ CP1 riêng của đội.
+- [ ] 4. Tải trực tiếp một ảnh gộp flow và wireframe (282.268 byte). Form nhận PNG/JPG, PDF hoặc Doc, tối đa 5 tệp, 10 MB mỗi tệp. Không nộp liên kết thiết kế.
+- [ ] 5. Dán bốn dòng bên dưới vào ô phương án kỹ thuật.
+- [ ] 6. Đề xuất chọn **Không thay đổi**. CP1 và CP2 đều tổng hợp hạn theo lớp để sinh viên đối chiếu và duyệt. Chỉ đổi ví dụ minh họa từ đăng ký đồ án sang gia hạn báo cáo.
+- [ ] Đại diện đội kiểm tra tệp đã tải xong, đọc lại thông tin, gửi và lưu xác nhận. Nếu lỗi tải lên, thử lại bằng chính ảnh PNG. Nếu lỗi tiếp diễn, ghi lại lỗi và báo BTC ngay.
+
+**Phương án kỹ thuật để dán vào form**
+
+~~~
+Giao diện dùng Next.js, React và TypeScript. Máy chủ Next.js đọc thông báo công khai từ FAMI.
+Trình duyệt tách tin theo quy tắc, lọc theo mã lớp và đối chiếu hạn mới với lịch đã lưu.
+Hồ sơ và lịch lưu trong localStorage trên trình duyệt. Chỉ cập nhật hạn khi sinh viên duyệt.
+Bản hiện tại chưa gọi AI. Nhóm dự kiến dùng Gemini để trích hạn từ tin đã ẩn thông tin cá nhân trước bước đối chiếu.
+~~~
+
+[Tệp ảnh nộp](../output/cp2/luong.png) · [Ghi chú kỹ thuật](../output/cp2/ky-thuat.md). Dùng bốn dòng trên cho form.
 
 ### Sau CP2 đến CP3
 
@@ -180,6 +209,134 @@ Zalo ngoài phạm vi đã chốt. Để sau việc quét khi trình duyệt đ�
 
 ## 9. Câu hỏi mở không cản trở luồng chính
 
-- C xác minh mẫu CP2, kênh nộp, người phụ trách A/B/C, người trình bày và máy HDMI. Nếu BTC bổ sung trường, cập nhật hai tệp CP2 theo mẫu.
+- C kiểm tra xác nhận nộp CP2, phân công A/B/C, người trình bày và máy HDMI.
 - B kiểm tra các giao diện sau đăng nhập và điều kiện thử Gemini. Chỉ ghi trạng thái, không đưa khóa hay nội dung riêng vào repo.
 - Đội xác nhận repo công khai và người có quyền push trước CP3.
+
+## 10. Kế hoạch cập nhật luồng cốt lõi sau khi duyệt
+
+### Mục tiêu và điều kiện hoàn thành
+
+Giữ sản phẩm tập trung vào một việc duy nhất: **lọc tin theo lớp → duyệt thay đổi deadline → cập nhật lịch**. Bổ sung các thao tác giúp luồng an toàn hơn khi có nhiều tin, có thể hoàn tác và có thể đưa demo về trạng thái sạch nhanh chóng.
+
+- Người dùng có thể nhận một lần mọi đề xuất đủ căn cứ trong bản tin hiện tại.
+- Mục `Cần xác minh`, xung đột, sai lớp và ngoài lề không bị nhận tự động.
+- Sau mỗi lần cập nhật, có thể hoàn tác đúng thay đổi vừa ghi và lịch, số đếm, lịch thay đổi cùng quay về trước đó.
+- Giao diện phân biệt rõ chưa đổi, chờ duyệt và đã đổi, đồng thời giữ câu gốc, nguồn, hạn cũ và hạn mới.
+- Đặt lại demo khôi phục đúng hồ sơ mẫu, deadline ban đầu và phiên bản tin sạch.
+- Luồng cũ duyệt từng mục vẫn hoạt động như trước.
+
+### Vị trí trong demo và tiêu chí chấm
+
+Các cập nhật phục vụ đoạn 0:50–3:25 của `DEMO.md`, nơi đội dán nhiều tin, chọn mục đủ căn cứ và chứng minh chỉ deadline đúng lớp được đổi. Chúng tăng chức năng và độ dễ dùng, đồng thời làm rõ việc hệ thống không tự nhận mục chưa chắc chắn.
+
+### Hiện trạng đã đọc
+
+- `app/page.tsx` giữ trạng thái bản tin, đề xuất đang chọn, lịch và hàm `approve()` cho một đề xuất.
+- `lib/feed.ts` tạo `proposals`, `warnings`, `chatter`, `bulletins`; `canApprove()` xác định đề xuất đủ điều kiện.
+- `lib/match.ts` có `commitItem()` để ghi một đề xuất vào danh sách deadline.
+- `lib/store.ts` và `lib/storage.ts` lưu `Calendar` vào localStorage, kiểm tra phiên bản và phát hiện thay đổi từ tab khác.
+- `components/ClassFeed.tsx` hiển thị nhóm bản tin và mở từng đề xuất, chưa có nút nhận hàng loạt.
+- `components/ReviewPanel.tsx` chỉ nhận, bỏ qua hoặc sửa một đề xuất mỗi lần.
+- `components/DeadlineList.tsx` đã hiển thị lịch cũ, lịch mới, lịch thay đổi và `Đã biết`.
+- `components/Overview.tsx` đã có số đếm tin đến, trùng/rác, đã đọc, chờ duyệt và trong lịch.
+- `fixtures/demo.ts`, `tests/demo.spec.ts`, `tests/calendar.spec.ts`, `tests/feed.test.ts`, `README.md`, `DEMO.md` là dữ liệu, kiểm thử và tài liệu phải đồng bộ.
+- `app/globals.css` và `extension/tokens.css` là nguồn token hiện có.
+
+### Quyết định và ranh giới
+
+- Nút nhận hàng loạt chỉ xử lý proposal đang `canApprove()`. Không nhận `verify`, `excluded`, `duplicate`, mục đã bỏ qua hoặc đề xuất có xung đột.
+- Ghi hàng loạt thành một lần `save()` để localStorage và giao diện cập nhật nguyên tử. Nếu lưu lỗi, không đánh dấu proposal nào đã nhận.
+- Hoàn tác dùng một snapshot `Calendar` ngay trước lần ghi gần nhất trong phiên. Không đổi schema `Calendar` và không tạo lịch sử nhiều bước. Tải lại trang sẽ không giữ nút hoàn tác.
+- Sau khi hoàn tác, tính lại proposal từ deadline đã khôi phục. Không khôi phục nguồn ngoài hoặc dữ liệu đã bị người dùng thay thế.
+- Nút đặt lại demo tiếp tục dùng `initialCalendar(mode)` và chỉ tác động hồ sơ mẫu đang mở. Không thêm nút xóa dữ liệu cá nhân.
+- Không thêm Hôm nay, Radar 14 ngày, buổi học, việc riêng, nhắc tự động, hoàn thành hoặc AI xếp lịch trong kế hoạch này.
+
+### Danh sách đồng bộ bắt buộc
+
+| Thay đổi | Nơi giống hệt/liên quan/bị ảnh hưởng |
+|---|---|
+| Nhận hàng loạt | `app/page.tsx`, `components/ClassFeed.tsx`, `lib/feed.ts`, `lib/match.ts`, `tests/feed.test.ts`, `tests/demo.spec.ts`, `README.md`, `DEMO.md` |
+| Hoàn tác lần ghi gần nhất | `app/page.tsx`, `components/DeadlineList.tsx` hoặc vùng confirmation, `tests/calendar.spec.ts`, `tests/demo.spec.ts`, `README.md`, `DEMO.md` |
+| Trạng thái và nhóm hiển thị | `components/ClassFeed.tsx`, `components/Overview.tsx`, `components/ReviewPanel.tsx`, `app/globals.css`, `tests/demo.spec.ts` |
+| Đặt lại demo và dữ liệu sạch | `app/page.tsx`, `fixtures/demo.ts`, `tests/demo.spec.ts`, `README.md`, `DEMO.md` |
+| Hồ sơ và lịch sau khi nhận | `lib/domain.ts`, `lib/storage.ts`, `lib/match.ts`, `components/DeadlineList.tsx`, `tests/feed.test.ts`, `tests/calendar.spec.ts` |
+
+Sau mỗi bước phải tìm lại nhãn cũ và tên hàm liên quan, rồi thử ít nhất một nơi ngoài component vừa sửa.
+
+### Luồng người dùng và dữ liệu
+
+1. Chọn hồ sơ lớp và dán nhiều tin.
+2. `readBatch()` và `buildFeed()` tạo proposal theo lớp, vai trò, hạn và nguồn.
+3. Bản tin hiển thị `Cần duyệt`, `Cần xác minh`, `Ngoài lề`, `Không áp dụng` và `Đã có trong lịch`.
+4. Chọn từng mục để xem câu gốc hoặc bấm `Nhận các mục rõ ràng`.
+5. Hệ thống lọc bằng `canApprove()`, gọi `commitItem()` trên bản sao deadline và ghi một lần qua `save()`.
+6. Giao diện cập nhật `accepted`, số đếm, lịch và lịch thay đổi. Snapshot trước khi ghi được giữ cho một lần hoàn tác.
+7. Bấm `Hoàn tác` để ghi snapshot cũ, tính lại proposal và đưa focus về nút vừa thao tác.
+8. Bấm `Đặt lại ví dụ` để khôi phục `initialCalendar(mode)` và xóa phiên bản tin đang phân tích.
+
+### Các bước thực hiện theo thứ tự
+
+#### Bước 1 · Chốt hàm ghi hàng loạt và trạng thái hoàn tác
+
+- **File:** `app/page.tsx`, chỉ bổ sung kiểu trong `lib/store.ts` nếu thật sự cần.
+- **Thay đổi:** Tách logic ghi một proposal thành hàm dùng chung, thêm hàm nhận danh sách proposal đủ điều kiện, lưu snapshot trước khi ghi và thêm `undoLastSave()`.
+- **Đồng bộ:** `commitItem()`, `save()`, `savedId`, `accepted`, `review`, `message`, reset và lỗi lưu.
+- **Kiểm tra:** test nhiều proposal độc lập, proposal xung đột không được ghi, lỗi localStorage không làm đổi lịch, hoàn tác trả đúng deadline ban đầu.
+
+#### Bước 2 · Thêm nút nhận các mục rõ ràng
+
+- **File:** `components/ClassFeed.tsx`, `app/page.tsx`, `app/globals.css`.
+- **Thay đổi:** Hiển thị số lượng và nút hành động khi có từ hai proposal `canApprove()` trở lên. Giữ duyệt từng mục và không biến mục cần xác minh thành nút nhận.
+- **Đồng bộ:** `Overview` giảm số chờ duyệt sau ghi, các mục chưa nhận giữ đúng nhóm, focus về bản tin hoặc thông báo thành công.
+- **Kiểm tra:** nhận hai deadline khác nhau, thử cùng lúc một mục hợp lệ và một mục xung đột, kiểm tra điện thoại và bàn phím.
+
+#### Bước 3 · Hiển thị rõ trạng thái và hoàn tác
+
+- **File:** `components/ClassFeed.tsx`, `components/DeadlineList.tsx`, `components/ReviewPanel.tsx`, `components/Overview.tsx`, `app/globals.css`.
+- **Thay đổi:** Chuẩn hóa nhãn trạng thái, thêm `Hoàn tác` cạnh thông báo ghi thành công, giữ chi tiết nguồn và câu gốc trong mọi trạng thái.
+- **Đồng bộ:** Không đổi ý nghĩa số đếm, không xóa `previousDue`, không tạo modal chồng modal, không phá focus khi đóng bảng.
+- **Kiểm tra:** duyệt từng mục, nhận hàng loạt, hoàn tác, tải lại sau hoàn tác, kiểm tra câu gốc và nguồn trong lịch, thử Esc và Tab.
+
+#### Bước 4 · Củng cố đặt lại demo và tài liệu
+
+- **File:** `app/page.tsx`, `fixtures/demo.ts`, `tests/demo.spec.ts`, `tests/calendar.spec.ts`, `README.md`, `DEMO.md`.
+- **Thay đổi:** Xác nhận đặt lại xóa đúng phiên bản bản tin, phục hồi deadline 17:00 ban đầu và cập nhật cách trình diễn nhận hàng loạt/hoàn tác cùng phương án lỗi.
+- **Đồng bộ:** Giữ dữ liệu mẫu tự tạo, không thay đổi hồ sơ cá nhân, cập nhật `AI Usage` chỉ nếu dùng công cụ mới.
+- **Kiểm tra:** chạy demo từ trạng thái sạch, đặt lại hai lớp mẫu, nhận rồi hoàn tác, tải lại, kiểm tra lớp 162346 vẫn không áp dụng gia hạn lớp 162345.
+
+### Điểm kiểm tra
+
+- Sau Bước 1, `npm.cmd test` phải qua và luồng duyệt một mục không đổi.
+- Sau Bước 3, chạy `npm.cmd run build`, rồi Playwright ở kích thước điện thoại và máy chiếu. Kiểm tra console, bàn phím, lỗi lưu và trạng thái dữ liệu.
+- Trước khi gọi hoàn tất, chạy trọn luồng từ trạng thái sạch, thử đầu vào xung đột, mất quyền lưu hoặc tab khác thay đổi lịch, rồi đối chiếu `README.md` và `DEMO.md` với bản chạy.
+
+### Rủi ro và phương án thay thế
+
+| Rủi ro | Mức | Phương án |
+|---|---|---|
+| Proposal hàng loạt phụ thuộc cùng deadline | Cao | Chỉ nhận proposal `canApprove()` trên snapshot hiện tại, loại xung đột và kiểm tra lại sau mỗi commit. Nếu còn mơ hồ, giữ duyệt từng bước. |
+| Hoàn tác ghi đè thay đổi từ tab khác | Cao | Dùng kiểm tra `before` hiện có của `saveCalendar()`. Nếu thất bại, báo lỗi và bỏ snapshot hoàn tác. |
+| Nút mới làm rối luồng demo | Vừa | Chỉ hiện khi có nhiều mục đủ điều kiện, giữ duyệt từng mục làm đường chính. |
+| Giao diện chật trên điện thoại | Vừa | Dùng token hiện có, kiểm tra 320–430 px và không thêm thanh điều khiển cố định. |
+| Đặt lại nhầm lịch cá nhân | Cao | Chỉ cho nút trên mode mẫu, giữ điều kiện `demo` hiện tại và không thêm xóa dữ liệu cá nhân. |
+
+### Để sau
+
+- Hôm nay, Radar 14 ngày, 7 ngày tới.
+- Xếp deadline thành buổi học và giới hạn buổi mỗi ngày.
+- Việc riêng, nhắc tự động, đánh dấu hoàn thành.
+- 49 tin mẫu, lưu trữ tin bị loại lâu dài.
+- AI đọc tin thật hoặc AI xếp lịch.
+
+### Câu hỏi mở
+
+Không có câu hỏi làm đổi hướng kế hoạch. Nếu nhận hàng loạt không thể bảo đảm tính nguyên tử với `save()` hiện có, sẽ giữ nút duyệt từng mục và báo lại trước khi đổi hành vi.
+
+### Trạng thái thực hiện
+
+- [x] Bước 1–3: ghi hàng loạt, hoàn tác trong phiên và nhãn hành động đã triển khai.
+- [x] Bước 4: `README.md`, `DEMO.md` và bộ kiểm thử đã cập nhật.
+- [x] `npm.cmd test`: 21/21 ca logic.
+- [x] `npm.cmd run build`: thành công.
+- [x] Playwright `calendar.spec.ts` và `demo.spec.ts` trên phone/projector: 6/6 ca đạt, gồm ca nhận hàng loạt và hoàn tác.

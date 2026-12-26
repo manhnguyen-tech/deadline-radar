@@ -3,7 +3,7 @@ import { CalendarSearch, Info, ChevronRight, Inbox, MailOpen } from "lucide-reac
 import { classLabel, displayTime } from "../lib/domain";
 import { canApprove, type Feed, type Proposal } from "../lib/feed";
 
-export function ClassFeed({feed,open,listening,markRead,locate}:{markRead:(ids:string[])=>void;locate:(id:string)=>void;listening:string;feed:Feed;open:(id:string)=>void}) {
+export function ClassFeed({feed,open,listening,markRead,locate,acceptAll}:{markRead:(ids:string[])=>void;locate:(id:string)=>void;listening:string;feed:Feed;open:(id:string)=>void;acceptAll:(ids:string[])=>void}) {
   const {proposals,chatter,warnings,bulletins}=feed;
   const active=proposals.filter(p=>!p.skipped);
   const ready=active.filter(canApprove);
@@ -47,7 +47,10 @@ export function ClassFeed({feed,open,listening,markRead,locate}:{markRead:(ids:s
   return <section aria-labelledby="feed-title" className="card feed">
     <div className="row sectionHead">
       <h2 className="line" id="feed-title" tabIndex={-1}><Inbox/>Thông báo theo lớp</h2>
-      <span className={ready.length?"badge":"sr"}>{ready.length} cần duyệt</span>
+      <div className="line">
+        <span className={ready.length?"badge":"sr"}>{ready.length} cần duyệt</span>
+        {ready.length>1 && <button className="primary" onClick={()=>acceptAll(ready.map(p=>p.id))}>Nhận các mục rõ ràng ({ready.length})</button>}
+      </div>
     </div>
     {!proposals.length && !warnings.length && !chatter.length && !bulletins.length ?
       <div className="empty">

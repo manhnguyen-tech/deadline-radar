@@ -14,6 +14,7 @@ Sinh viên HUST chọn lớp, dán thông báo và kiểm tra hạn phù hợp t
 | Văn bản tự nhập | Tách từng dòng sau khi bấm phân tích | Bỏ dữ liệu riêng, dán và bấm Phân tích |
 | Bản tin | Đọc theo quy tắc, lọc lớp, vai trò, tách tin cần xác minh, ngoài lề và không áp dụng | Mở xem lý do, đối chiếu câu gốc, xác minh tin chưa rõ |
 | Hạn mới, gia hạn | Gộp trùng, so sánh hai hạn, chặn xung đột | Sửa ngày giờ, nơi thực hiện, duyệt từng việc hoặc bỏ qua |
+| Nhận hàng loạt và hoàn tác | Chỉ đưa các đề xuất đủ căn cứ vào một lần ghi, giữ mục cần xác minh và xung đột | Bấm **Nhận các mục rõ ràng** khi có nhiều mục, hoặc tiếp tục duyệt từng việc. Có thể bấm **Hoàn tác** ngay sau khi ghi |
 | Lịch tháng | Hạn đã lưu có viền liền, đề xuất chưa lưu có viền đứt. Mở tháng của hạn gần nhất khi vào lịch | Chọn nhãn giờ để xem chi tiết, bấm tên việc trong Deadline để tìm trên lịch |
 | Lịch thay đổi | Giữ lần gia hạn mới nhất của từng việc kể từ bản cập nhật này, kể cả sau khi tải lại | Chọn Xem để tìm hạn mới. Đã biết bỏ đánh dấu và giữ cả hai mốc để đối chiếu |
 | Demo | Tách dữ liệu hai lớp mẫu khỏi lịch cá nhân | Chọn hồ sơ, ví dụ mẫu và đặt lại từng lớp |
@@ -36,6 +37,7 @@ Hạn nộp bài tập số 5 dời sang tối mai nhé.
 ~~~
 
 3. Chọn **Báo cáo tuần 3** trong bản tin. So sánh hai hạn, xem câu gốc và bấm **Cập nhật hạn**. Lịch còn đúng một việc, hạn mới 20:00 ngày 08/01/2027. Tải lại rồi bấm dấu ngoặc kép cạnh tên nguồn trong lịch để kiểm tra. Chuyển lớp 162346 và dán lại đoạn trên. Xem **Không áp dụng** và hạn 06/01.
+   Khi có nhiều deadline đủ căn cứ, nút **Nhận các mục rõ ràng** ghi chúng trong một lần. Nếu cần thử lại, bấm **Hoàn tác** trong thông báo thành công. Mục **Cần xác minh** và xung đột vẫn phải duyệt riêng.
 4. Trở về 162345. Trong **Ví dụ mẫu**, thử **Hai hạn mâu thuẫn** rồi **Phân tích**. Bỏ qua để giữ lịch. Thử **Đăng ký Đồ án 2**, mở **2 mốc bị loại** và kiểm tra hạn sinh viên 15:00 ngày 10/01/2027 trên eHUST. Các ví dụ chọn sẵn có nhãn **Dữ liệu mẫu**.
 
 ## Văn bản tự nhập
@@ -77,7 +79,7 @@ Bài trùng tiêu đề và nội dung sau khi chuẩn hóa chữ hoa, chữ th�
 
 ## Thử Teams Web trên Chrome
 
-Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Đã thử trên Chrome với tài khoản thật** cho Teams (chat cá nhân), FAMI Thi LT và chuông eHUST. Outlook nhận một thư, gộp lần nhập lại và nhận riêng phần bôi đen. Messenger nhận một tin đang hiện và một tin khi cuộn trong cùng nhóm, sau đó dừng theo dõi thành công. Sau khi sửa bộ đọc, quét lại tin có nhãn “Tin thử Radar —” trong nhóm đã tạo đúng một đề xuất Hạn mới, giữ nguyên câu gốc. Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
+Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Bộ kiểm thử trong repo dùng Chrome tách biệt và giao diện mô phỏng, chưa xác minh tài khoản thật trong phiên CP3 này.** cho Teams (chat cá nhân), FAMI Thi LT và chuông eHUST. Outlook nhận một thư, gộp lần nhập lại và nhận riêng phần bôi đen. Messenger nhận một tin đang hiện và một tin khi cuộn trong cùng nhóm, sau đó dừng theo dõi thành công. Sau khi sửa bộ đọc, quét lại tin có nhãn “Tin thử Radar —” trong nhóm đã tạo đúng một đề xuất Hạn mới, giữ nguyên câu gốc. Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
 
 1. Trong Chrome, mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển** → **Tải tiện ích đã giải nén** (Load unpacked) → chọn thư mục [extension](extension) chứa manifest.json. Ghim Deadline Radar.
 2. Cùng hồ sơ Chrome, mở đúng một tab [Radar trên máy](http://127.0.0.1:3030/) sau khi cài. Nếu đã mở, tải lại. Chọn hồ sơ mẫu 162345 và đặt lại ví dụ trước khi kết nối.
