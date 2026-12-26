@@ -19,6 +19,7 @@ test("Hồ sơ, hai lớp, xác nhận, xung đột và khôi phục",async({pag
     await checkWidth(page);
     await page.screenshot({path:".checks/"+info.project.name+"-"+name+".png"});
   };
+  await page.route("**/api/fami",route=>route.fulfill({json:{}}));
   await page.goto("/");
   const dialog=page.locator("dialog"), list=page.locator("article");
   await expect(dialog).toBeVisible();

@@ -22,13 +22,19 @@ Hạn nộp bài tập số 5 dời sang tối mai nhé.
 
 ## Văn bản tự nhập
 
-Mỗi dòng một tin, bỏ qua dòng trắng. Lần phân tích mới thay phần tin dán trước đó. Nếu chỉ có một tin, ứng dụng mở bảng kiểm tra ngay. Với nhiều tin, chọn từng việc trong bản tin để duyệt. Esc giữ bản sửa trong phiên. Đổi đầu vào hoặc hồ sơ sẽ tính lại từ đầu. Ví dụ thêm việc cho lớp 162345, sau đó dán riêng tin gia hạn.
+Mỗi dòng một tin, tối đa 6.000 ký tự mỗi lượt, bỏ qua dòng trắng. Lần phân tích mới thay phần tin dán trước đó. Nếu chỉ có một tin, ứng dụng mở bảng kiểm tra ngay. Với nhiều tin, chọn từng việc trong bản tin để duyệt. Esc giữ bản sửa trong phiên. Đổi đầu vào hoặc hồ sơ sẽ tính lại từ đầu. Ví dụ thêm việc cho lớp 162345, sau đó dán riêng tin gia hạn.
 
 > Đồ án 2, lớp 162345, Bài tập số 5 trên LMS, hạn 09:30 ngày 19/02/2027
 
 > Đồ án 2, lớp 162345, Bài tập số 5 trên LMS, gia hạn từ 09:30 ngày 19/02/2027 đến 15:00 ngày 21/02/2027
 
-**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Không tự truy cập hệ thống trường.
+**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Không đăng nhập hệ thống trường. Messenger cần dán thủ công, Teams và Outlook chưa kết nối.
+
+## Nguồn FAMI
+
+Hồ sơ **cá nhân** khoa Toán - Tin, kỳ 2026.2 có Đồ án 2 hoặc Thực tập kỹ thuật sẽ thử đọc một bài đăng ký nguyện vọng khi mở bản tin. Máy chủ kiểm tra [danh sách công khai](https://fami.hust.edu.vn/thong-bao-sinh-vien/) và chỉ tải bài 2026.2 đã chọn, bỏ dòng liên hệ. Không gửi hồ sơ, tin dán hoặc lịch. Trình duyệt đọc mốc theo cấu trúc bài, kèm ngày đăng, liên kết và câu gốc. Chỉ hỗ trợ hai học phần trên trong bài này.
+
+Nếu mạng lỗi, quá 8 giây, không còn bài trong danh sách hoặc không xác minh được cấu trúc, chọn **Thử lại** hoặc **Ví dụ mẫu → Đăng ký Đồ án 2**. Ví dụ dùng kết quả soạn sẵn có nhãn và hiển thị riêng thay cho bài trực tiếp. Hai lớp mẫu không gọi FAMI.
 
 ## Dữ liệu và kiểm tra
 
@@ -39,11 +45,11 @@ Mỗi dòng một tin, bỏ qua dòng trắng. Lần phân tích mới thay ph�
 
 ## AI Usage
 
-OpenAI Codex hỗ trợ lập kế hoạch, viết giao diện bản tin, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
+OpenAI Codex hỗ trợ lập kế hoạch, viết giao diện bản tin, đường đọc FAMI công khai, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
 
 ## Pre-existing Code & Templates
 
 - [Next.js](https://nextjs.org/), [React và React DOM](https://react.dev/) cho trang và trạng thái giao diện. [TypeScript](https://www.typescriptlang.org/) và các gói @types cho kiểm tra kiểu.
 - [Lucide React](https://lucide.dev/) cho SVG và [Be Vietnam Pro qua Fontsource](https://fontsource.org/fonts/be-vietnam-pro) cho chữ cục bộ. [Playwright Test](https://playwright.dev/) cho kiểm thử trên Chrome.
 - Tự viết luồng xử lý, không dùng template sản phẩm. Phiên bản ghi trong package-lock.json.
-- [FAMI kỳ 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/) là nguồn cho bản rút gọn có hai câu trích về đăng ký và duyệt. Mã lớp, hồ sơ, báo cáo và gia hạn là giả lập.
+- [FAMI kỳ 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/) là bài công khai được đọc trực tiếp và là nguồn cho bản rút gọn có hai câu trích về đăng ký và duyệt. Mã lớp, hồ sơ, báo cáo và gia hạn là giả lập.

@@ -1,9 +1,10 @@
 import { normalize, type Profile, type Scope, type Candidate, type Deadline } from "./domain.ts";
 import { validTime } from "./validate.ts";
 
+export const facultyName=(s:string)=>normalize(s).replace(/^khoa /,"").replace(/\s*[-–]\s*/g,"-");
+
 function exclusion(item: Scope, p: Profile) {
   if (item.term !== p.term) return "Khác học kỳ";
-  const facultyName=(s:string)=>normalize(s).replace(/^khoa /,"").replace(/\s*[-–]\s*/g,"-");
   if (item.faculty && facultyName(item.faculty) !== facultyName(p.faculty)) return "Khác khoa";
   if (item.cohort && normalize(item.cohort) !== normalize(p.cohort)) return "Khác khóa";
   const courses = p.courses.filter(c => normalize(c.name) === normalize(item.course));

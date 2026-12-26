@@ -5,6 +5,8 @@ import { GraduationCap, Radar, RotateCcw } from "lucide-react";
 import { initialCalendar, modes, type Mode } from "../fixtures/demo";
 import { initialProfile } from "../lib/domain";
 import { buildFeed, emptyReview, readBatch, type Notice } from "../lib/feed";
+import { acceptsFami } from "../lib/fami";
+import { useFami } from "../lib/useFami";
 import { ClassFeed } from "../components/ClassFeed";
 import { commitItem, visible } from "../lib/match";
 import { useCalendar } from "../lib/store";
@@ -43,9 +45,13 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   const [notices,setNotices] = useState<Notice[]>([]);
   const [review,setReview] = useState(emptyReview);
   const [selected,setSelected] = useState("");
-  const feed=profile && buildFeed(notices,profile,deadlines,review);
+  const live=!demo && !!profile && acceptsFami(profile);
+  const {article,retry}=useFami(live);
+  const includeLive=live && example!==0;
+  const sources=includeLive && article ? [...notices,article] : notices;
+  const feed=profile && buildFeed(sources,profile,deadlines,review);
   const proposal=feed?.proposals.find(p=>p.id===selected);
-  const resume=notices.length===1 && !review.skipped.length && !!selected;
+  const resume=notices.length===1 && !!selected && !selected.startsWith("fami:") && !review.skipped.includes(selected);
   const [message,setMessage] = useState("");
   const [highlight,setHighlight] = useState("");
   const request = useRef(0);
@@ -54,9 +60,15 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     const timer=setTimeout(()=>setHighlight(""),1800);
     return ()=>clearTimeout(timer);
   },[highlight]);
+  function resetInputReview() {
+    setReview({
+      edits:Object.fromEntries(Object.entries(review.edits).filter(([id])=>id.startsWith("fami:"))),
+      skipped:review.skipped.filter(id=>id.startsWith("fami:"))
+    });
+  }
   function invalidate() {
     request.current++;
-    setBusy(false);setCompact(false);setNotices([]);setSelected("");setReview(emptyReview);setMessage("");
+    setBusy(false);setCompact(false);setNotices([]);setSelected("");resetInputReview();setMessage("");
   }
   function input(value:string,index:number|null) {
     invalidate();setText(value);setExample(index);
@@ -68,6 +80,10 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       document.getElementById("notice")?.focus();
       return;
     }
+    if (text.length>6000) {
+      setMessage("Đoạn tin vượt 6.000 ký tự. Hãy chia thành các đoạn ngắn hơn.");
+      return;
+    }
     if (resume) return setPanel("review");
     const id=++request.current;
     setBusy(true);setMessage("");
@@ -75,7 +91,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     if(id!==request.current) return;
     const batch=readBatch(text,example,profile.term);
     const result=buildFeed(batch,profile,deadlines);
-    setBusy(false);setNotices(batch);setReview(emptyReview);
+    setBusy(false);setNotices(batch);resetInputReview();
     if (batch.length===1) {
       const first=result.proposals.find(p=>p.decision.kind!=="excluded") ?? result.proposals[0];
       open(first?.id ?? "empty");
@@ -119,13 +135,20 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       <NoticeInput count={compact?notices.length:0} expand={()=>setCompact(false)} text={text} setText={input} example={example} busy={busy} resume={resume} run={analyze}/>
       <div role="status">{busy?"Đang phân tích…":message}</div>
       {!panel && error && <p role="alert">{error}</p>}
+      {includeLive && <div className="line fami">
+        {article ? <small>FAMI · <a href={article.url} target="_blank" rel="noreferrer">Đăng ký nguyện vọng {profile.term}</a> · đăng {article.published}</small>
+          : article===null ? <>
+            <small>Chưa đọc được FAMI. Bạn vẫn có thể dán tin hoặc chọn ví dụ mẫu.</small>
+            <button onClick={retry}>Thử lại</button>
+          </> : <small>Đang đọc thông báo FAMI…</small>}
+      </div>}
       {feed && <ClassFeed feed={feed} open={open}/>}
       <DeadlineList items={profile?visible(deadlines,profile):[]} highlight={highlight}/>
     </main>
     {panel==="profile" && <Profile value={draft} change={setDraft} close={()=>setPanel(null)} error={error}
       demo={()=>switchMode("162345")} save={p=>{
         if(save({...data,profile:p})) {
-          invalidate();setDraft(p);setPanel(null);setMessage("Đã lưu hồ sơ.");
+          invalidate();setReview(emptyReview);setDraft(p);setPanel(null);setMessage("Đã lưu hồ sơ.");
         }
       }}/>}
     {panel==="review" && feed && <ReviewPanel feed={feed} proposal={proposal} close={()=>setPanel(null)}

@@ -6,7 +6,7 @@ export type Result = { method:string; items:Candidate[]; warning?:string };
 const method = "Theo quy tắc";
 const format = "Nhập một việc theo dạng “Đồ án 2, lớp 162345, Báo cáo tuần 3, hạn 17:00 ngày 06/01/2027”.";
 
-function parseTime(value:string) {
+export function parseTime(value:string) {
   const match = /^(\d{1,2})[:h](\d{2}) ngày (\d{1,2})\/(\d{1,2})\/(20\d{2})$/iu.exec(value);
   if (!match) return;
   const [,hour,minute,day,month,year] = match;

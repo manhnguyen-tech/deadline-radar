@@ -68,6 +68,7 @@ time strong {font-size:var(--title);line-height:1.25}
 .hour {font-size:var(--sub);letter-spacing:-.03em}
 .source {font-size:var(--sm)}
 .source summary {color:var(--muted)}
+.fami {margin-bottom:var(--l);flex-wrap:wrap}
 .feed {margin-bottom:var(--xl)}
 .feed .card {overflow:hidden}
 .feed .card>*+*,.feed details>*+* {border-top:var(--line)}

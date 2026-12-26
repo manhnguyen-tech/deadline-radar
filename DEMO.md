@@ -22,6 +22,7 @@ Sao chép sẵn [ba dòng tự tạo](README.md#thử-luồng-mẫu). Đây là 
 - **A · Có thay lịch tự động?** Chỉ nút xác nhận mới ghi. Chỉ thao tác Esc rồi mở lại cùng việc.
 - **B · Vì sao lớp kia không đổi?** Mã lớp là điều kiện bắt buộc của tin gia hạn. Chỉ lý do loại ở 162346 và mô tả việc so khớp hạn cũ.
 - **B · AI làm gì?** Codex hỗ trợ viết mã. Chỉ hai nhãn Dữ liệu mẫu và Theo quy tắc. Bộ đọc cục bộ chỉ hỗ trợ câu có cấu trúc như trong README. Tin dán chỉ xử lý tại máy.
+- **B · Nguồn nào chạy thật?** Hai lớp mẫu không gọi mạng. Khi có Internet, dùng hồ sơ cá nhân Toán - Tin, Đồ án 2, kỳ 2026.2 đã chuẩn bị riêng để chỉ bài FAMI có ngày đăng, liên kết và câu gốc. Chỉ thử đọc một bài theo cấu trúc đã kiểm chứng. Nếu nguồn lỗi sau 8 giây, chỉ cảnh báo và chuyển sang bản rút gọn có nhãn. Không có kết nối Teams hay Outlook.
 - **C · Dữ liệu và tác động?** Hồ sơ cục bộ, lớp tự tạo, [nguồn FAMI trong README](README.md). Mở [bộ ca và cách đo](tests/cases.md). Chưa có số đo người dùng.
 
 Kết thúc pitch thực tế **chưa đo**. Diễn tập hỏi đáp **chưa đo**. Đọc thành tiếng cùng thao tác thật, đo riêng hai phần, thử HDMI và quay video dự phòng 1–2 phút.

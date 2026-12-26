@@ -18,12 +18,12 @@ export function NoticeInput({count,expand,text,setText,example,busy,run,resume}:
         <div className="options">{examples.map((ex,i)=>
           <button key={i} className="plain" onClick={()=>{
             setText(ex.text,i);menu.current!.open=false;
-            document.getElementById("notice")?.focus();
+            requestAnimationFrame(()=>document.getElementById("notice")?.focus());
           }}>{ex.title}</button>)}</div>
       </details>
     </div>
     {!count && <>
-    <textarea id="notice" value={text} rows={3} maxLength={6000}
+    <textarea id="notice" value={text} rows={3}
       placeholder="Đồ án 2, lớp 162345, Báo cáo tuần 3 trên LMS, hạn 17:00 ngày 06/01/2027"
       onChange={e=>setText(e.target.value,null)}/>
     <div className="row controls">
