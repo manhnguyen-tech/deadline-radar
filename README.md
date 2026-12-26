@@ -1,8 +1,109 @@
 # Deadline Radar
 
-Sinh viên HUST chọn lớp, dán thông báo và kiểm tra hạn phù hợp trước khi lưu. Lịch và hồ sơ ở trình duyệt trên thiết bị này.
+> Trong [ví dụ ba tin nhắn](#thử-luồng-mẫu), sinh viên HUST chỉ cần duyệt một đề xuất đúng lớp để cập nhật lịch mà không phải nhập lại ngày giờ.
 
-## Tự động và thủ công
+## Team
+
+**Đội Damn · MiniHack 2026**
+
+Các thành viên phụ trách phần trình bày và hỏi đáp tại CP3 như sau.
+
+| Name | School | Role |
+|---|---|---|
+| Nguyễn Cảnh Thọ | Đại học Bách khoa Hà Nội (HUST) | Giới thiệu vấn đề và giải thích cách sinh viên kiểm tra tin theo lớp. |
+| Nguyễn Quốc Mạnh | Đại học Bách khoa Hà Nội (HUST) | Demo luồng duyệt hạn, cập nhật lịch và hoàn tác. |
+| Trần Trọng Đạt | Đại học Bách khoa Hà Nội (HUST) | Giải thích bộ lọc, cách đối chiếu hạn và tiện ích Chrome. |
+| Vũ Mạnh Hùng | Đại học Bách khoa Hà Nội (HUST) | Trình bày kết quả kiểm thử, giới hạn và cách bảo vệ dữ liệu. |
+
+## Problem
+
+Sinh viên học cùng môn nhưng khác mã lớp có thể nhận cùng một thông báo gia hạn. Mỗi khi nhóm lớp có tin mới, sinh viên phải tìm lại tin gốc, kiểm tra mã lớp, so với hạn cũ rồi sửa lịch bằng tay. Đọc sót cụm “chỉ lớp 162345” có thể khiến sinh viên lớp 162346 nộp muộn.
+
+## Solution
+
+**Lọc tin theo lớp → Duyệt thay đổi hạn nộp → Cập nhật lịch.** Sinh viên dán nhiều tin cùng lúc. Radar tách tin ngoài lề, giữ riêng những câu cần xác minh như “tối mai” và đặt câu gốc cạnh hạn cũ, hạn mới để người dùng quyết định.
+
+Trong [kịch bản demo](DEMO.md), hai lớp nhận cùng một tin gia hạn **Báo cáo tuần 3**. Các mốc dưới đây tính theo giờ Hà Nội.
+
+| Lớp | Trước khi duyệt | Kết quả |
+|---|---|---|
+| 162345 | 17:00 ngày 06/01/2027 | Sau khi bấm **Cập nhật hạn**, lịch chuyển sang 20:00 ngày 08/01/2027 và vẫn chỉ có một báo cáo. |
+| 162346 | 17:00 ngày 06/01/2027 | Radar ghi **Không áp dụng** và giữ hạn 17:00 ngày 06/01/2027. |
+
+Đây là [tình huống tự tạo đã kiểm thử](tests/feed.spec.ts). Đội chưa đo thời gian tiết kiệm với người dùng thực tế.
+
+## How to Run
+
+Cần **Node.js 24** và **npm**. Mở terminal tại thư mục gốc của repo. Luồng dán tin mẫu chạy được mà không cần tệp `.env`, khóa API, tài khoản trường hay tiện ích.
+
+```sh
+npm ci
+npm run build
+npm start -- --port 3030
+```
+
+Mở một tab [Deadline Radar trên máy](http://127.0.0.1:3030/) và [thử ba tin mẫu](#thử-luồng-mẫu). Đây là bản chạy cục bộ. Đội chưa công bố đường dẫn triển khai trực tuyến.
+
+Để phát triển, chạy `npm run dev -- --port 3030` sau `npm ci`. Dừng máy chủ cũ trước khi chuyển chế độ. [Tiện ích Chrome](#thử-teams-web-trên-chrome) chỉ kết nối với đúng địa chỉ trên.
+
+## Tech Stack
+
+| Thành phần | Công nghệ và cách dùng |
+|---|---|
+| Frontend | Next.js, React và TypeScript hiển thị bản tin, bảng duyệt và lịch tháng. |
+| Backend và hosting | Máy chủ Next.js chạy trên máy trình diễn. Trình duyệt [đọc tin](lib/extract.ts) và [đối chiếu hạn](lib/match.ts) theo quy tắc. |
+| Database | [localStorage](lib/storage.ts) lưu hồ sơ và lịch trên trình duyệt. Không có cơ sở dữ liệu từ xa. |
+| Công nghệ Google | [Tiện ích Google Chrome Manifest V3](extension/manifest.json) dùng `activeTab` và `scripting` để nhập tin từ tab người dùng chọn. |
+
+## AI Usage
+
+| Tool | Used for |
+|---|---|
+| OpenAI Codex | Hỗ trợ lập kế hoạch, xây dựng giao diện, viết bộ lọc theo lớp, xử lý hạn trùng và xung đột, duyệt từng mục, nhận hàng loạt và hoàn tác. |
+| OpenAI Codex | Hỗ trợ viết tiện ích cho Teams, Messenger, Outlook và các cổng trường, nhập lịch thi FAMI, theo dõi nhiều tab, tạo dữ liệu mẫu, kiểm thử trên Chrome, sửa lỗi và soạn tài liệu CP3. |
+| UI/UX Pro Max (bộ hướng dẫn dùng với Codex) | Hỗ trợ thiết kế và rà soát bố cục bản tin, bảng duyệt và lịch trên điện thoại và máy tính. |
+
+**AI trong sản phẩm.** Bản dự thi không gọi Gemini hay mô hình AI nào. Radar xử lý tin bằng quy tắc trên trình duyệt. Người dùng xem câu gốc rồi duyệt từng mục hoặc bấm **Nhận các mục rõ ràng**. Mục thiếu căn cứ và xung đột không được ghi hàng loạt. Có thể hoàn tác lần ghi gần nhất trong phiên đang mở.
+
+## Pre-existing Code & Templates
+
+- [Next.js](https://nextjs.org/), [React và React DOM](https://react.dev/) cho trang và trạng thái giao diện. [TypeScript](https://www.typescriptlang.org/) và các gói @types cho kiểm tra kiểu.
+- [Lucide React](https://lucide.dev/) cho SVG và [Be Vietnam Pro qua Fontsource](https://fontsource.org/fonts/be-vietnam-pro) cho chữ cục bộ. [Playwright Test](https://playwright.dev/) cho kiểm thử trên Chrome.
+- Tiện ích Manifest V3 tự viết, dùng [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) và [content scripts](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts). Tham khảo mô tả các thuộc tính HTML của tin nhắn trong [teams-browser](https://github.com/RyosukeMondo/teams-browser/blob/main/README.md), không dùng mã của dự án đó.
+- Đội tự viết luồng xử lý, không dùng bộ khung có sẵn chức năng cốt lõi hay bộ giao diện dựng sẵn. Xem phiên bản thư viện trong [package-lock.json](package-lock.json).
+- [FAMI kỳ 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/) là nguồn cho bản rút gọn có hai câu trích về đăng ký và duyệt. Mã lớp, hồ sơ, báo cáo và gia hạn là giả lập.
+
+## Data & Responsibility
+
+- **Nguồn dữ liệu.** [Hai lớp mẫu](fixtures/demo.ts), báo cáo và tin gia hạn do đội tự tạo. Ví dụ đăng ký Đồ án 2 rút gọn từ bài công khai của FAMI. [Mẫu lịch thi](fixtures/sohoa.ts) giữ ngày giờ quan sát trên cổng trường và thay mã lớp. Ví dụ có nhãn **Dữ liệu mẫu** dùng kết quả trích sẵn. Khi dán ba dòng bên dưới, Radar phân tích trực tiếp.
+- **Dữ liệu cá nhân.** Chỉ nhập nội dung được phép chia sẻ. Xóa thông tin riêng trước khi dán vì câu gốc được lưu cùng hạn trên trình duyệt và có thể chứa cả dòng tin. Tiện ích chỉ theo dõi các tab người dùng bật. Không gửi hồ sơ hay tin nhắn tới mô hình AI.
+- **Giới hạn.** Cách viết tự do, mốc tương đối và thay đổi giao diện nguồn có thể khiến Radar bỏ sót tin. Kiểm tra thông báo gốc khi có nghi vấn. [Bộ thử tiện ích](tests/teams.mjs) dùng giao diện mô phỏng. Đội chưa kiểm chứng mọi nguồn trên tài khoản thật.
+
+## What's Next
+
+- Đo thời gian và số lần chọn sai hạn khi sinh viên làm cùng một bài thử bằng cách đọc tay và bằng Radar.
+- Bổ sung ca kiểm thử cho các cách viết gia hạn khác nhau, nhất là tin thiếu ngày hoặc có nhiều mốc.
+
+## Hướng dẫn chi tiết
+
+[Thử luồng mẫu](#thử-luồng-mẫu) · [Cài tiện ích Chrome](#thử-teams-web-trên-chrome) · [Chạy kiểm thử](#dữ-liệu-và-kiểm-tra) · [Kịch bản demo](DEMO.md)
+
+### Thử luồng mẫu
+
+1. Chọn **Dùng hồ sơ mẫu** tại bảng **Lớp của tôi**. Chọn lớp mẫu 162345 và bấm biểu tượng mũi tên vòng **Đặt lại ví dụ** bên cạnh để có báo cáo tuần 3 hạn 17:00 ngày 06/01/2027.
+2. Dán cả ba dòng dưới đây vào **Dán thông báo**, chọn **Phân tích**. Mở **Ngoài lề** để xem tin tìm bút. “Tối mai” nằm trong **Cần xác minh**, không tự đổi thành ngày giờ.
+
+~~~text
+Có ai nhặt được bút ở phòng học không?
+Đồ án 2, chỉ lớp 162345, Báo cáo tuần 3 trên LMS, gia hạn từ 17:00 ngày 06/01/2027 đến 20:00 ngày 08/01/2027.
+Hạn nộp bài tập số 5 dời sang tối mai nhé.
+~~~
+
+3. Chọn **Báo cáo tuần 3** trong bản tin. So sánh hai hạn, xem câu gốc và bấm **Cập nhật hạn**. Lịch còn đúng một việc, hạn mới 20:00 ngày 08/01/2027. Tải lại rồi bấm dấu ngoặc kép cạnh tên nguồn trong lịch để kiểm tra. Chuyển sang lớp 162346, bấm **Đặt lại ví dụ**, dán lại ba dòng và chọn **Phân tích**. Xem **Không áp dụng** và hạn 06/01.
+   Khi có nhiều deadline đủ căn cứ, nút **Nhận các mục rõ ràng** ghi chúng trong một lần. Nếu cần thử lại, bấm **Hoàn tác** trong thông báo thành công. Mục **Cần xác minh** và xung đột vẫn phải duyệt riêng.
+4. Trở về 162345. Trong **Ví dụ mẫu**, thử **Hai hạn mâu thuẫn** rồi **Phân tích**. Bỏ qua để giữ lịch. Thử **Đăng ký Đồ án 2**, mở **2 mốc bị loại** và kiểm tra hạn sinh viên 15:00 ngày 10/01/2027 trên eHUST. Các ví dụ chọn sẵn có nhãn **Dữ liệu mẫu**.
+
+### Tự động và thủ công
 
 | Tính năng | Ứng dụng tự làm | Sinh viên thao tác |
 |---|---|---|
@@ -21,26 +122,7 @@ Sinh viên HUST chọn lớp, dán thông báo và kiểm tra hạn phù hợp t
 
 Thanh tổng quan đếm tin trong phiên sau khi gộp bài đăng từ các cổng. Trùng / rác gồm các bản lặp và tin ngoài lề. Đã đọc tính tin đã mở, kể cả các nguồn được mở cùng một đề xuất. Chờ duyệt tính số đề xuất đủ điều kiện duyệt. Trong lịch đếm việc đã lưu thuộc hồ sơ hiện tại ở tất cả các tháng. Các số này có thể giao nhau.
 
-## Chạy cục bộ
-
-Dùng Node 24 và npm. Chạy `npm ci` rồi `npm run dev -- --port 3030`. Để trình diễn, dừng máy chủ cũ, chạy `npm run build` rồi `npm start -- --port 3030`. Chỉ mở một tab [Radar](http://127.0.0.1:3030/). Tiện ích chỉ kết nối ở địa chỉ này.
-
-## Thử luồng mẫu
-
-1. Chọn **Dùng hồ sơ mẫu** tại bảng **Lớp của tôi**. Chọn lớp mẫu 162345 và bấm biểu tượng mũi tên vòng **Đặt lại ví dụ** bên cạnh để có báo cáo tuần 3 hạn 17:00 ngày 06/01/2027.
-2. Dán cả ba dòng dưới đây vào **Dán thông báo**, chọn **Phân tích**. Mở **Ngoài lề** để xem tin tìm bút. “Tối mai” nằm trong **Cần xác minh**, không tự đổi thành ngày giờ.
-
-~~~text
-Có ai nhặt được bút ở phòng học không?
-Đồ án 2, chỉ lớp 162345, Báo cáo tuần 3 trên LMS, gia hạn từ 17:00 ngày 06/01/2027 đến 20:00 ngày 08/01/2027.
-Hạn nộp bài tập số 5 dời sang tối mai nhé.
-~~~
-
-3. Chọn **Báo cáo tuần 3** trong bản tin. So sánh hai hạn, xem câu gốc và bấm **Cập nhật hạn**. Lịch còn đúng một việc, hạn mới 20:00 ngày 08/01/2027. Tải lại rồi bấm dấu ngoặc kép cạnh tên nguồn trong lịch để kiểm tra. Chuyển lớp 162346 và dán lại đoạn trên. Xem **Không áp dụng** và hạn 06/01.
-   Khi có nhiều deadline đủ căn cứ, nút **Nhận các mục rõ ràng** ghi chúng trong một lần. Nếu cần thử lại, bấm **Hoàn tác** trong thông báo thành công. Mục **Cần xác minh** và xung đột vẫn phải duyệt riêng.
-4. Trở về 162345. Trong **Ví dụ mẫu**, thử **Hai hạn mâu thuẫn** rồi **Phân tích**. Bỏ qua để giữ lịch. Thử **Đăng ký Đồ án 2**, mở **2 mốc bị loại** và kiểm tra hạn sinh viên 15:00 ngày 10/01/2027 trên eHUST. Các ví dụ chọn sẵn có nhãn **Dữ liệu mẫu**.
-
-## Văn bản tự nhập
+### Văn bản tự nhập
 
 Mỗi dòng một tin, tối đa 6.000 ký tự mỗi lượt, bỏ qua dòng trắng. Lần phân tích mới thay phần tin dán trước đó. Nếu chỉ có một tin, ứng dụng mở bảng kiểm tra ngay. Với nhiều tin, chọn từng việc trong bản tin để duyệt. Esc giữ bản sửa trong phiên. Đổi đầu vào hoặc hồ sơ sẽ tính lại từ đầu. Ví dụ thêm việc cho lớp 162345, sau đó dán riêng tin gia hạn.
 
@@ -50,7 +132,7 @@ Mỗi dòng một tin, tối đa 6.000 ký tự mỗi lượt, bỏ qua dòng tr
 
 **Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Bộ đọc tách nhãn “Thông báo”, “Nhắc hạn”, “Deadline” hoặc “Tin thử Radar” trước tên môn nếu có dấu hai chấm hoặc gạch ngang, và chấp nhận cả “hạn nộp”. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Radar không nhận thông tin đăng nhập của trường. Các nguồn được nhập bằng tiện ích Chrome hoặc dán tay. Không dùng Microsoft Graph.
 
-## Cập nhật trực tiếp trên Chrome
+### Cập nhật trực tiếp trên Chrome
 
 Dùng tiện ích 0.4.0, một tab Radar với hồ sơ cá nhân và một tab riêng cho mỗi nguồn hoặc nhóm. Bấm tiện ích trên từng tab rồi chọn **Theo dõi**. Radar hiện trạng thái, giờ kiểm tra và nút dừng riêng. Số báo tính từ lần bạn xóa số báo trước. Chọn **Bật thông báo Chrome** nếu muốn nhận cảnh báo khi Radar ở nền. Cảnh báo chỉ có số tin và số hạn cần duyệt. Việc lưu lịch vẫn cần xác nhận.
 
@@ -65,7 +147,7 @@ Dùng tiện ích 0.4.0, một tab Radar với hồ sơ cá nhân và một tab 
 
 Các tab được theo dõi khi trang thay đổi. Chu kỳ trên là mục tiêu cho trang trường ở nền. Không tự tải lại khi có thao tác nhập liệu. Chrome có thể làm chậm hoặc tạm ngưng tab. Đổi URL, nhóm, hồ sơ, đóng tab hoặc tải lại Radar có thể ngắt kết nối. Khi đó đăng nhập lại nếu cần rồi bật lại theo dõi. Tiện ích không chạy khi Chrome đóng.
 
-## Nhập tin từ các cổng trường và Outlook
+### Nhập tin từ các cổng trường và Outlook
 
 Sau khi [cài tiện ích](#thử-teams-web-trên-chrome), mở đúng một tab Radar, lưu **hồ sơ cá nhân** và đóng bảng duyệt. Đăng nhập tại nguồn nếu cần. Trong tab nguồn, chờ nội dung hiện đầy đủ, bấm Radar rồi chọn **Nhập thông báo** hoặc **Nhập thư**. Bôi đen đoạn cần nhập trước khi mở tiện ích nếu giao diện không khớp, có nhiều thư đang mở hoặc muốn chỉ lấy một phần.
 
@@ -77,7 +159,7 @@ Mỗi lượt tối đa 100 mục, mỗi mục tối đa 30.000 ký tự. Tin we
 
 Bài trùng tiêu đề và nội dung sau khi chuẩn hóa chữ hoa, chữ thường và khoảng trắng được gộp, giữ các liên kết nguồn. Toàn văn thay trích đoạn cùng bài trên Quản lý đào tạo nếu trích đoạn không có mốc khác cần giữ. Cùng việc, cùng lớp và cùng hạn chỉ cần duyệt một lần. Mốc hoặc nơi nộp mâu thuẫn cần đối chiếu. Chưa so khớp các bài viết lại bằng lời khác.
 
-## Thử Teams Web trên Chrome
+### Thử Teams Web trên Chrome
 
 Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Trong lần kiểm tra CP3, đội dùng hồ sơ Chrome tách biệt với giao diện mô phỏng, chưa xác minh trên tài khoản thật.** Bộ thử kiểm tra nhận tin, gộp tin trùng, theo dõi nhiều nguồn và dừng từng tab. Bản sao tạm của tiện ích có quyền truy cập các trang giả lập. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích.
 
@@ -90,7 +172,7 @@ Tiện ích chỉ xét phần nội dung tin nhắn hiển thị lúc bật và 
 
 Đường truyền giữa các tab đã bật và Radar qua Chrome. Không gửi hội thoại sang máy chủ hoặc AI, không đọc cookie hay mật khẩu. Tin có dấu hiệu hạn có thể chứa thông tin cá nhân trong chính nội dung. Khi duyệt, câu dẫn được lưu cùng hạn. Dùng quy tắc như tin dán, câu tự do có thể cần xác minh.
 
-## Nguồn FAMI
+### Nguồn FAMI
 
 Trong **Thi LT**, mở lớp, chọn đúng chủ đề và kiểm tra tiêu đề đang hiển thị trước khi bấm **Nhập lịch thi LT**. Mỗi lượt nhập một chủ đề. Radar dùng kỳ trong hồ sơ và yêu cầu khớp duy nhất một lớp. “Đến trước ngày” là 00:00 đầu ngày đó theo giờ Hà Nội. Không lấy điểm.
 
@@ -105,24 +187,10 @@ Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ 
 
 Đây là thay đổi sau CP2. Radar đã bỏ chức năng tự tải bài đăng công khai. **Ví dụ mẫu → Đăng ký Đồ án 2** là bản rút gọn ngoại tuyến của bài cũ. Tiện ích chỉ lấy các cột lịch thi trong trình duyệt, không đọc mật khẩu, cookie, điểm hay hồ sơ tài khoản, không gửi dữ liệu thi tới máy chủ hoặc AI.
 
-## Dữ liệu và kiểm tra
+### Dữ liệu và kiểm tra
 
 - Bỏ thông tin cá nhân trước khi dán. Hồ sơ, hạn đã duyệt và câu dẫn được lưu tại localStorage theo địa chỉ trang. Với tin một dòng, câu dẫn có thể là cả dòng. Bản nháp chỉ ở bộ nhớ trang. Hai lớp mẫu có vùng lưu riêng. Đặt lại chỉ tác động đến lớp mẫu đang mở.
 - Sau khi mở ứng dụng, việc phân tích và duyệt không cần Internet. Để tải lại trang cần máy chủ cục bộ. Liên kết nguồn FAMI cần Internet.
 - `npm test` chạy kiểm thử logic. Mở bản chạy trên cổng 3030, đặt `$env:RADAR_URL='http://127.0.0.1:3030'` trong PowerShell rồi chạy `npx playwright test` với Chrome đã cài. Nếu không đặt biến, bộ thử dùng cổng 3030.
 - Chạy `npx playwright install chromium --no-shell` một lần, sau đó `node tests/teams.mjs` khi Radar đang ở cổng 3030. Bài thử mở Chrome for Testing với hồ sơ tách biệt và dùng ba cổng trường, Outlook, Teams và Messenger mô phỏng. [Bộ mẫu](fixtures/sohoa.ts) dùng ngày giờ quan sát trên cổng số hóa ngày 26/12/2026 với mã lớp giả lập.
 - [Bộ ca](tests/cases.md) · [Kịch bản](DEMO.md) · [Sơ đồ CP2](output/cp2/luong.png) · [Kỹ thuật](output/cp2/ky-thuat.md)
-
-## AI Usage
-
-Codex hỗ trợ theo dõi nhiều nguồn, cảnh báo Chrome, kiểm thử đồng thời và nhập Thi LT theo chủ đề, sửa nhận diện chuông eHUST và tên miền teams.cloud.microsoft, kiểm tra trên Chrome.
-
-OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, thanh đếm, lịch tháng, đối chiếu lần gia hạn gần nhất và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, Messenger, Outlook và ba cổng trường, bộ lọc tin đăng trùng, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Codex cũng hỗ trợ triển khai nhận hàng loạt, hoàn tác và rà soát tài liệu CP3. Người dùng duyệt từng mục hoặc chủ động nhận các mục đủ căn cứ trong một lần.
-
-## Pre-existing Code & Templates
-
-- [Next.js](https://nextjs.org/), [React và React DOM](https://react.dev/) cho trang và trạng thái giao diện. [TypeScript](https://www.typescriptlang.org/) và các gói @types cho kiểm tra kiểu.
-- [Lucide React](https://lucide.dev/) cho SVG và [Be Vietnam Pro qua Fontsource](https://fontsource.org/fonts/be-vietnam-pro) cho chữ cục bộ. [Playwright Test](https://playwright.dev/) cho kiểm thử trên Chrome.
-- Tiện ích Manifest V3 tự viết, dùng [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) và [content scripts](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts). Tham khảo mô tả các thuộc tính HTML của tin nhắn trong [teams-browser](https://github.com/RyosukeMondo/teams-browser/blob/main/README.md), không dùng mã của dự án đó.
-- Tự viết luồng xử lý, không dùng template sản phẩm. Phiên bản ghi trong package-lock.json.
-- [FAMI kỳ 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/) là nguồn cho bản rút gọn có hai câu trích về đăng ký và duyệt. Mã lớp, hồ sơ, báo cáo và gia hạn là giả lập.
