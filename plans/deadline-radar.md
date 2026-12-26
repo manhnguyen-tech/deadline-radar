@@ -1,138 +1,143 @@
-# Deadline Radar cho HUST — Kế hoạch triển khai
+# Deadline Radar cho HUST — Kế hoạch triển khai từ CP1 đến CP2
 
-**Đã duyệt, đang triển khai.** Ngày 26/12/2026, giờ Hà Nội (UTC+7). Nếu vào phiên mới, đọc [AGENTS.md](../AGENTS.md), kiểm tra giờ và Git, rồi tiếp tục từ ô chưa hoàn thành. Mọi đường dẫn dự kiến tính từ gốc repo.
+**Ngày 26/12/2026, giờ Hà Nội.** Đội xác nhận đã nộp CP1. Hướng ưu tiên đã chốt, các bước triển khai bên dưới chờ duyệt. **CP2 lúc 12:30**. Chốt nội dung lúc 12:15. Dừng thêm tính năng lúc 14:06, CP3 trước 15:30.
+
+Đọc [quy tắc dự án](../AGENTS.md), [CP1 chốt ở 9e26a01](../output/pdf/Deadline-Radar-HUST-CP1.md), [README](../README.md) và [DEMO](../DEMO.md). Khi tiếp tục, kiểm tra giờ, Git và ô chưa xong ở mục 6. Giữ nguyên các mốc nộp nếu bắt đầu muộn.
 
 ## 1. Mục tiêu và điều kiện hoàn thành
 
-Một sinh viên Khoa Toán - Tin, Đại học Bách khoa Hà Nội, muốn biết **hạn nào áp dụng cho mình** khi một thông báo có nhiều đối tượng hoặc một lớp được gia hạn. Kết quả là một lịch cá nhân đúng công việc, đúng lớp, có bằng chứng và chỉ thay đổi sau khi sinh viên duyệt.
+**Tắt thông báo nhóm, vẫn nắm tin quan trọng.** Sinh viên Đại học Bách khoa Hà Nội ở mọi ngành và khóa học khai báo lớp một lần, mở bản tin, kiểm tra những hạn thực sự liên quan rồi duyệt vào lịch. Đồ án 2 là tình huống minh họa. Không mặc định mọi người học ở Khoa Toán - Tin.
 
-| Kiểm tra bắt buộc | Kết quả quan sát được |
+| Phần cần chứng minh | Điều kiện đạt trước khi gọi là đã chạy |
 |---|---|
-| Thông báo đăng ký Đồ án 2 kỳ 2026.2 | Đề xuất đăng ký nguyện vọng giảng viên hướng dẫn trên eHUST với hạn 15:00 ngày 10/01/2027. Không tạo việc cho sinh viên từ hạn giảng viên duyệt ngày 12/01 hay hạn thực tập. |
-| Gia hạn riêng trong thông báo tự tạo | Hồ sơ lớp 162345 thấy hạn cũ và mới cạnh nhau. Hồ sơ 162346 cùng học phần giữ nguyên lịch. |
-| Kiểm soát thay đổi | Dán lặp không sinh bản sao. Bỏ qua, đóng bảng, lỗi mạng hay tin mâu thuẫn không ghi đè. Sửa đề xuất hợp lệ rồi xác nhận cập nhật đúng một mục, vẫn đúng khi tải lại. |
-| Trung thực về khả năng xử lý | Phân biệt rõ kết quả mẫu, kết quả theo quy tắc và đề xuất từ Gemini. Phải thử văn bản mới chưa có trong mẫu trước khi tuyên bố hỗ trợ loại văn bản đó. |
-| Sẵn sàng trình diễn | Chạy bản đã nộp trên laptop qua HDMI, kiểm tra bàn phím, điện thoại, mất mạng và khôi phục demo. Có số đo thực tế hoặc ghi “chưa đo”. |
+| Đỡ phải đọc lại cả nhóm | Một lần dán nhiều tin cho ra bản tin đúng lớp. Có thể xem lại tin ngoài lề ở bảng riêng mà không làm đổi lịch. Câu có dấu hiệu về hạn nhưng chưa đủ căn cứ phải được đánh dấu cần xác minh. |
+| Có căn cứ để quyết định | Mỗi việc cho biết nguồn, câu gốc, lớp hoặc phạm vi học phần, hạn và nơi thực hiện nếu biết. Phân biệt nguồn tin với nơi nộp bài. Không xem mốc của giảng viên là việc của sinh viên. |
+| Cập nhật an toàn | Hiện hạn cũ và mới cạnh nhau. Chỉ ghi khi người dùng xác nhận. Dán lại, đóng bảng, bỏ qua, nhầm lớp, xung đột hay lỗi lưu đều không được đổi lịch ngoài ý muốn. Tải lại vẫn đúng một việc. |
+| Phạm vi toàn HUST | Tạo hồ sơ mới với khoa, học phần tự nhập ngoài danh sách gợi ý. Lọc được tin đúng mã lớp đó. Mẫu FAMI không tự động áp cho các khoa khác. |
+| Hồ sơ CP2 | Người ngoài đội xem sơ đồ có thể đi từ hồ sơ đến kết quả trên lịch, nhận ra đâu là dữ liệu mẫu, đâu là tin dán và đâu là kết nối đã kiểm chứng. Kiểm tra chi tiết ở mục 6. |
 
-## 2. Vị trí trong 5 phút trình bày và 2 phút hỏi đáp
+**Giới hạn của bản thử nghiệm.** Bản tin chỉ bao gồm dữ liệu đã nhận. Sinh viên vẫn cần chọn và dán nội dung Messenger. Nếu FAMI chưa chạy thật, không tuyên bố ứng dụng tự tìm tin khi mở trang. Không hứa cập nhật khi đóng trang hay bao phủ mọi nhóm.
 
-| Mốc | Nội dung và thao tác | Tiêu chí chính |
+## 2. Vị trí trong demo và tiêu chí chấm
+
+| Mốc | Một luồng xuyên suốt | Tiêu chí |
 |---|---|---|
-| 0:00–0:30 | Đặt hai mốc 10/01 và 12/01 cạnh nhau. Hỏi sinh viên Đồ án 2 cần làm gì trước ngày nào. | Giải quyết đúng vấn đề 25% |
-| 0:30–0:50 | Giới thiệu hồ sơ đã thiết lập và kết quả mong đợi trong hai câu. | Truyền đạt 10% |
-| 0:50–1:45 | Dán thông báo FAMI, chỉ câu gốc, nơi thực hiện và lý do loại hạn của giảng viên. Xác nhận lưu. | Chức năng 30%, dễ dùng 15% |
-| 1:45–2:45 | Chuyển sang bài tập mẫu đã lưu. Dán tin gia hạn riêng, so sánh hai mốc, xác nhận. Đối chiếu lớp còn lại. | Sáng tạo 15%, chức năng |
-| 2:45–3:25 | Dán tin mâu thuẫn, chỉ cảnh báo và hạn đã lưu không đổi. | Công nghệ có trách nhiệm 5% |
-| 3:25–4:10 | So sánh với đọc thủ công trên cùng dữ liệu. Chỉ rõ phần trích xuất, phần kiểm tra và quyền duyệt. | Giải quyết đúng vấn đề, sáng tạo |
-| 4:10–4:40 | Báo số đo, điều kiện thử và giới hạn của phương thức đang dùng. | Trung thực, truyền đạt |
-| 4:40–5:00 | Kết bằng câu trả lời cho tình huống đầu. Dành phần co giãn ở đây và dừng lúc 5:00. | Truyền đạt |
-| 5:00–7:00 | Giám khảo hỏi. A trả lời về giao diện, B về AI và nhầm lớp, C về dữ liệu và cách đo. | Minh chứng theo câu hỏi |
+| 0:00–0:30 | Một sinh viên HUST tắt thông báo để học. Giữa các tin nhắn có một lần đổi hạn, liệu lớp mình có được gia hạn? | Đúng vấn đề 25% |
+| 0:30–0:50 | Giới thiệu bản tin theo lớp, cho thấy lịch cũ và phạm vi nguồn thực sự có. | Truyền đạt 10% |
+| 0:50–1:40 | Dùng hồ sơ đã khai báo, dán cùng đoạn chat tự tạo ở mục 5. Chỉ một việc cần duyệt, mở bảng tin ngoài lề rồi quay lại. | Chức năng 30%, dễ dùng 15% |
+| 1:40–2:40 | Xem câu gốc, so sánh hai hạn, duyệt và chỉ dòng lịch đã đổi. Thử cùng tin với lớp bên cạnh. | Chức năng, sáng tạo 15% |
+| 2:40–3:25 | Tin mâu thuẫn giữ nguyên lịch. Trên ví dụ FAMI đã gắn nhãn, chỉ vì sao 3 mốc còn 1 hạn đăng ký. | Công nghệ có trách nhiệm 5% |
+| 3:25–4:10 | Đối chiếu cách đọc tay với bản tin trên cùng dữ liệu. Nêu phần tự xử lý, phần phải dán và công cụ AI thực sự dùng. | Đúng vấn đề, sáng tạo |
+| 4:10–5:00 | Nêu kết quả đo hoặc giới hạn chưa đo, bước tiếp theo. Dành 20 giây cuối kết và mời hỏi đáp. | Truyền đạt |
+| 5:00–7:00 | Trả lời bằng màn hình nguồn, lý do loại tin, đối chiếu hai lớp và cách bảo vệ dữ liệu. | Hỏi đáp riêng |
 
-Đây là phân bổ dự kiến, **chưa đo**. Khi bắt đầu làm luồng, C tạo `DEMO.md` với lời nói, thao tác, mốc giờ và phương án khi lỗi cho từng đoạn. Mọi thay đổi luồng phải cập nhật tệp này ngay trong cùng bước. Đo bằng đọc thành tiếng cùng thao tác thật, ghi thời điểm dừng pitch và tập riêng 2 phút hỏi đáp.
+Thời lượng dự kiến, **chưa đo**. Khi thay đổi luồng, cập nhật [DEMO.md](../DEMO.md) trong cùng bước, gồm lời nói, thao tác, phương án lỗi, người trả lời và minh chứng. Tập nói kèm thao tác, ghi giờ dừng thực tế, tập riêng 2 phút hỏi đáp.
 
-## 3. Hiện trạng và căn cứ
+## 3. Hiện trạng và khoảng cách với CP1
 
-- [Proposal CP1](../output/pdf/Deadline-Radar-HUST-CP1.md) và [PDF một trang](../output/pdf/Deadline-Radar-HUST-CP1.pdf) đã có ở commit cục bộ `1e92279`. **Chưa có xác nhận nộp CP1.** [Quy tắc điều phối](../.agents/skills/minihack-2026/SKILL.md) và mục 0 của AGENTS.md quy định các hạn.
-- Tại lúc khảo sát 09:03, chưa có ứng dụng, cấu hình dự án, dữ liệu mẫu, test, README, DEMO hoặc Git remote. Máy có Node 24.21.0 và npm 11.19.0. Đội xác nhận chưa có khóa Gemini. Không đưa khóa vào chat, tài liệu hoặc Git.
-- [Thông báo FAMI kỳ 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/) là căn cứ cho tình huống đăng ký. FAMI là nguồn thông báo, eHUST là nơi thực hiện. Mã lớp và gia hạn trong bài tập thứ hai đều tự tạo, tách khỏi quy định thật.
-- [Hồ sơ BTC](https://www.canva.com/design/DAHdgOPTQlM/rH_T98mGnr-bhlZwDsKXIQ/view#7) yêu cầu đủ CP1, CP2, CP3 để xét giải. Tài liệu đã soạn và commit cục bộ chưa chứng minh đội đã nộp.
+- [x] Đội xác nhận đã nộp CP1. [PDF đã chuẩn bị](../output/pdf/Deadline-Radar-HUST-CP1.pdf) và [biểu mẫu](https://docs.google.com/forms/d/e/1FAIpQLSfLSXAfZhQqkrA4RvYq8eUqFEWzJ0HznH1V7eG9YY443rpFMA/viewform). Giữ tệp trả lời có email ngoài Git.
+- [x] Bản nền ở `f8e2ba3` và `4a4a2e8` có hồ sơ, mẫu, đọc một việc có cấu trúc, lọc vai trò, so hạn, sửa và lưu. Ghi nhận lúc 09:27 bản sản xuất build đạt, 7/7 kiểm thử logic, 10/10 lượt Chrome trên hai kích cỡ. Kết quả này chỉ áp dụng cho luồng cũ.
+- [x] Đã có [ảnh CP2 cũ](../output/cp2/luong.png) và [bốn dòng kỹ thuật](../output/cp2/ky-thuat.md). Ảnh đi từ chọn lớp đến phân tích một tin và so sánh hai hạn. Kết quả mới ghi bằng chữ. Thiếu bản tin, bảng ngoài lề và trạng thái lịch sau duyệt. **Chưa dùng nguyên bản này để nộp.**
+- Chưa có mẫu CP2 riêng theo đội. Tạm theo [hướng dẫn cuộc thi trong dự án](../.agents/skills/minihack-2026/SKILL.md). Đối chiếu lại khi BTC cấp mẫu. Chưa có xác nhận nộp CP2, CP3 hoặc Git remote tại lần kiểm tra này.
 
-## 4. Quyết định và kiến trúc
-
-**Phạm vi đề xuất CP1 đã cập nhật.** Sinh viên tắt thông báo nhóm và mở bản tin để duyệt hạn đúng lớp. Bốn nguồn đã chốt gồm FAMI công khai, Teams và Outlook khi được cấp quyền, Messenger qua đoạn chat sinh viên chọn dán. Bản chạy vẫn nhận từng tin theo mẫu, chưa có bản tin tự động hay kết nối trực tiếp. Bản CP1 mô tả mục tiêu, chưa thay đổi luồng demo.
-
-**Bản triển khai hiện tại.** Website tiếng Việt cho HUST, nhập văn bản thủ công, một hồ sơ lưu trên trình duyệt, người dùng duyệt từng thay đổi. Ba thành viên làm cùng một sản phẩm. Bắt đầu bằng mẫu có nhãn, tích hợp Gemini sau khi có khóa. Không chờ API mới làm giao diện và đối chiếu.
-
-**Kiến trúc đã duyệt.** Một ứng dụng Next.js và TypeScript, một trang, một đường xử lý phía máy chủ khi có Gemini. Không cần cơ sở dữ liệu, tài khoản HUST hoặc đồng bộ trực tiếp các nguồn. Chạy bản cục bộ trên máy demo, dùng tài nguyên hình ảnh và phông chữ cục bộ. Các tên tệp dưới đây là dự kiến.
-
-| Thành phần | Trách nhiệm và ranh giới |
+| Nơi đang chạy | Cần thay đổi trong lần triển khai tới |
 |---|---|
-| `app/page.tsx`, `components/` | Nhận thao tác và hiển thị dữ liệu từ một kho trạng thái. Không tự quyết định hạn nào được thay. |
-| `lib/domain.ts`, `lib/extract.ts` | Dùng chung cấu trúc đầu vào, kết quả và lỗi. Bộ đọc mẫu, bộ đọc theo quy tắc và Gemini đều tạo danh sách đề xuất cùng định dạng. |
-| `app/api/extract/route.ts`, `lib/server/gemini.ts` | Chỉ nhánh AI gọi máy chủ. Nhận văn bản đã loại thông tin cá nhân và ngày gốc nếu có. Không gửi hồ sơ hay lịch đã lưu. Kiểm tra dạng dữ liệu, giới hạn độ dài, đặt thời hạn chờ 8 giây và hủy yêu cầu quá hạn. Không ghi log nội dung. |
-| `lib/match.ts`, `lib/validate.ts` | Đối chiếu trích dẫn, vai trò, phạm vi, công việc, ngày giờ và hạn cũ bằng TypeScript. Chạy cùng quy tắc với mọi nguồn. Mô hình không được quyền ghi lịch. |
-| `lib/store.ts`, `lib/storage.ts` | Bản trạng thái dùng chung là nguồn duy nhất cho hồ sơ và hạn đã duyệt. Đọc localStorage sau khi trang khởi tạo, ghi khi lưu hồ sơ hoặc xác nhận. Mọi danh sách và số đếm tính từ cùng trạng thái. |
-| `fixtures/demo.ts`, `tests/` | Mẫu có đáp án và kết quả trích xuất lưu sẵn. Chỉ trả dữ liệu mẫu khi người dùng chọn mẫu phù hợp. Không tráo kết quả mẫu cho văn bản lạ khi API lỗi. |
+| `lib/domain.ts`, `components/Profile.tsx`, `app/page.tsx` | Khoa hiện điền sẵn Toán - Tin, tiêu đề cũng dùng giá trị này khi thiếu hồ sơ. Dùng mặc định trung lập cho hồ sơ mới, vẫn giữ hồ sơ đã lưu và hai lớp mẫu. Học phần hiện nhập tự do được. |
+| `components/NoticeInput.tsx`, `lib/extract.ts`, `fixtures/demo.ts` | Ô nhận 6.000 ký tự nhưng bộ đọc loại câu nhiều dòng, chỉ hỗ trợ một việc theo mẫu tối đa 500 ký tự. Mẫu đã chọn có mốc trích sẵn. Cần tách các tin và bảo toàn văn bản gốc của từng tin. |
+| `app/page.tsx`, `components/ReviewPanel.tsx` | Hiện chỉ có một văn bản, một nhãn phương thức, mở đề xuất đầu tiên rồi xóa phiên duyệt khi hết việc. Cần chọn được từng mục trong bản tin và xem lại nguồn sau khi duyệt. |
+| `lib/match.ts`, `lib/validate.ts`, `lib/store.ts`, `lib/storage.ts`, `components/DeadlineList.tsx` | Dùng lại kiểm tra phạm vi, hạn cũ, ngày giờ, phiên bản lịch và lỗi giữa hai tab. Bổ sung đối chiếu giữa các tin chưa duyệt trong cùng đợt. |
 
-**Luồng dữ liệu.** Dán văn bản → trích xuất → kiểm tra câu gốc → lọc đối tượng → so với lịch hiện tại → xem và sửa đề xuất → xác nhận → lưu → hiển thị lại. Hồ sơ thử dùng vùng lưu riêng. Nút “Đặt lại ví dụ” chỉ phục hồi bản mẫu, không đụng tới lịch cá nhân. Mỗi lần phân tích có mã yêu cầu riêng. Bỏ kết quả đến muộn nếu văn bản hoặc hồ sơ đã đổi. Trước khi ghi, đối chiếu lại với hạn hiện hành.
+## 4. Quyết định và ranh giới kỹ thuật
 
-**Điểm quyết định về AI.** B kiểm tra tình trạng khóa lúc 10:45. Nếu có, dùng [Route Handler của Next.js](https://nextjs.org/docs/app/getting-started/route-handlers) để yêu cầu [đầu ra có cấu trúc của Gemini](https://ai.google.dev/gemini-api/docs/structured-output). Khóa chỉ ở `.env.local` phía server. Nếu chưa có, dành khung 10:45–11:25 cho bộ đọc văn bản cục bộ giới hạn ở mẫu câu có học phần, lớp, tên việc và hạn tuyệt đối rõ ràng. Ví dụ tự tạo “Đồ án 2, lớp 162345, báo cáo tuần 3, hạn 17:00 ngày 06/01/2027”. Thử thay mã lớp và ngày ngoài bộ mẫu. Câu không hỗ trợ phải báo rõ. Ưu tiên hoàn tất một nhánh hoạt động thật. Nếu đến 13:00 Gemini vẫn chưa kiểm chứng được, giữ nhánh cục bộ, nói rõ giới hạn trong README, DEMO và slide, không tuyên bố AI đang hoạt động. Không tự đăng ký dịch vụ hoặc phát sinh phí.
+**Đã chốt với đội.** Ưu tiên bản tin chạy được, thử FAMI song song, Teams và Outlook chờ quyền, Messenger dán thủ công. Dùng web Next.js, React và TypeScript hiện có. Không để dịch vụ ngoài chặn việc chuẩn bị CP2.
 
-## 5. Luồng người dùng, giao diện và dữ liệu
-
-### Ba trạng thái chính để vẽ CP2
-
-1. **Thiết lập lần đầu.** Trên trang chính, mở bảng “Lớp của tôi”. Sinh viên chọn khóa, khoa, học phần và mã lớp. Cho phép thêm học phần cùng mã lớp tương ứng. Giữ mã dưới dạng chuỗi, chặn dòng trùng, không hỏi họ tên, MSSV hay mật khẩu. Nút chính “Lưu hồ sơ”. Những lần sau mở thẳng trang chính, có thể sửa hồ sơ.
-2. **Trang chính.** Thanh trên gồm tên sản phẩm và lối vào hồ sơ. Vùng nổi bật là ô “Dán thông báo” và nút “Phân tích”. Nhắc bỏ thông tin riêng tư trước khi gửi, cho biết khi văn bản sẽ được gửi tới Gemini. Một liên kết phụ tải ví dụ có nhãn. Dưới đó là lịch đã xác nhận, gần nhất trước, mỗi dòng có việc, lớp, ngày giờ, nơi thực hiện. Khi trống, chỉ người dùng dán thông báo đầu tiên.
-3. **Xem xét bên cạnh lịch.** Bảng bên phải lần lượt trình bày từng đề xuất. Trên điện thoại dùng bảng trượt từ dưới. Hiện nhãn nguồn xử lý, lý do khớp hoặc loại, mốc cũ và mới bằng chữ, trích dẫn nguyên văn, nơi thực hiện. Cho sửa trực tiếp trường hợp lệ hoặc bỏ qua. Nút chính “Lưu hạn” hoặc “Cập nhật hạn”. Khi lưu, dòng tương ứng đổi tại chỗ và được đánh dấu ngắn. Hiển thị lý do các mục bị loại trong phần thu gọn để giải thích mà không làm rối lịch.
-
-**Bố cục và trạng thái.** A lưu hướng thiết kế duy nhất trong `design-system/MASTER.md`, dùng biến trong `app/globals.css`. Nền sáng, chữ đậm dễ chiếu, đỏ sẫm làm màu nhấn, một bộ SVG, tương phản tối thiểu 4.5:1. Không dựa riêng vào màu để phân biệt cũ và mới. Với màn hình rộng, bảng kết quả chiếm khoảng 40%, giữ lịch nhìn thấy được. Trên di động ưu tiên nội dung và nút xác nhận, không cuộn ngang.
-
-- Đang phân tích thì khóa gửi lặp và thông báo tiến trình. Kết quả rỗng phân biệt “Không tìm thấy hạn” với “Không áp dụng cho lớp của bạn”. Khi lỗi giữ văn bản, cho thử lại hoặc mở mẫu đã gắn nhãn.
-- Đóng bằng Esc hoặc nút đóng, trả focus về nơi mở, giữ bản nháp trong phiên. Không mở hai hộp thoại chồng nhau. Hỗ trợ Tab, Enter, thông báo thay đổi cho trình đọc màn hình và chế độ giảm chuyển động.
-- Khi đổi hồ sơ, tính lại phạm vi và vô hiệu đề xuất cũ. Không xóa lịch đã lưu hoặc chuyển hạn giữa hai lớp. Khi không thể ghi localStorage, giữ bản nháp và báo chưa lưu.
-
-### Dữ liệu tối thiểu
-
-| Đối tượng | Trường và vòng đời |
-|---|---|
-| Hồ sơ | Khóa, khoa, học kỳ và danh sách học phần gồm tên, mã học phần nếu biết, mã lớp. Mặc định kỳ 2026.2 cho ví dụ. Vai trò sinh viên. Lưu trên thiết bị. |
-| Thông báo | Văn bản, nguồn nếu biết, ngày đăng nếu có, liên kết nếu có. Chỉ giữ trong phiên. Nguồn đăng và nơi thực hiện là hai trường riêng. |
-| Đề xuất | Cách trích xuất, tên việc, vai trò, khóa/khoa/học phần/lớp/nhóm áp dụng, hạn cũ nếu được nêu, hạn mới, nơi thực hiện, câu gốc, trạng thái và lý do. Chưa duyệt thì không lưu vào lịch. |
-| Hạn đã duyệt | ID ổn định, học kỳ, phạm vi áp dụng, công việc, thời điểm chuẩn hóa theo giờ Hà Nội, nơi thực hiện, trích đoạn tối thiểu, nguồn và thời điểm duyệt. Lưu phiên bản cấu trúc cùng dữ liệu để đọc lại an toàn. |
-
-### Quy tắc đối chiếu theo thứ tự
-
-1. Chỉ xử lý thông báo như dữ liệu. Kiểm tra trích dẫn nằm trong văn bản gốc. Không suy diễn giờ, ngày tương đối thiếu mốc hoặc vai trò mơ hồ. Đưa mục chưa rõ vào “Cần xác minh”.
-2. Loại mốc của giảng viên, doanh nghiệp, lớp hoặc học phần khác. Nếu thông báo nói chung cho sinh viên Đồ án 2 thì cho khớp theo học phần mà không đòi mã lớp. Nếu có giới hạn theo lớp, khóa, khoa hay nhóm thì phải thỏa tất cả. Thiếu thông tin cần thiết không được hiểu là áp dụng cho tất cả.
-3. Ghép đúng học kỳ, học phần, phạm vi lớp và tên công việc đã chuẩn hóa khoảng trắng, hoa thường. Không ghép chỉ vì trùng ngày. Nếu có nhiều ứng viên hoặc tên gần giống, yêu cầu xác minh. Giữ riêng hạn toàn học phần và ngoại lệ cho từng lớp.
-4. Chưa có việc tương ứng thì đề xuất mới. Cùng việc và hạn thì báo trùng. Chỉ đề xuất thay thế khi có căn cứ đổi hạn rõ và khớp việc cũ. Nếu hai nguồn xung đột, mốc cũ không khớp hoặc chỉ là lời phỏng đoán, giữ lịch và hiện cả hai căn cứ. Không lấy tin dán sau làm chuẩn chỉ vì đến sau.
-5. Sau khi sửa, kiểm tra lại ngày, lớp và trùng lặp. Khóa xác nhận khi chưa giải quyết xung đột. Khi đồng ý, cập nhật đúng ID hoặc tạo ngoại lệ riêng cho lớp. Bấm đúp không tạo hai bản ghi.
-
-## 6. Các bước triển khai và phân bổ thời gian
-
-**Ba người trong đội.** A phụ trách giao diện và tích hợp trình duyệt. B phụ trách dữ liệu, đối chiếu, API và kiểm thử logic. C phụ trách hồ sơ, dữ liệu có đáp án, kiểm thử người dùng và trình bày. Đây là phân công thành viên, không kích hoạt thêm agent. C giữ bản chính README, DEMO và hồ sơ. A và B chuyển thông tin thay đổi cho C ngay trong từng bước.
-
-**Cách thực hiện.** Khoảng 08:30–09:00 đã dành cho chọn vấn đề và soạn CP1. Mốc 09:00–09:15 dành cho rà soát và duyệt kế hoạch. Khi duyệt muộn, tính lại thời gian, giữ nguyên hạn BTC và các khoảng nộp. Các hàng dưới nối tiếp nhau, ba người có thể làm đồng thời trong một hàng. Không đưa giao diện chưa hoạt động vào bản chạy chung. Chỉ đánh dấu sau khi kiểm tra và ghi kết quả thực tế ngay tại bước đó. Giờ trưa 11:30–12:30 vẫn tính vào thời gian thi. Ưu tiên giữ người trực CP2.
-
-| Giờ và thời lượng | Người, tệp và việc làm | Đồng bộ và kiểm tra trước khi chuyển bước |
+| Nguồn | Đường vào bản tin | Bằng chứng và phương án dự phòng |
 |---|---|---|
-| 09:15–09:45 (30 phút) | A khởi tạo Next.js tối thiểu tại gốc, giữ nguyên tài liệu, tạo `package.json`, khóa phiên bản, `app/layout.tsx`, `app/page.tsx`, hồ sơ và bộ token ở mục 5. B thống nhất `lib/domain.ts`, `.gitignore`, cặp hồ sơ mẫu. C rà PDF CP1, chuẩn bị biểu mẫu, xác định repo công khai của đội và mở `README.md`, `DEMO.md`. | A và B chốt cấu trúc dữ liệu trước khi tách việc. Trang mở được, nhập và xem hồ sơ, chặn mã lớp trùng. C kiểm tra đủ 7 mục, một trang, Git không chứa khóa. |
-| 09:45–10:00 (15 phút) | C phụ trách nộp [PDF CP1](../output/pdf/Deadline-Radar-HUST-CP1.pdf) và lấy xác nhận. A hoàn tất `components/Profile.tsx`, `lib/storage.ts`. B soạn `fixtures/demo.ts` theo dữ liệu C đã đối chiếu. | Tải lại vẫn có hồ sơ. Xác minh hạn sinh viên và giảng viên khác nhau. C ghi trạng thái CP1 có bằng chứng, không đưa thông tin riêng lên repo. |
-| 10:00–10:45 (45 phút) | A làm ô dán, lịch và bảng duyệt trong `components/NoticeInput.tsx`, `DeadlineList.tsx`, `ReviewPanel.tsx` và `lib/store.ts`. B nối mẫu FAMI vào `lib/extract.ts`, lọc vai trò trong `lib/match.ts`. C vẽ ba trạng thái CP2 và viết đoạn demo đầu. | Mốc chạy xuyên suốt đầu tiên. Chọn ví dụ, thấy nhãn “Dữ liệu mẫu”, loại hạn giảng viên, duyệt hạn sinh viên, tải lại vẫn đúng. Bỏ qua không ghi. |
-| 10:45–11:25 (40 phút) | B thực hiện nhánh ở mục 4, chuẩn hóa kết quả qua `lib/validate.ts` và `lib/extract.ts`. A nối trạng thái chờ, lỗi, kết quả rỗng và sửa tại chỗ. C soạn tình huống mới ngoài mẫu và kế hoạch kỹ thuật CP2. | Dán văn bản mới có ngày khác, kiểm tra đúng ngày và nhãn thực tế. Thử văn bản trống, mất mạng, trả về sai cấu trúc. C cập nhật khai báo AI và thư viện. |
-| 11:25–12:00 (35 phút) | B hoàn thiện `lib/match.ts` và `tests/match.test.ts` cho lớp, trùng, gia hạn và xung đột. A nối so sánh hạn cũ/mới với lịch. C đối chiếu hai hồ sơ mẫu, hoàn thiện `output/cp2/luong.png`. | Cùng tin, hai lớp cho kết quả khác nhau. Không sửa nhầm bài khác hoặc tạo bản sao. Cập nhật cả lịch, bảng duyệt, dữ liệu mẫu, sơ đồ và DEMO. |
-| 12:00–12:15 (15 phút) | C đối chiếu sơ đồ với bản chạy và `output/cp2/ky-thuat.md`. A và B chạy lại luồng trên bản tích hợp, sửa lỗi cản trở. | Ảnh có 3 trạng thái và mũi tên duyệt, bỏ qua, xung đột. Kế hoạch kỹ thuật 3–5 dòng phản ánh đúng nhánh đang chạy. |
-| 12:15–12:30 (15 phút) | C nộp CP2 và kiểm tra quyền xem ảnh. A, B giữ bản ổn định, ghi lỗi còn mở vào bước tương ứng trong tệp này. | Có xác nhận CP2 hoặc đánh dấu chưa xác minh. Đối chiếu lại CP1. |
-| 12:30–13:00 (30 phút) | B thử Gemini nếu khóa đến muộn, giữ bộ đọc đã chạy và chốt nhánh dùng thật. A thêm chế độ demo tách riêng trong `lib/store.ts` và hoàn tất sửa đề xuất. C chạy thử đối chứng từ `tests/cases.md`. | Thử lỗi API và khôi phục trạng thái demo trong vài giây mà không xóa dữ liệu cá nhân. So khớp giao diện, nhãn, README, DEMO với nhánh đã chọn. |
-| 13:00–13:30 (30 phút) | A sửa lỗi thao tác, B kiểm tra thời gian và phạm vi trong `lib/validate.ts`, C đo trên cùng bộ tình huống và soạn `output/cp3/Deadline-Radar.pptx`. | Chạy các ca bắt buộc bên dưới, ghi số liệu thật vào `DEMO.md` và đối chiếu slide. Kiểm tra không lộ khóa hoặc tin nhắn thô. |
-| 13:30–14:06 (36 phút) | A tinh chỉnh `app/globals.css`, trạng thái focus và bảng di động. B kiểm tra bản build, lỗi console, timeout và tài nguyên ngoại tuyến. C rà 5–7 slide, README và kịch bản. | Thử lại luồng ở 390×844 và 1366×768, bàn phím và giảm chuyển động. Chốt tính năng lúc 14:06, giữ commit chạy được. |
-| 14:06–14:40 (34 phút) | A và B chỉ sửa lỗi, trau chuốt và chạy lại các bước ảnh hưởng. C hoàn thiện hồ sơ CP3, thử mở repo, kiểm tra quyền, slide và mẫu BTC. | Chạy bản dựng sạch trên máy thuyết trình. Đối chiếu khai báo AI, thư viện, dữ liệu, quyền xem và phiên bản. Báo ngay nếu thiếu quyền push hoặc repo công khai. |
-| 14:40–15:10 (30 phút) | C điều phối tập nói, bấm giờ và quay video dự phòng 1–2 phút. A thao tác demo qua HDMI, B thử mất mạng và xác minh mã commit. Đội đưa bản đã kiểm tra lên GitHub theo thẩm quyền. | Tập đủ 5 phút và 2 phút riêng, thử phát video cục bộ. Kiểm tra tên dự án, mô tả 1–2 câu, README, slide, liên kết repo và bản máy khớp GitHub. |
-| 15:10–15:30 (20 phút) | C nộp CP3 ngay đầu khoảng này, xác minh cả ba lần nộp. A và B kiểm tra lại bản trình diễn, giữ nguyên lịch sử Git. | Cần có bằng chứng nộp và commit hợp lệ trước 15:30. 15:35 là lúc form đóng. Không trông chờ 5 phút này để bổ sung code. |
+| [FAMI công khai](https://fami.hust.edu.vn/thong-bao-sinh-vien/) | Thử tải danh sách tin khi mở bản tin của hồ sơ phù hợp. Nếu lấy được bài chi tiết, giữ tiêu đề, liên kết, ngày đăng và câu gốc. | Đọc được danh sách chưa chứng minh trích được hạn. Kiểm chứng riêng từng bước với [bài 2026.2](https://fami.hust.edu.vn/thong-bao-sinh-vien/2026-2-trien-khai-cong-tac-dang-ky-nguyen-vong-thuc-hien-cac-hoc-phan-do-an-thuc-tap-ky-2026-2/). Khi lỗi, báo trạng thái nguồn, giữ tin khác, cho chọn bản rút gọn có nhãn. |
+| Messenger | Sinh viên chọn đoạn hội thoại, bỏ thông tin riêng và dán một lần. Với bản theo quy tắc, mỗi dòng là một tin. | Thử tin tự tạo chưa có trong mẫu. Không đọc tài khoản, không tự nhận biết nền tảng qua tên nơi nộp. Nếu chưa khai báo nguồn thì ghi “Văn bản tự nhập”. |
+| Teams | Khi có quyền, thử Microsoft Graph với chat nhóm đã chọn. Xác minh quyền kênh lớp riêng. | Chưa có quyền thì dùng đoạn tin tự tạo, ghi rõ nguồn mô phỏng. Không hiển thị kết nối giả. |
+| Outlook | Khi có quyền, dùng Microsoft Graph đọc nội dung thư được phép để lọc hạn. | Chưa có quyền thì dùng thư tự tạo có nhãn. Không thu mật khẩu hay đưa mã truy cập vào hồ sơ. |
 
-### Các mốc kiểm soát
+**Đề xuất kỹ thuật chờ duyệt.** Một trang, bản tin là phần chính. Giữ ô nhập để bổ sung tin và giữ lịch đã duyệt ở cùng trang. Không tạo bốn trang theo nguồn. Bản tin và tin ngoài lề nằm trong bộ nhớ phiên trang. Chỉ hồ sơ, lịch đã duyệt và câu dẫn cần thiết được lưu cục bộ như hiện nay. Khi tải lại, xây lại bản tin từ các nguồn hiện có, nói rõ tin dán cần nhập lại. Không lưu toàn bộ hội thoại để giả lập đồng bộ.
 
-- [x] **09:45** Bản đầu có hồ sơ, kho lịch và mẫu. Đã kiểm tra PDF CP1 một trang và đủ bảy mục trong bản nguồn. Chưa có Git remote hay bằng chứng nộp.
-- [ ] **Trước 10:00** C xác nhận CP1.
-- [x] **10:45** Hoàn tất sớm lúc 09:20. Chrome qua cả 1366×768 và 390×844 trong `tests/demo.spec.ts`, TypeScript đạt. Đã thử lưu hồ sơ, nhập trùng lớp, FAMI, bỏ qua, sửa nháp, Esc, duyệt, tải lại, hai lớp, xung đột và đặt lại mẫu. Chưa có khóa nên làm nhánh cục bộ trước, kiểm tra lại tình trạng khóa lúc 10:45.
-- [x] **12:15** Đã có luồng mẫu và bộ đọc cục bộ. [Sơ đồ CP2](../output/cp2/luong.png) lấy từ ba màn hình Chrome của bản sản xuất, kèm [bốn dòng kỹ thuật](../output/cp2/ky-thuat.md). Chưa có mẫu biểu riêng của BTC để đối chiếu.
-- [ ] **Trước 12:30** C xác nhận nộp CP2 và quyền xem.
-- [ ] **13:00** Chốt khả năng trích xuất thực tế. **13:30** Có kết quả đo và bản ổn định.
-- [ ] **14:06** Dừng thêm tính năng. **14:40** Kiểm thử toàn diện xong, ghi rõ phần chưa đạt.
-- [ ] **15:10** Sẵn sàng nộp. Trước **15:30** đối chiếu GitHub, bản demo và bằng chứng CP1–CP3.
+**AI có điều kiện.** Codex hỗ trợ phát triển. Chưa thấy khóa Gemini ở môi trường chạy hoặc tệp cấu hình cục bộ khi rà soát. Nếu được cấp khóa và đủ thời gian kiểm chứng, chỉ gửi văn bản đã bỏ thông tin cá nhân qua máy chủ, không gửi hồ sơ hoặc lịch. Khóa ở môi trường máy chủ, không ghi nội dung vào log. Hủy sau 8 giây, kiểm tra cấu trúc, ngày và câu gốc trước khi cho duyệt. Hiện nhãn AI. Nếu lỗi thì dùng quy tắc nội bộ hoặc yêu cầu xác minh, không dùng đáp án mẫu cho tin mới.
 
-Sau từng phần đã kiểm tra, cập nhật thực trạng và đánh dấu bước tương ứng tại đây, commit cục bộ đúng phạm vi. Cập nhật README ngay khi dùng công cụ AI, thư viện hay mẫu mới. Agent không tự push, công khai repo, deploy, xóa dữ liệu hay nộp biểu mẫu. Không sửa lịch sử Git.
+## 5. Luồng người dùng và dữ liệu
 
-### Bằng chứng triển khai ngày 26/12
+### Bốn khung hình dự kiến cho CP2
 
-- [x] Bước 09:15–10:45 hoàn thành phần ứng dụng mẫu ở commit `f8e2ba3`. PDF CP1 một trang A4. Chưa xác minh người có quyền push.
-- [x] Đã đối chiếu [biểu mẫu CP1](https://docs.google.com/forms/d/e/1FAIpQLSfLSXAfZhQqkrA4RvYq8eUqFEWzJ0HznH1V7eG9YY443rpFMA/viewform) với bản PDF một trang và soạn đủ bảy câu trả lời. Ví dụ FAMI có 3 mốc và 1 hạn cần duyệt, chưa đo thời gian. Tệp trả lời có email chỉ lưu cục bộ, ngoài Git. Chưa xác nhận nộp CP1.
-- [x] Bước 10:45–12:15 hoàn thành sớm phần xử lý tại máy. Không thấy biến GEMINI_API_KEY hoặc .env.local khi kiểm tra. Mẫu đăng ký rút gọn theo FAMI, chỉ dùng khi chọn đúng ví dụ. Câu tự nhập theo cấu trúc ở [README](../README.md), một việc mỗi lần, mặc định kỳ đang chọn. Không có Route Handler hay kết nối AI ở nhánh này.
-- [x] Đã làm sớm phần tách hồ sơ mẫu, sửa ngày và nơi thực hiện của bước 12:30–13:00. Ngày 26/12 lúc 09:27, bản sản xuất ở 127.0.0.1:3000 build đạt, 7/7 kiểm thử logic và 10/10 lượt kiểm thử Chrome đạt. Mỗi cỡ 390×844 và 1366×768 chạy 5 kịch bản gồm luồng mẫu, tin mới ngoại tuyến sau khi tải trang, lỗi ghi, xung đột hai tab và đổi hồ sơ khi đang xử lý. Thử Esc, Enter, trả focus và giảm chuyển động. Đây là kiểm thử phần mềm, không phải phép đo người dùng.
-- [ ] Kiểm tra lại khóa lúc 10:45 theo lịch. Chưa thử API, timeout hoặc đầu ra Gemini sai cấu trúc. Chưa đo trước/sau, diễn tập HDMI, làm slide CP3 hoặc xác minh nộp. Tiếp tục theo các mốc còn mở.
+| Khung | Điều người xem cần thấy | Hành động và kết quả |
+|---|---|---|
+| 1. Lớp của tôi | Hồ sơ HUST lần đầu, học kỳ, học phần, mã lớp. Dùng hồ sơ giả lập 162345 khi demo. | Lưu hồ sơ → mở bản tin. Lần sau vào thẳng khung 2. |
+| 2. Bản tin theo lớp | Tin đã nhận từ nguồn có thật hoặc dữ liệu mẫu có nhãn. Chỗ dán đoạn chat, số việc cần duyệt, tin cần xác minh, bảng “Ngoài lề” thu gọn. | Dán tin → lọc → chọn Báo cáo tuần 3. Mở bảng phụ xem lại câu bị tách mà không rời bản tin. |
+| 3. Duyệt gia hạn | Bảng cạnh lịch cho thấy lớp, nguồn, câu gốc, nơi nộp LMS, hạn cũ 17:00 ngày 06/01 và hạn mới 20:00 ngày 08/01/2027. | “Cập nhật hạn” → khung 4. Bỏ qua hoặc Esc → lịch cũ. Nếu xung đột, hiện hai căn cứ và chặn ghi. |
+| 4. Lịch sau duyệt | Vẫn đúng một Báo cáo tuần 3, dòng đã đổi được đánh dấu, bản tin giảm một việc cần duyệt. | Đối chứng cùng tin ở lớp 162346 vẫn là 06/01. Không tạo thêm một màn hình riêng chỉ để báo thành công. |
+
+**Tình huống dùng chung cho CP2 và kiểm thử.** Hồ sơ mẫu lớp 162345, kỳ 2026.2, đã có hạn báo cáo tuần 3 trên LMS. Dán ba dòng tự tạo sau, không chọn ví dụ trích sẵn.
+
+> Có ai nhặt được bút ở phòng học không?
+>
+> Đồ án 2, chỉ lớp 162345, Báo cáo tuần 3 trên LMS, gia hạn từ 17:00 ngày 06/01/2027 đến 20:00 ngày 08/01/2027.
+>
+> Hạn nộp bài tập số 5 dời sang tối mai nhé.
+
+Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin ngoài lề**. Không tự điền thời điểm “tối mai”. Với lớp 162346, dòng gia hạn ở phần không áp dụng, có giải thích. Thử thêm tin mâu thuẫn về cùng báo cáo trong lần riêng. Mẫu FAMI dùng để đối chiếu vai trò, không trộn với số đếm của đoạn chat này.
+
+### Dữ liệu và quy tắc đối chiếu
+
+| Dữ liệu | Vòng đời và quy tắc |
+|---|---|
+| Hồ sơ và lịch | Giữ `Calendar` phiên bản 1, `Profile`, danh sách `Course` và `Deadline`. Mã lớp là chuỗi để giữ số 0 đầu. Dùng `useCalendar` làm nguồn chung, vùng lưu cá nhân tách khỏi hai lớp mẫu. |
+| Tin đầu vào | Mỗi tin có định danh trong phiên, nguồn, nội dung gốc, thời điểm và liên kết nếu có, đánh dấu mẫu hay thật. Tách theo dòng chỉ cho tin dán theo quy ước. Giữ trọn bài FAMI, thư hoặc mẫu nhiều dòng. |
+| Đề xuất | Mỗi tin có thể cho nhiều `Candidate`. Gắn đề xuất với đúng tin, cách trích, câu dẫn và phạm vi. Nguồn “FAMI” khác nơi thực hiện “eHUST”. Trạng thái duyệt, bỏ qua và sửa theo định danh, không theo vị trí trong danh sách đã lọc. |
+| Bản tin | Tính từ tin trong phiên, hồ sơ hiện tại và lịch. Đếm việc có thể duyệt riêng với số tin ngoài lề. Tin chưa rõ để xác minh. Mốc khác vai trò, khác lớp hoặc trùng có lý do riêng, không đưa vào trò chuyện ngoài lề. |
+
+1. Tách tin, bỏ dòng trắng, giữ câu gốc. Một dòng lỗi không làm hỏng dòng hợp lệ. Phân biệt “Dữ liệu mẫu”, “Theo quy tắc” và “AI” theo từng kết quả. Chỉnh nội dung mẫu thì bỏ kết quả trích sẵn.
+2. Kiểm tra trích dẫn trong chính tin nguồn. Chặn mốc vô lý, thiếu căn cứ hay phạm vi mơ hồ. Lọc học kỳ, khoa, khóa, vai trò, học phần và lớp. Hạn toàn học phần chỉ áp khi không có điều kiện cụ thể hơn.
+3. Ghép theo học kỳ, học phần, phạm vi và tên việc đã chuẩn hóa. Gộp trùng cùng hạn, giữ nguồn để đối chiếu. Hai hạn khác nhau cho cùng việc chưa rõ quan hệ thay thế phải chặn cả hai, dù chưa có mục trong lịch. Không ưu tiên tin đến sau theo thứ tự dán.
+4. Khi duyệt, kiểm tra lại lịch mới nhất, mã lớp và mốc cũ. Chỉ thay khi có căn cứ gia hạn khớp. Ghi đúng ID, giữ ngoại lệ riêng từng lớp. Cập nhật số đếm, danh sách, bảng duyệt và lịch sau khi lưu thành công. Đổi hồ sơ hoặc sửa đầu vào thì hủy kết quả đến muộn. Bỏ qua một việc không làm mất việc khác.
+5. Dùng [bộ token hiện có](../design-system/MASTER.md) và `app/globals.css`. Giữ bản nháp, vị trí cuộn và focus khi đóng bảng. Một bảng cạnh lịch trên máy chiếu, bảng trượt dưới trên điện thoại. Hỗ trợ Tab, Enter, Esc và giảm chuyển động. Có trạng thái đang lọc, chưa có tin kèm cách nhập, hết việc cần duyệt, lỗi từng nguồn và lưu thành công.
+
+## 6. Các bước triển khai và kiểm tra
+
+**Phân công dự kiến.** A phụ trách giao diện, B phụ trách tách tin và đối chiếu, C phụ trách dữ liệu kiểm thử, thử FAMI độc lập và hồ sơ. Chốt người thật trong đội. Thời gian dưới đây là mục tiêu, không phải số đo. Sau mỗi bước giữ bản chạy được, chạy kiểm tra liên quan rồi commit cục bộ theo phạm vi. Cập nhật `README.md` khi thay đổi nguồn, thư viện hay cách dùng AI và `DEMO.md` khi đổi luồng.
+
+### Từ 10:00 đến CP2
+
+- [ ] **1 · 10:05–10:15 · Hồ sơ và đáp án.** A bỏ khoa mặc định cho hồ sơ mới trong `lib/domain.ts`, `app/page.tsx`, `components/Profile.tsx`. Giữ trường khoa theo kiểm tra hiện có. Đồng bộ `tests/demo.spec.ts` để điền khoa rõ ràng. B ghi bộ ba dòng và đáp án vào `tests/cases.md`, dùng lại `fixtures/demo.ts` cho lịch ban đầu. Kiểm tra hồ sơ mới ngoài Toán - Tin, đọc lại lịch cũ, chuyển lớp và đặt lại mẫu.
+- [ ] **2 · 10:15–10:45 · Lọc nhiều tin.** B giữ `extract` cho từng tin, bổ sung xử lý theo đợt trong `lib/extract.ts` hoặc `lib/feed.ts` nếu cần. Dùng lại `lib/domain.ts`, `lib/match.ts` và `lib/validate.ts`. Viết `tests/feed.test.ts` cho bộ ba dòng, mâu thuẫn trong cùng đợt, tin lặp, đổi nguồn và mẫu FAMI. A chuẩn bị hiển thị theo dữ liệu đã thống nhất, chưa đổi luồng đang chạy. Kiểm tra bằng `npm.cmd test` và một tin cũ ngoài mẫu.
+- [ ] **3 · 10:45–11:15 · Bản tin chạy từ đầu đến cuối.** B kiểm tra tình trạng khóa Gemini lúc 10:45, không chờ khóa. A nối `components/NoticeInput.tsx` và `app/page.tsx` vào bản tin, tách `components/ClassFeed.tsx` nếu cần. Dùng lại `components/ReviewPanel.tsx` và `components/DeadlineList.tsx`. B kiểm tra quyết định trên từng tin khi sửa, duyệt và bỏ qua. Đồng bộ nhãn, số đếm, phần ngoài lề, lịch trống và cách thử trong README, DEMO. Chạy đủ bốn khung hình và tải lại. Chưa đạt thì ưu tiên sửa luồng này trước mọi tích hợp.
+- [ ] **Nhánh song song · 10:05–10:35 · Thử FAMI, không chặn bước 1–3.** C phác trước khung CP2 theo mục 5 và thử nguồn công khai trên máy thi và so sánh bài gốc với `fixtures/demo.ts`. Nếu khả thi, dùng đường đọc phía máy chủ `app/api/fami/route.ts` giới hạn ở trang FAMI đã chọn, không nhận URL tùy ý, giới hạn thời gian 8 giây, không gửi hồ sơ. Thử danh sách, bài chi tiết, trang lỗi và mất mạng. Ghi mức đạt ở đây. Nếu sau 15 phút chưa rõ cách đọc ổn định, chuyển sang bản rút gọn có nhãn. Không bắt buộc phát hành đường đọc thử.
+- [ ] **4 · 11:15–11:40 · Kiểm tra nguồn và trường hợp sai.** Chỉ khi bước 3 đạt và thử FAMI thành công mới nối kết quả qua cùng luồng trong `app/page.tsx`. `components/ReviewPanel.tsx` hiện gắn cứng liên kết FAMI mẫu, cần dùng đúng URL của từng bài. Nếu chỉ lấy được tiêu đề, báo đúng giới hạn. Không ghép mốc trích sẵn vào bài vừa tải. Đồng bộ `tests/local.spec.ts`, README và DEMO. Thử FAMI không phản hồi trong khi tin dán vẫn dùng được, nhầm khoa, hai lớp và xung đột. Giữ AI ngoài luồng bắt buộc đến CP2.
+- [ ] **5 · 11:40–12:00 · Chốt bản minh họa.** A và B chạy `npm.cmd test`, `npm.cmd run build`, `npm.cmd start`. Đặt `RADAR_URL` trỏ đến `http://127.0.0.1:3000` rồi chạy `npx.cmd playwright test` theo [cấu hình](../playwright.config.ts). Kiểm tra Chrome 390×844 và 1366×768, console, bàn phím, một đầu vào sai, mất mạng sau khi mở và khôi phục. C chụp hoặc phác thảo bốn khung. Nếu bản chạy thiếu bước nào, ghi nhãn “Phác thảo” cho phần đó.
+- [ ] **6 · 12:00–12:15 · Hoàn thiện hồ sơ CP2.** C cập nhật đúng hai tệp bên dưới, giữ đường dẫn trong README và DEMO. A đọc thử trên máy chiếu, B đối chiếu từng tuyên bố với bản được kiểm tra. Không đưa email, khóa, tin nhắn thật hay dữ liệu cá nhân vào ảnh.
+- [ ] **7 · 12:15–12:30 · Đội nộp CP2.** Đối chiếu mẫu BTC nếu đã có. Mở ảnh xuất cuối và kiểm tra liên kết ở chế độ người xem nếu dùng liên kết. Đại diện đội gửi và lưu xác nhận. Chỉ đánh dấu đã nộp khi đội xác nhận. Nếu chưa có biểu mẫu, liên hệ BTC qua đầu mối của đội và giữ bộ hồ sơ sẵn sàng.
+
+**Điểm kiểm tra.** Sau bước 2 phải phân loại đúng ba dòng mà không làm hỏng luồng một tin. Sau bước 4 chạy được ít nhất bản cục bộ ngay cả khi mọi kết nối ngoài đều lỗi. Sau bước 6, người không tham gia làm ảnh phải lần theo được một lần duyệt từ đầu tới cuối.
+
+### Hai tệp CP2 cần cập nhật sau khi duyệt kế hoạch
+
+1. [output/cp2/luong.png](../output/cp2/luong.png) dùng bốn khung ở mục 5, nằm trong giới hạn 2–5 màn hình. Có mũi tên vào bản tin, mở duyệt, lưu và quay lại. Thể hiện tin ngoài lề, nhánh giữ hạn, kết quả thực tế và nguồn dữ liệu. Có thể dùng liên kết Figma/FigJam nếu đội chọn. Bỏ dòng phụ khiến người xem hiểu sản phẩm chỉ dành cho một khoa.
+2. [output/cp2/ky-thuat.md](../output/cp2/ky-thuat.md) gồm 3–5 dòng. Dưới đây là nội dung dự kiến khi luồng chính đạt. Trước khi nộp, thay câu về FAMI và AI bằng đúng mức đã kiểm chứng.
+
+> 1. Web Next.js, React và TypeScript dùng hồ sơ học phần và mã lớp để lọc bản tin cho sinh viên HUST.
+> 2. Sinh viên dán đoạn Messenger đã bỏ thông tin riêng. Ví dụ FAMI dùng mốc trích sẵn có nhãn. Teams và Outlook chờ quyền.
+> 3. Bộ đọc theo quy tắc tách từng tin, giữ câu gốc và đưa tin ngoài lề vào bảng riêng.
+> 4. Radar so với lịch, chặn mốc khác lớp hoặc mâu thuẫn và cho xem hạn cũ cạnh hạn mới.
+> 5. Chỉ sau khi sinh viên duyệt, ứng dụng mới ghi thay đổi vào lịch trong trình duyệt.
+
+### Sau CP2 đến CP3
+
+- [ ] **12:30–13:00.** B chốt phương thức trích xuất. Nếu có khóa, quyền sử dụng và đủ thời gian thử, kiểm tra `app/api/extract/route.ts`, `lib/server/gemini.ts`, `lib/extract.ts` với tin chưa có trong mẫu, sai cấu trúc, timeout và ngoại tuyến. Nếu không đạt thì giữ bộ đọc cục bộ, công bố giới hạn ở README, DEMO và slide. A kiểm tra lại khôi phục hai hồ sơ và bản nháp. C chuẩn bị phép đo.
+- [ ] **13:00–13:30.** Chạy các ca bên dưới, ghi số đo thực tế hoặc “chưa đo” trong DEMO. C làm 5–7 slide ở `output/cp3/Deadline-Radar.pptx`. Đối chiếu với bản chạy và CP1. Ghi thay đổi phạm vi trong README.
+- [ ] **13:30–14:06.** A kiểm tra `app/globals.css`, focus, độ tương phản 4.5:1, giảm chuyển động và máy chiếu. B rà lỗi console và bản dựng. C rà khai báo AI, mã có sẵn, sơ đồ và slide. **14:06 dừng thêm tính năng.**
+- [ ] **14:06–14:40.** Chỉ sửa lỗi, trau chuốt và kiểm tra toàn bộ bản dự thi từ trạng thái sạch. Đối chiếu quyền đọc repo, ảnh, slide, README và phương án dự phòng mất mạng.
+- [ ] **14:40–15:10.** Chạy đúng bản dự thi trên máy và HDMI sẽ dùng. Tập 5 phút trình bày và 2 phút hỏi đáp riêng. Nhắc đội quay video dự phòng 1–2 phút. Kiểm tra commit dự thi trên GitHub công khai sau khi người có quyền thực hiện.
+- [ ] **15:10–15:30.** Đội nộp CP3, xác minh xác nhận ba mốc và commit trước 15:30. Form đóng 15:35. Không tự push, deploy, công khai dữ liệu hoặc nộp thay đội.
 
 ### Bộ kiểm thử và phép đo
+
+Giữ 10 ca hồi quy của bản nền và chạy thêm bộ ba dòng ở mục 5, hồ sơ ngoài Toán - Tin, lỗi từng nguồn và hai hạn xung đột trong cùng đợt. Kiểm tra việc duyệt mục thứ hai trước mục đầu, số đếm đồng bộ và tin ngoài lề vẫn xem được trong phiên.
 
 C chuẩn bị dữ liệu công khai đã bỏ thông tin liên hệ hoặc tự tạo, ghi đáp án trước khi thử. B dùng cùng đáp án cho kiểm thử logic. A xác minh bằng thao tác trên trình duyệt. Các lần chạy với kết quả trích xuất lưu sẵn chỉ kiểm tra giao diện và logic đối chiếu, không tính vào độ chính xác Gemini.
 
@@ -151,24 +156,23 @@ C chuẩn bị dữ liệu công khai đã bỏ thông tin liên hệ hoặc t�
 
 **Đo trước và sau.** So sánh cách đọc thủ công và cách dùng ứng dụng trên cùng bộ đề có đáp án. Bắt đầu khi nhìn thấy thông báo, kết thúc khi ghi xong việc, hạn, lớp và nơi thực hiện. Tính cả thao tác dán, thời gian chờ và duyệt. Ghi riêng thời gian thiết lập hồ sơ lần đầu. Hoán đổi thứ tự hai phương pháp giữa người thử nếu có thể. Báo số ca, thời gian, số lần gán nhầm lớp và số ca chưa xử lý được. Nêu rõ nếu chỉ thử nội bộ. Không suy rộng kết quả cho toàn trường.
 
-## 7. Rủi ro và cách xử lý
+## 7. Rủi ro và phương án thay thế
 
-| Dấu hiệu | Hành động |
+| Dấu hiệu | Cách xử lý |
 |---|---|
-| Không có khóa hoặc dịch vụ chậm | Theo mốc 10:45 và 13:00 ở mục 4. Dùng kết quả lưu sẵn có nhãn cho đúng ví dụ. Với văn bản mới chỉ nhận phạm vi thực sự hỗ trợ. |
-| Kết quả có vẻ hợp lý nhưng sai người, lớp hoặc ngày | Ưu tiên chặn ghi, hiện câu gốc. Không lấy mức tự tin của AI làm căn cứ duy nhất. Nếu không xác minh được, bỏ qua và giữ lịch. |
-| Thao tác dán còn chậm hơn đọc | Đo cả luồng và xác định bước chậm. Rút bớt thao tác lặp, giữ quyền duyệt và công khai giới hạn nếu chưa cải thiện. |
-| Lỗi kỹ thuật hoặc trễ mốc | Sau hai cách sửa không thành công, dừng vá để tìm nguyên nhân. Quá 15 phút chưa có hướng thì đề xuất cách đơn giản hơn. Cắt trau chuốt tùy chọn trước, xin duyệt nếu phải thay đổi chức năng chính. |
-| Mạng hoặc máy chiếu hỏng | Dùng máy chủ cục bộ, tài nguyên tại máy và ví dụ đã ghi nhãn. Nếu vẫn lỗi, phát video dự phòng và công khai phần mô phỏng. |
-| Chậm hồ sơ hoặc chưa có remote | C xác định người có quyền và repo của đội ngay trước CP1. Nếu thiếu CP1/CP2 thì bù trước CP3 theo FAQ. Không coi bản có trên máy là bản đã nộp. |
+| Nguồn ngoài chậm, thiếu quyền, AI không khả dụng | Giữ bản tin từ tin dán và mẫu có nhãn. Tách lỗi từng nguồn, thử lại theo yêu cầu. Không mạo nhận dữ liệu trực tiếp. Không đăng ký thêm tài khoản hoặc chịu phí khi chưa được đồng ý. |
+| Tin có hạn bị coi là ngoài lề | Ưu tiên đưa tin mơ hồ vào “Cần xác minh”. Kiểm tra cả tin bị loại và lý do. Không tự động ghi lịch. |
+| Sai phạm vi hoặc lộ nội dung | Đối chiếu đúng tin gốc, khóa thao tác với đề xuất cũ. Chỉ dùng dữ liệu giả lập, lưu câu dẫn tối thiểu, không lưu nguyên hội thoại. Khi lỗi lưu phải giữ nháp và thông báo chưa ghi. |
+| Không kịp chụp bản chạy | C dùng bốn khung phác thảo có nhãn theo mục 5, phân biệt rõ phần đang chạy. Duy trì bản ổn định, không bỏ kiểm tra chỉ để kịp ảnh. Nếu phải thu hẹp luồng chính, hỏi đội duyệt trước. |
+| Lỗi kỹ thuật kéo dài | Hai lần sửa thất bại thì tìm nguyên nhân gốc. Quá 15 phút chưa có hướng thì đề xuất phương án đơn giản hơn. Không dùng thời gian nộp để thử thêm tích hợp. |
+| Chưa có repo hoặc chưa rõ biểu mẫu | C xác minh sớm với đội. Nếu thiếu xác nhận CP2, ưu tiên xử lý trước CP3 theo [hướng dẫn](../.agents/skills/minihack-2026/SKILL.md). |
 
 ## 8. Để sau
 
-Đăng nhập HUST, đọc tự động các nguồn chưa được cấp quyền, OCR ảnh, đồng bộ đa thiết bị, xuất lịch, thông báo đẩy, chatbot, quản lý điểm và huấn luyện mô hình. Không xây hệ thống phân quyền, cơ sở dữ liệu hay trang quản trị cho bản thi. Giữ một luồng cốt lõi.
+Zalo ngoài phạm vi đã chốt. Để sau việc đọc tự động Messenger, quét khi trình duyệt đóng, thông báo đẩy, OCR, tích hợp trực tiếp hệ thống trường, đồng bộ nhiều thiết bị, xuất lịch, chatbot, điểm số, huấn luyện mô hình và trang quản trị. Không đưa kết nối đang chờ quyền vào luồng bắt buộc.
 
-## 9. Câu hỏi mở không cản trở triển khai
+## 9. Câu hỏi mở không cản trở luồng chính
 
-- Ai đảm nhận A, B, C và ai trình bày? Chốt trong đội trước khi chia việc, giữ phân công cá nhân ngoài repo.
-- C xác minh liên kết repo, người có quyền push và biểu mẫu BTC. Ghi nhận trạng thái nộp từng mốc, không lưu thông tin nhạy cảm trong repo.
-- B xác minh khi nào có khóa Gemini và quyền sử dụng. Không cần khóa để bắt đầu luồng mẫu. Nếu không có khóa thì theo nhánh đã nêu.
-- C xác định laptop, trình duyệt và màn hình HDMI thực tế để tập lần cuối. Không gắn nhãn “đã đo” khi chưa có lần diễn tập thực tế.
+- C xác minh mẫu CP2, kênh nộp, người phụ trách A/B/C, người trình bày và máy HDMI. Nếu BTC bổ sung trường, cập nhật hai tệp CP2 theo mẫu.
+- B kiểm tra khả năng truy cập FAMI, quyền Microsoft Graph và điều kiện thử Gemini. Chỉ ghi trạng thái, không đưa khóa hay nội dung riêng vào repo.
+- Đội xác nhận repo công khai và người có quyền push trước CP3.
