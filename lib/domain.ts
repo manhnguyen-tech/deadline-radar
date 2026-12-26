@@ -16,7 +16,7 @@ export type Candidate = Entry & {
   role: "Sinh viên" | "Giảng viên" | "Doanh nghiệp" | "Chưa rõ";
   previous?: string;
 };
-export type Deadline = Entry & { id: string; approved: string };
+export type Deadline = Entry & { id: string; approved: string; previousDue?: string; acknowledged?: boolean };
 export type Calendar = { version: 1; profile: Profile | null; deadlines: Deadline[] };
 
 export function normalize(value: string) {

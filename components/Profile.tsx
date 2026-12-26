@@ -17,6 +17,7 @@ export function Profile({value,change,close,save,demo,error}:{
     update({courses:value.courses.map((c,i)=>i===index?{...c,...part}:c)});
   }
   return <Sheet title="Lớp của tôi" close={close}>
+    <p className="intro">Thêm lớp để Radar lọc đúng thông báo và hạn nộp của bạn.</p>
     <form onSubmit={e=>{
       e.preventDefault();
       const data={...value,cohort:value.cohort.trim(),faculty:value.faculty.trim(),
@@ -31,6 +32,7 @@ export function Profile({value,change,close,save,demo,error}:{
         <label>Học kỳ<input required value={value.term} onChange={e=>update({term:e.target.value})}/></label>
       </div>
       <div className="courses">
+        <h3>Học phần đang học</h3>
         {value.courses.map((course,i)=><div className="courseGrid" key={i}>
           <label>Học phần<input required list="subjects" placeholder="Đồ án 2" value={course.name} onChange={e=>edit(i,{name:e.target.value})}/></label>
           <label>Mã lớp<input required inputMode="numeric" placeholder="162345" value={course.section} onChange={e=>edit(i,{section:e.target.value.trim()})}/></label>

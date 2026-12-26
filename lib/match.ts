@@ -77,7 +77,7 @@ export function commitItem(item:Candidate, decision:Decision, saved:Deadline[]) 
   const replace = current && current.section === item.section;
   const { role, previous, ...entry } = item;
   const next: Deadline = {
-    ...entry, place:item.place || current?.place || "",
+    ...entry, previousDue:decision.kind==="update" ? current?.due : undefined, place:item.place || current?.place || "",
     id: replace ? current.id : crypto.randomUUID(), approved:new Date().toISOString()
   };
   return [...saved.filter(d => d.id !== next.id),next];

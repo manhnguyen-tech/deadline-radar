@@ -3,6 +3,8 @@ import { profileError, validTime } from "./validate.ts";
 
 function isDeadline(d: Deadline) {
   return [d.id,d.term,d.course,d.task,d.due,d.approved,d.quote,d.source].every(s => typeof s === "string" && s.trim())
+    && (d.previousDue===undefined || (typeof d.previousDue==="string" && validTime(d.previousDue) && d.previousDue<d.due))
+    && (d.acknowledged===undefined || typeof d.acknowledged==="boolean")
     && typeof d.place === "string" && validTime(d.due)
     && [d.section,d.cohort,d.faculty,d.group,d.examClass,d.courseCode].every(s => s === undefined || typeof s === "string");
 }

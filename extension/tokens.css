@@ -7,5 +7,8 @@
   --line:1px solid var(--border); --focus:3px solid var(--accent);
   --lift:0 2px 5px #171c2905,0 1px 2px #171c2904;
   --shade:0 12px 44px #1518271c,0 2px 8px #1518270d;
+  --field:#bbc0cc; --blue:#315ea2; --ice:#edf4ff; --green:#137058; --mint:#e4f7f0;
+  --orange:#984600; --apricot:#fff2df; --purple:#6543aa; --lilac:#f2edff;
+  --smallRadius:6px; --marker:3px; --caption:.75rem; --cell:72px; --iconBox:40px;
   --veil:#171d3052; --wash:#1518270a; --fast:.16s;
 }

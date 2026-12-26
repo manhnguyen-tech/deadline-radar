@@ -14,8 +14,11 @@ Sinh viên HUST chọn lớp, dán thông báo và kiểm tra hạn phù hợp t
 | Văn bản tự nhập | Tách từng dòng sau khi bấm phân tích | Bỏ dữ liệu riêng, dán và bấm Phân tích |
 | Bản tin | Đọc theo quy tắc, lọc lớp, vai trò, tách tin cần xác minh, ngoài lề và không áp dụng | Mở xem lý do, đối chiếu câu gốc, xác minh tin chưa rõ |
 | Hạn mới, gia hạn | Gộp trùng, so sánh hai hạn, chặn xung đột | Sửa ngày giờ, nơi thực hiện, duyệt từng việc hoặc bỏ qua |
-| Lịch | Sau duyệt, lưu trên trình duyệt, sắp theo hạn và đánh dấu thay đổi | Mở câu gốc bằng dấu ngoặc kép, chuyển hồ sơ |
+| Lịch tháng | Hạn đã lưu có viền liền, đề xuất chưa lưu có viền đứt. Mở tháng của hạn gần nhất khi vào lịch | Chọn nhãn giờ để xem chi tiết, bấm tên việc trong Deadline để tìm trên lịch |
+| Lịch thay đổi | Giữ lần gia hạn mới nhất của từng việc kể từ bản cập nhật này, kể cả sau khi tải lại | Chọn Xem để tìm hạn mới. Đã biết bỏ đánh dấu và giữ cả hai mốc để đối chiếu |
 | Demo | Tách dữ liệu hai lớp mẫu khỏi lịch cá nhân | Chọn hồ sơ, ví dụ mẫu và đặt lại từng lớp |
+
+Thanh tổng quan đếm tin trong phiên sau khi gộp bài đăng từ các cổng. Trùng / rác gồm các bản lặp và tin ngoài lề. Đã đọc tính tin đã mở, kể cả các nguồn được mở cùng một đề xuất. Chờ duyệt tính số đề xuất đủ điều kiện duyệt. Trong lịch đếm việc đã lưu thuộc hồ sơ hiện tại ở tất cả các tháng. Các số này có thể giao nhau.
 
 ## Chạy cục bộ
 
@@ -97,7 +100,7 @@ Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ 
 
 Codex hỗ trợ nhập Thi LT theo chủ đề, sửa nhận diện chuông eHUST và tên miền teams.cloud.microsoft, kiểm tra trên Chrome.
 
-OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, lịch và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, Messenger, Outlook và ba cổng trường, bộ lọc tin đăng trùng, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
+OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, thanh đếm, lịch tháng, đối chiếu lần gia hạn gần nhất và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, Messenger, Outlook và ba cổng trường, bộ lọc tin đăng trùng, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
 
 ## Pre-existing Code & Templates
 

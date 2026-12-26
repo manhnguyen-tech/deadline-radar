@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, ChevronDown, ClipboardPaste, GraduationCap, Radar, Radio, RotateCcw } from "lucide-react";
+import { CalendarSearch, CircleCheck, ChevronRight, ChevronDown, ClipboardPaste, GraduationCap, Radar, Radio, RotateCcw } from "lucide-react";
 import { initialCalendar, modes, type Mode } from "../fixtures/demo";
 import { initialProfile } from "../lib/domain";
 import { buildFeed, emptyReview, readBatch, type Notice } from "../lib/feed";
@@ -12,6 +12,7 @@ import { ClassFeed } from "../components/ClassFeed";
 import { commitItem, visible } from "../lib/match";
 import { useCalendar } from "../lib/store";
 import { Profile } from "../components/Profile";
+import { Overview } from "../components/Overview";
 import { DeadlineList } from "../components/DeadlineList";
 import { NoticeInput } from "../components/NoticeInput";
 import { ReviewPanel } from "../components/ReviewPanel";
@@ -50,17 +51,22 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   const exams=useFami(imports.ref,demo?null:profile);
   const sources=[...notices,...imports.bulletins,...imports.notices,...(exams?.notices ?? [])];
   const feed=profile && buildFeed(sources,profile,deadlines,review);
+  const items=profile?visible(deadlines,profile):[];
+  const [read,setRead]=useState(new Set<string>());
+  const [accepted,setAccepted]=useState(new Set<string>());
+  const [locate,setLocate]=useState<{id:string}>();
+  function markRead(ids:string[]) {
+    setRead(last=>new Set([...last,...ids]));
+  }
   const proposal=feed?.proposals.find(p=>p.id===selected);
   const resume=notices.length===1 && !!selected && /^(line-|sample:)/.test(selected) && !review.skipped.includes(selected);
   const [message,setMessage] = useState("");
-  const [highlight,setHighlight] = useState("");
+  const [savedId,setSavedId] = useState("");
   const request = useRef(0);
-  useEffect(()=>{
-    if(!highlight) return;
-    const timer=setTimeout(()=>setHighlight(""),1800);
-    return ()=>clearTimeout(timer);
-  },[highlight]);
   function resetInputReview() {
+    const keepExternal=(ids:Set<string>)=>new Set([...ids].filter(id=>!/^(line-|sample)/.test(id)));
+    setRead(keepExternal);
+    setAccepted(keepExternal);
     setReview({
       edits:Object.fromEntries(Object.entries(review.edits).filter(([id])=>!/^(line-|sample:)/.test(id))),
       skipped:review.skipped.filter(id=>!/^(line-|sample:)/.test(id))
@@ -68,7 +74,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   }
   function invalidate() {
     request.current++;
-    setBusy(false);setCompact(false);setNotices([]);setSelected("");resetInputReview();setMessage("");
+    setBusy(false);setCompact(false);setNotices([]);setSelected("");setSavedId("");resetInputReview();setMessage("");
   }
   function input(value:string,index:number|null) {
     invalidate();setText(value);setExample(index);
@@ -91,7 +97,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       return;
     }
     const id=++request.current;
-    setBusy(true);setMessage("");
+    setBusy(true);setMessage("");setSavedId("");
     await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
     if(id!==request.current) return;
     const batch=readBatch(text,example,profile.term);
@@ -99,6 +105,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     setBusy(false);setNotices(batch);resetInputReview();
     if (batch.length===1) {
       const first=result.proposals.find(p=>p.decision.kind!=="excluded") ?? result.proposals[0];
+      markRead([batch[0].id]);
       open(first?.id ?? "empty");
     } else {
       setSelected("");setCompact(true);
@@ -106,6 +113,8 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     }
   }
   function open(id:string) {
+    const match=feed?.proposals.find(p=>p.id===id);
+    if(match) markRead([...match.evidence,...match.conflicts].map(e=>e.notice.id));
     setSelected(id);setPanel("review");
   }
   function finish(notice:string) {
@@ -117,7 +126,8 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     const next=commitItem(item,decision,deadlines);
     if(next===deadlines) return;
     if(save({...data,deadlines:next})) {
-      setHighlight(next.at(-1)!.id);
+      setAccepted(last=>new Set([...last,proposal.id]));
+      setSavedId(next.at(-1)!.id);
       finish(decision.kind==="new"?"Đã lưu hạn vào lịch.":"Đã cập nhật hạn.");
     }
   }
@@ -136,11 +146,12 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
           <ChevronDown/>
         </div>
         <button className="plain square" title="Đặt lại ví dụ" aria-label="Đặt lại ví dụ" onClick={()=>{
-          if(save(initialCalendar(mode))) {input("",null);setMessage("Đã đặt lại ví dụ cho lớp "+mode+".");}
+          if(save(initialCalendar(mode))) {setLocate(undefined);input("",null);setMessage("Đã đặt lại ví dụ cho lớp "+mode+".");}
         }}><RotateCcw/></button>
       </div> : <button id="profile" onClick={()=>{request.current++;setBusy(false);setPanel("profile");}}><GraduationCap/>Lớp của tôi</button>}
     </div></header>
     <main>
+      <Overview sources={sources} feed={feed} total={items.length} read={read} accepted={accepted}/>
       <div className="inbox">
         {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
         {profile && <div id="radar-teams" data-profile={imports.key} data-exams={!demo} ref={imports.ref}>
@@ -152,7 +163,10 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
         {imports.active ? <details className="manual" open={!!text}>
           <summary><ClipboardPaste/>Dán thông báo khác<ChevronDown/></summary>{composer}
         </details> : composer}
-        <div role="status">{message}</div>
+        {savedId ? <div className="confirmation row">
+          <span className="line" role="status"><CircleCheck/>{message}</span>
+          <button className="plain" onClick={()=>setLocate({id:savedId})}><CalendarSearch/>Xem lịch</button>
+        </div> : <div role="status">{message}</div>}
         {!panel && error && <p role="alert">{error}</p>}
         {!demo && profile && <div className="fami">
           <small><a href={examUrl} target="_blank" rel="noreferrer">Lịch thi FAMI</a> · <span aria-live="polite">
@@ -170,20 +184,25 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
               <a href="https://www.messenger.com/" target="_blank" rel="noreferrer">Messenger</a>. Giữ hai tab mở.</p>
           </details>
         </div>}
-        {feed && <ClassFeed listening={imports.active?imports.chat:""} feed={feed} open={open}/>}
+        {feed && <ClassFeed listening={imports.active?imports.chat:""} feed={feed} open={open} markRead={markRead} locate={id=>setLocate({id})}/>}
       </div>
-      <DeadlineList items={profile?visible(deadlines,profile):[]} highlight={highlight}/>
+      <DeadlineList key={imports.key} items={items} savedId={savedId} proposals={feed?.proposals ?? []}
+        open={open} locate={locate} acknowledge={id=>{
+          if(save({...data,deadlines:deadlines.map(d=>d.id===id?{...d,acknowledged:true}:d)})) {
+            setSavedId("");setMessage("Đã bỏ đánh dấu thay đổi trên lịch.");
+          }
+        }}/>
     </main>
     {panel==="profile" && <Profile value={draft} change={setDraft} close={()=>setPanel(null)} error={error}
       demo={()=>switchMode("162345")} save={p=>{
         if(save({...data,profile:p})) {
-          invalidate();setReview(emptyReview);setDraft(p);setPanel(null);setMessage("Đã lưu hồ sơ.");
+          invalidate();setRead(new Set());setAccepted(new Set());setLocate(undefined);setReview(emptyReview);setDraft(p);setPanel(null);setMessage("Đã lưu hồ sơ.");
         }
       }}/>}
     {panel==="review" && feed && <ReviewPanel feed={feed} proposal={proposal} close={()=>setPanel(null)}
       skip={()=>{
         setReview({...review,skipped:[...review.skipped,selected]});
-        finish("Đã bỏ qua. Lịch không đổi.");
+        setSavedId("");finish("Đã bỏ qua. Lịch không đổi.");
       }} approve={approve} edit={part=>setReview({...review,edits:{
         ...review.edits,[selected]:{...review.edits[selected],...part}
       }})} error={error}/>}

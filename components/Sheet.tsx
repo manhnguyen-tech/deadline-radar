@@ -1,8 +1,8 @@
 import { useLayoutEffect,useRef } from "react";
-import { GraduationCap, ListChecks, X } from "lucide-react";
+import { CalendarDays, GraduationCap, ListChecks, X } from "lucide-react";
 
-export function Sheet({title,close,children,side=false}:{
-  title:string; close:()=>void; children:React.ReactNode; side?:boolean
+export function Sheet({title,close,children,side=false,calendar=false}:{
+  title:string; close:()=>void; children:React.ReactNode; side?:boolean; calendar?:boolean
 }) {
   const ref=useRef<HTMLDialogElement>(null);
   useLayoutEffect(()=>{
@@ -20,7 +20,7 @@ export function Sheet({title,close,children,side=false}:{
   return <dialog ref={ref} className={side?"side":""} aria-labelledby="sheet-title"
     onCancel={e=>{e.preventDefault();close();}}>
     <div className="row sheetHead">
-      <h2 className="line" id="sheet-title">{side?<ListChecks/>:<GraduationCap/>}{title}</h2>
+      <h2 className="line" id="sheet-title">{side?<ListChecks/>:calendar?<CalendarDays/>:<GraduationCap/>}{title}</h2>
       <button className="plain square" aria-label="Đóng" title="Đóng" onClick={close}><X/></button>
     </div>
     {children}
