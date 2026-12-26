@@ -15,7 +15,7 @@ export function ReviewPanel({proposal,feed,close,skip,approve,edit,error}:{
   const warning=feed.warnings[0];
   return <Sheet title="Kiểm tra đề xuất" side close={close}>
     {!proposal ? <>
-      <span className="badge">Theo quy tắc</span>
+      <span className="badge">{warning?.method ?? "Theo quy tắc"}</span>
       <h3>{warning?"Cần xác minh":"Không tìm thấy hạn"}</h3>
       <p>{warning?.warning || "Thử lại với tên học phần, mã lớp, công việc và hạn cụ thể."}</p>
     </> : <ProposalBody proposal={proposal} edit={edit}/>}

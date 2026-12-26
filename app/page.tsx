@@ -81,7 +81,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   function input(value:string,index:number|null) {
     invalidate();setText(value);setExample(index);
   }
-  async function analyze() {
+  async function analyze(ai:boolean) {
     if (!profile) return setPanel("profile");
     if (!text.trim()) {
       setMessage("Dán thông báo hoặc chọn ví dụ mẫu để phân tích.");
@@ -103,6 +103,24 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
     if(id!==request.current) return;
     const batch=readBatch(text,example,profile.term);
+    if(ai && batch.length===1 && example===null) {
+      const notice=batch[0];
+      notice.method="Theo quy tắc · Gemini không có kết quả hợp lệ";
+      try {
+        const response=await fetch("/api/extract",{
+          method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({text:text.trim()}),signal:AbortSignal.timeout(8000)
+        });
+        const normalized=response.ok && await response.json();
+        const item=typeof normalized==="string" && readBatch(normalized,null,profile.term)[0]?.items[0];
+        if(item) {
+          notice.items=[{...item,quote:text.trim()}];
+          notice.method="Gemini AI · Đối chiếu với câu gốc trước khi lưu";
+          delete notice.warning;
+        }
+      } catch { /* Keep the local result on timeout or network failure. */ }
+      if(id!==request.current) return;
+    }
     const result=buildFeed(batch,profile,deadlines);
     setBusy(false);setNotices(batch);resetInputReview();
     if (batch.length===1) {

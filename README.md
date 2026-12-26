@@ -63,7 +63,7 @@ Mở một tab [Deadline Radar trên máy](http://127.0.0.1:3030/) và [thử ba
 | OpenAI Codex | Hỗ trợ viết tiện ích cho Teams, Messenger, Outlook và các cổng trường, nhập lịch thi FAMI, tự mở nguồn đã lưu, theo dõi nhiều tab, tạo dữ liệu mẫu, kiểm thử trên Chrome, sửa lỗi và soạn tài liệu CP3. |
 | UI/UX Pro Max (bộ hướng dẫn dùng với Codex) | Hỗ trợ thiết kế và rà soát bố cục bản tin, bảng duyệt và lịch trên điện thoại và máy tính. |
 
-**AI trong sản phẩm.** Bản dự thi không gọi Gemini hay mô hình AI nào. Radar xử lý tin bằng quy tắc trên trình duyệt. Người dùng xem câu gốc rồi duyệt từng mục hoặc bấm **Nhận các mục rõ ràng**. Mục thiếu căn cứ và xung đột không được ghi hàng loạt. Có thể hoàn tác lần ghi gần nhất trong phiên đang mở.
+**AI trong sản phẩm.** Mặc định Radar dùng quy tắc trên trình duyệt. Codex hỗ trợ tích hợp và kiểm thử [Gemini API](https://ai.google.dev/gemini-api/docs) qua [máy chủ Next.js](app/api/extract/route.ts). Đặt `GEMINI_API_KEY` trong `.env.local` rồi khởi động lại máy chủ. Dán một tin tối đa 500 ký tự và tích ô gửi Gemini trước khi phân tích. Gemini 3.1 Flash-Lite trích tên môn và việc cần nộp. Radar kiểm tra hai cụm có trong tin và đọc mã lớp, ngày, giờ bằng quy tắc. Nếu thiếu khóa, lỗi, quá 8 giây hoặc kết quả không hợp lệ, Radar dùng bộ đọc cục bộ. Kết quả có nhãn Gemini AI cần được đối chiếu vì AI có thể chọn sai cụm từ. Người dùng xem câu gốc rồi duyệt từng mục hoặc bấm **Nhận các mục rõ ràng**. Mục thiếu căn cứ và xung đột không được ghi hàng loạt. Có thể hoàn tác lần ghi gần nhất trong phiên đang mở.
 
 ## Pre-existing Code & Templates
 
@@ -76,7 +76,7 @@ Mở một tab [Deadline Radar trên máy](http://127.0.0.1:3030/) và [thử ba
 ## Data & Responsibility
 
 - **Nguồn dữ liệu.** [Hai lớp mẫu](fixtures/demo.ts), báo cáo và tin gia hạn do đội tự tạo. Ví dụ đăng ký Đồ án 2 rút gọn từ bài công khai của FAMI. [Mẫu lịch thi](fixtures/sohoa.ts) giữ ngày giờ quan sát trên cổng trường và thay mã lớp. Ví dụ có nhãn **Dữ liệu mẫu** dùng kết quả trích sẵn. Khi dán ba dòng bên dưới, Radar phân tích trực tiếp.
-- **Dữ liệu cá nhân.** Chỉ nhập nội dung được phép chia sẻ. Xóa thông tin riêng trước khi dán vì câu gốc được lưu cùng hạn trên trình duyệt và có thể chứa cả dòng tin. Tiện ích chỉ theo dõi các tab người dùng bật. Không gửi hồ sơ hay tin nhắn tới mô hình AI.
+- **Dữ liệu cá nhân.** Chỉ nhập nội dung được phép chia sẻ. Xóa thông tin riêng trước khi dán vì câu gốc được lưu cùng hạn trên trình duyệt và có thể chứa cả dòng tin. Tiện ích chỉ theo dõi các tab người dùng bật. Chỉ khi tích ô Gemini, toàn bộ dòng tin có thể được gửi tới Google qua máy chủ. Tự xóa tên và thông tin riêng trước khi gửi. Bộ lọc không nhận diện được mọi dữ liệu cá nhân. Hồ sơ, lịch và tin từ tiện ích không gửi tới AI.
 - **Giới hạn.** Cách viết tự do, mốc tương đối và thay đổi giao diện nguồn có thể khiến Radar bỏ sót tin. Kiểm tra thông báo gốc khi có nghi vấn. [Bộ thử tiện ích](tests/teams.mjs) dùng giao diện mô phỏng. Đội chưa kiểm chứng mọi nguồn trên tài khoản thật.
 
 ## What's Next

@@ -1,6 +1,6 @@
 # Deadline Radar cho HUST — Kế hoạch triển khai từ CP1 đến CP2
 
-**Ngày 26/12/2026, giờ Hà Nội.** Đội xác nhận đã nộp CP1. Đội đã duyệt kế hoạch, hoàn thiện luồng chính trước, Gemini để sau. **CP2 lúc 11:00** theo [form BTC](https://docs.google.com/forms/d/e/1FAIpQLSdXCo_jQFJqyTowKyflAfaRDIhWmGWPfIsc-Ko0aY2uQf8QFA/viewform). Dừng thêm tính năng lúc 14:06, CP3 trước 15:30.
+**Ngày 26/12/2026, giờ Hà Nội.** Đội xác nhận đã nộp CP1. Đội đã duyệt kế hoạch, hoàn thiện luồng chính trước, sau đó duyệt ngoại lệ tích hợp Gemini sau 14:06. **CP2 lúc 11:00** theo [form BTC](https://docs.google.com/forms/d/e/1FAIpQLSdXCo_jQFJqyTowKyflAfaRDIhWmGWPfIsc-Ko0aY2uQf8QFA/viewform). Dừng thêm tính năng lúc 14:06, CP3 trước 15:30.
 
 Đọc [quy tắc dự án](../AGENTS.md), [CP1 chốt ở 9e26a01](../output/pdf/Deadline-Radar-HUST-CP1.md), [README](../README.md) và [DEMO](../DEMO.md). Khi tiếp tục, kiểm tra giờ, Git và ô chưa xong ở mục 6. Giữ nguyên các mốc nộp nếu bắt đầu muộn.
 
@@ -63,7 +63,7 @@ Thời lượng dự kiến, **chưa đo**. Khi thay đổi luồng, cập nhậ
 
 **Kỹ thuật đã duyệt.** Một trang, bản tin là phần chính. Giữ ô nhập để bổ sung tin và giữ lịch đã duyệt ở cùng trang. Không tạo bốn trang theo nguồn. Bản tin và tin ngoài lề nằm trong bộ nhớ phiên trang. Chỉ hồ sơ, lịch đã duyệt và câu dẫn cần thiết được lưu cục bộ như hiện nay. Khi tải lại, xây lại bản tin từ các nguồn hiện có, nói rõ tin dán cần nhập lại. Không lưu toàn bộ hội thoại để giả lập đồng bộ.
 
-**AI có điều kiện.** Codex hỗ trợ phát triển. Chưa thấy khóa Gemini ở môi trường chạy hoặc tệp cấu hình cục bộ khi rà soát. Nếu được cấp khóa và đủ thời gian kiểm chứng, chỉ gửi văn bản đã bỏ thông tin cá nhân qua máy chủ, không gửi hồ sơ hoặc lịch. Khóa ở môi trường máy chủ, không ghi nội dung vào log. Hủy sau 8 giây, kiểm tra cấu trúc, ngày và câu gốc trước khi cho duyệt. Hiện nhãn AI. Nếu lỗi thì dùng quy tắc nội bộ hoặc yêu cầu xác minh, không dùng đáp án mẫu cho tin mới.
+**AI có điều kiện.** Codex hỗ trợ phát triển. Đã kiểm chứng khóa phía máy chủ bằng tin tự tạo trên Chrome ở hai kích thước. Người dùng tự ẩn thông tin riêng và chọn gửi một dòng. Nếu được cấp khóa và đủ thời gian kiểm chứng, chỉ gửi văn bản đã bỏ thông tin cá nhân qua máy chủ, không gửi hồ sơ hoặc lịch. Khóa ở môi trường máy chủ, không ghi nội dung vào log. Hủy sau 8 giây, kiểm tra cấu trúc, ngày và câu gốc trước khi cho duyệt. Hiện nhãn AI. Nếu lỗi thì dùng quy tắc nội bộ hoặc yêu cầu xác minh, không dùng đáp án mẫu cho tin mới.
 
 ## 5. Luồng người dùng và dữ liệu
 
@@ -109,7 +109,7 @@ Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin
 
 - [x] **1 · Hồ sơ và đáp án.** A bỏ khoa mặc định cho hồ sơ mới trong `lib/domain.ts`, `app/page.tsx`, `components/Profile.tsx`. Giữ trường khoa theo kiểm tra hiện có. Đồng bộ `tests/demo.spec.ts` để điền khoa rõ ràng. B ghi bộ ba dòng và đáp án vào `tests/cases.md`, dùng lại `fixtures/demo.ts` cho lịch ban đầu. Kiểm tra hồ sơ mới ngoài Toán - Tin, đọc lại lịch cũ, chuyển lớp và đặt lại mẫu. Đã đạt 2 ca Chrome 1366×768, gồm hồ sơ Điện tử, Mạch điện, lớp 012347.
 - [x] **2 · Lọc nhiều tin.** B giữ `extract` cho từng tin, bổ sung xử lý theo đợt trong `lib/extract.ts` hoặc `lib/feed.ts` nếu cần. Dùng lại `lib/domain.ts`, `lib/match.ts` và `lib/validate.ts`. Viết `tests/feed.test.ts` cho bộ ba dòng, mâu thuẫn trong cùng đợt, tin lặp, đổi nguồn và mẫu FAMI. A chuẩn bị hiển thị theo dữ liệu đã thống nhất, chưa đổi luồng đang chạy. Kiểm tra bằng `npm.cmd test` và một tin cũ ngoài mẫu. Đạt 11/11 ca logic khi hoàn tất bước này.
-- [x] **3 · Bản tin chạy từ đầu đến cuối.** B kiểm tra tình trạng khóa Gemini lúc 10:45, không chờ khóa. A nối `components/NoticeInput.tsx` và `app/page.tsx` vào bản tin, tách `components/ClassFeed.tsx` nếu cần. Dùng lại `components/ReviewPanel.tsx` và `components/DeadlineList.tsx`. B kiểm tra quyết định trên từng tin khi sửa, duyệt và bỏ qua. Đồng bộ nhãn, số đếm, phần ngoài lề, lịch trống và cách thử trong README, DEMO. Chạy đủ bốn khung hình và tải lại. Đã chạy 14/14 lượt Chrome trên hai cỡ, gồm chọn việc thứ hai trước và đối chiếu hai lớp ngoại tuyến. Ô dán thu gọn sau khi lọc nhiều tin để lịch luôn thấy được trong ví dụ. Chưa tích hợp Gemini theo yêu cầu.
+- [x] **3 · Bản tin chạy từ đầu đến cuối.** B kiểm tra tình trạng khóa Gemini lúc 10:45, không chờ khóa. A nối `components/NoticeInput.tsx` và `app/page.tsx` vào bản tin, tách `components/ClassFeed.tsx` nếu cần. Dùng lại `components/ReviewPanel.tsx` và `components/DeadlineList.tsx`. B kiểm tra quyết định trên từng tin khi sửa, duyệt và bỏ qua. Đồng bộ nhãn, số đếm, phần ngoài lề, lịch trống và cách thử trong README, DEMO. Chạy đủ bốn khung hình và tải lại. Đã chạy 14/14 lượt Chrome trên hai cỡ, gồm chọn việc thứ hai trước và đối chiếu hai lớp ngoại tuyến. Ô dán thu gọn sau khi lọc nhiều tin để lịch luôn thấy được trong ví dụ. Gemini được bổ sung riêng sau bước này.
 - [x] **Nhánh song song · 10:05–10:35 · Thử FAMI, không chặn bước 1–3.** C phác trước khung CP2 theo mục 5 và thử nguồn công khai trên máy thi và so sánh bài gốc với `fixtures/demo.ts`. Nếu khả thi, dùng đường đọc phía máy chủ `app/api/fami/route.ts` giới hạn ở trang FAMI đã chọn, không nhận URL tùy ý, giới hạn thời gian 8 giây, không gửi hồ sơ. Thử danh sách, bài chi tiết, trang lỗi và mất mạng. Ghi mức đạt ở đây. Nếu sau 15 phút chưa rõ cách đọc ổn định, chuyển sang bản rút gọn có nhãn. Đã kiểm tra danh sách, ngày đăng 19/12/2026, tiêu đề, liên kết, ba mốc và câu dẫn trên máy thi. Bài trực tiếp dùng giờ lấy từ văn bản. Bản rút gọn diễn đạt lại mốc thực tập, giữ hai câu trích đầu.
 - [x] **4 · Kiểm tra nguồn và trường hợp sai.** Chỉ khi bước 3 đạt và thử FAMI thành công mới nối kết quả qua cùng luồng trong `app/page.tsx`. `components/ReviewPanel.tsx` hiện gắn cứng liên kết FAMI mẫu, cần dùng đúng URL của từng bài. Nếu chỉ lấy được tiêu đề, báo đúng giới hạn. Không ghép mốc trích sẵn vào bài vừa tải. Đồng bộ `tests/local.spec.ts`, README và DEMO. Thử FAMI không phản hồi trong khi tin dán vẫn dùng được, nhầm khoa, hai lớp và xung đột. Giữ AI ngoài luồng bắt buộc đến CP2. Đã nối một bài qua API chỉ cho hồ sơ cá nhân phù hợp. Đạt kiểm tra nguồn thật khi lưu rồi tải lại, ca đổi ngày tổng hợp, ca nguồn treo 8 giây, JSON thiếu, HTTP 502 và sai khoa trên hai cỡ Chrome.
 - [x] **5 · Chốt bản minh họa.** A và B chạy `npm.cmd test`, `npm.cmd run build`, `npm.cmd start`. Đặt `RADAR_URL` trỏ đến `http://127.0.0.1:3000` rồi chạy `npx.cmd playwright test` theo [cấu hình](../playwright.config.ts). Kiểm tra Chrome 390×844 và 1366×768, console, bàn phím, một đầu vào sai, mất mạng sau khi mở và khôi phục. C chụp hoặc phác thảo bốn khung. Kết quả 10:24 trên máy phát triển, build thành công, 13/13 ca logic và 18/18 lượt Chrome. Đã thử riêng nguồn thật trên bản production từ hồ sơ đến tải lại. Đã kiểm tra tràn ngang và console trong luồng chính. Chưa thử máy chiếu HDMI.
@@ -148,7 +148,7 @@ Bỏ qua hoặc Esc giữ hạn cũ. Hai hạn mâu thuẫn cần xác minh. L�
 Giao diện dùng Next.js, React và TypeScript. Máy chủ Next.js đọc thông báo công khai từ FAMI.
 Trình duyệt tách tin theo quy tắc, lọc theo mã lớp và đối chiếu hạn mới với lịch đã lưu.
 Hồ sơ và lịch lưu trong localStorage trên trình duyệt. Chỉ cập nhật hạn khi sinh viên duyệt.
-Bản hiện tại chưa gọi AI. Nhóm dự kiến dùng Gemini để trích hạn từ tin đã ẩn thông tin cá nhân trước bước đối chiếu.
+Đã tích hợp Gemini cho một tin được chọn. AI trích môn và công việc, quy tắc kiểm tra lớp và hạn. Thử lại bằng tests/gemini.spec.ts.
 ~~~
 
 [Tệp ảnh nộp](../output/cp2/luong.png) · [Ghi chú kỹ thuật](../output/cp2/ky-thuat.md). Dùng bốn dòng trên cho form.
@@ -365,7 +365,7 @@ Không có câu hỏi làm đổi hướng kế hoạch. Nếu nhận hàng lo�
 
 - [ ] Chạy bản production trên máy trình chiếu. Mở đúng một tab [Radar](http://127.0.0.1:3030/), đặt lại ví dụ từng lớp, quay về 162345. Thử bàn phím, đọc chữ qua HDMI thật và chạy lại bằng ba tin mẫu khi mất mạng.
 - [ ] Đọc thành tiếng cùng thao tác, ghi thời gian thực vào [DEMO.md](../DEMO.md). Dừng phần trình bày ở 5:00, tập hỏi đáp riêng 2 phút. Cả hai phần hiện chưa đo.
-- [ ] Khuyến nghị quay video dự phòng 1–2 phút từ cùng bản demo. Chỉ dùng tin tự tạo, nói rõ nguồn mô phỏng và việc ứng dụng dùng quy tắc, chưa gọi Gemini.
+- [ ] Khuyến nghị quay video dự phòng 1–2 phút từ cùng bản demo. Chỉ dùng tin tự tạo, nói rõ nguồn mô phỏng và việc ba dòng demo dùng quy tắc, Gemini là tùy chọn cho một dòng.
 
 ### Trước 15:30 · Đội tự hoàn tất và xác nhận
 

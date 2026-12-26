@@ -373,3 +373,4 @@ blockquote p {color:var(--ink)}
   .actions svg {display:none}
 }
 @media (prefers-reduced-motion:reduce) {* {transition:none;animation:none!important}}
+.composer input[type="checkbox"] {width:var(--l);height:var(--l);margin:0;accent-color:var(--accent);flex:none}
