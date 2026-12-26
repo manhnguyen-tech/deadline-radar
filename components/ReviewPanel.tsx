@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Quote } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Pencil, Quote } from "lucide-react";
 import { displayTime } from "../lib/domain";
 import { canApprove, type Draft, type Feed, type Proposal } from "../lib/feed";
 import { Sheet } from "./Sheet";
@@ -39,15 +39,18 @@ function ProposalBody({proposal,edit}:{proposal:Proposal;edit:(part:Draft)=>void
   const {item,decision,evidence,conflicts,edited,skipped} = proposal;
   const {kind,current,reason} = decision;
   return <>
-    <span className="badge">{evidence[0].notice.method}</span>
-    <h3 className="accent">{skipped?"Đã bỏ qua":titles[kind]}</h3>
-    <h2>{item.task}</h2>
+    <div className="row decision">
+      <span className="badge">{skipped?"Đã bỏ qua":titles[kind]}</span>
+      <small>{evidence[0].notice.method}</small>
+    </div>
+    <h3 className="reviewTask">{item.task}</h3>
     <p>{item.course} · {item.section ? "Lớp "+item.section : "Toàn học phần"} · {item.place || current?.place || "Chưa rõ nơi thực hiện"}</p>
-    <p className="reason">{reason}</p>
+    {kind!=="duplicate" && <p className="reason">{reason}</p>}
     <div className="compare">
       {current && <div><small>Hạn đã lưu</small><strong>{displayTime(current.due)}</strong></div>}
-      <div><small>{kind==="update"?"Hạn mới":"Hạn đề xuất"}</small>
-        <strong className="accent">{item.due?displayTime(item.due):"Thiếu hạn"}</strong></div>
+      {current && kind!=="duplicate" && <ArrowRight/>}
+      {kind!=="duplicate" && <div className="proposed"><small>{kind==="update"?"Hạn mới":"Hạn đề xuất"}</small>
+        <strong className="accent">{item.due?displayTime(item.due):"Thiếu hạn"}</strong></div>}
     </div>
     {current && kind==="verify" && <blockquote><strong>Lịch hiện tại · {current.source}</strong><p>{current.quote}</p></blockquote>}
     {[...evidence,...conflicts].map(({notice,original},i)=><blockquote key={i}>
@@ -56,7 +59,7 @@ function ProposalBody({proposal,edit}:{proposal:Proposal;edit:(part:Draft)=>void
       {notice.title && <small>{notice.title}</small>}<p>{original.quote}</p>
     </blockquote>)}
     {!skipped && (edited || canApprove(proposal)) && <details className="edit">
-      <summary className="line"><ChevronRight/>Sửa đề xuất</summary>
+      <summary className="line"><Pencil/>Sửa đề xuất<ChevronRight/></summary>
       <label>Hạn theo giờ Hà Nội<input type="datetime-local" value={item.due} onChange={e=>edit({due:e.target.value})}/></label>
       <label>Nơi thực hiện<input value={item.place} maxLength={80} onChange={e=>edit({place:e.target.value})}/></label>
     </details>}

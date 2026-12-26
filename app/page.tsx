@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GraduationCap, Radar, RotateCcw } from "lucide-react";
+import { ChevronDown, ClipboardPaste, GraduationCap, Radar, Radio, RotateCcw } from "lucide-react";
 import { initialCalendar, modes, type Mode } from "../fixtures/demo";
 import { initialProfile } from "../lib/domain";
 import { buildFeed, emptyReview, readBatch, type Notice } from "../lib/feed";
@@ -128,39 +128,44 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     setText={input} example={example} busy={busy} resume={resume} run={analyze}/>;
   return <div className={panel==="review"?"workspace split":"workspace"}>
     <header><div className="row bar">
-      <div className="line brand"><Radar/><span>Deadline <b>Radar</b></span></div>
+      <h1 className="line brand"><Radar/><span>Deadline Radar</span></h1>
+      {profile && <div className="context">HUST · {profile.faculty} · Kỳ {profile.term}</div>}
       {demo ? <div className="line modes">
-        <select aria-label="Hồ sơ đang dùng" value={mode} onChange={e=>switchMode(e.target.value as Mode)}>
-          {modes.map(m=><option key={m} value={m}>{m==="Cá nhân"?"Lịch cá nhân":"Lớp mẫu "+m}</option>)}
-        </select>
-        <button className="plain" onClick={()=>{
+        <div className="switcher">
+          <GraduationCap/>
+          <select aria-label="Hồ sơ đang dùng" value={mode} onChange={e=>switchMode(e.target.value as Mode)}>
+            {modes.map(m=><option key={m} value={m}>{m==="Cá nhân"?"Lịch cá nhân":"Lớp mẫu "+m}</option>)}
+          </select>
+          <ChevronDown/>
+        </div>
+        <button className="plain square" title="Đặt lại ví dụ" aria-label="Đặt lại ví dụ" onClick={()=>{
           if(save(initialCalendar(mode))) {input("",null);setMessage("Đã đặt lại ví dụ cho lớp "+mode+".");}
-        }}><RotateCcw/>Đặt lại ví dụ</button>
+        }}><RotateCcw/></button>
       </div> : <button id="profile" onClick={()=>{request.current++;setBusy(false);setPanel("profile");}}><GraduationCap/>Lớp của tôi</button>}
     </div></header>
     <main>
-      <div className="row context"><span>HUST &nbsp;/&nbsp; {profile?.faculty || "Chưa chọn lớp"}</span>
-        <span>Học kỳ {profile?.term || initialProfile.term}</span></div>
-      {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
-      {profile && <div id="radar-teams" data-profile={teams.key} ref={teams.ref}>
-        {teams.status && <div className="row teams">
-          <small aria-live="polite">{teams.status} · {teams.notices.length} tin có dấu hiệu về hạn</small>
-          {teams.active && <button onClick={teams.stop}>Dừng theo dõi</button>}
+      <div className="inbox">
+        {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
+        {profile && <div id="radar-teams" data-profile={teams.key} ref={teams.ref}>
+          {teams.status && <div className="row teams card">
+            <small className="line" aria-live="polite"><Radio/>{teams.status} · {teams.notices.length} tin</small>
+            {teams.active && <button onClick={teams.stop}>Dừng theo dõi</button>}
+          </div>}
         </div>}
-      </div>}
-      {teams.active ? <details className="manual" open={!!text}>
-        <summary>Dán thông báo khác</summary>{composer}
-      </details> : composer}
-      <div role="status">{busy?"Đang phân tích…":message}</div>
-      {!panel && error && <p role="alert">{error}</p>}
-      {includeLive && <div className="line fami">
-        {article ? <small>FAMI · <a href={article.url} target="_blank" rel="noreferrer">Đăng ký nguyện vọng {profile.term}</a> · đăng {article.published}</small>
-          : article===null ? <>
-            <small>Chưa đọc được FAMI. Bạn vẫn có thể dán tin hoặc chọn ví dụ mẫu.</small>
-            <button onClick={retry}>Thử lại</button>
-          </> : <small>Đang đọc thông báo FAMI…</small>}
-      </div>}
-      {feed && <ClassFeed listening={teams.active} feed={feed} open={open}/>}
+        {teams.active ? <details className="manual" open={!!text}>
+          <summary><ClipboardPaste/>Dán thông báo khác<ChevronDown/></summary>{composer}
+        </details> : composer}
+        <div role="status">{message}</div>
+        {!panel && error && <p role="alert">{error}</p>}
+        {includeLive && <div className="line fami">
+          {article ? <small>FAMI · <a href={article.url} target="_blank" rel="noreferrer">Đăng ký nguyện vọng {profile.term}</a> · đăng {article.published}</small>
+            : article===null ? <>
+              <small>Chưa đọc được FAMI. Bạn vẫn có thể dán tin.</small>
+              <button onClick={retry}>Thử lại</button>
+            </> : <small>Đang đọc thông báo FAMI…</small>}
+        </div>}
+        {feed && <ClassFeed listening={teams.active} feed={feed} open={open}/>}
+      </div>
       <DeadlineList items={profile?visible(deadlines,profile):[]} highlight={highlight}/>
     </main>
     {panel==="profile" && <Profile value={draft} change={setDraft} close={()=>setPanel(null)} error={error}

@@ -1,5 +1,11 @@
 # Deadline Radar
 
-Giao diện phẳng, nền sáng theo kế hoạch CP1 và hướng Flat Design từ UI UX Pro Max. Chữ Be Vietnam Pro cục bộ, số thẳng cột, biểu tượng nét Lucide. Dùng duy nhất [biến CSS](../app/globals.css) cho màu, chữ, khoảng cách và góc. Đỏ sẫm cho hành động chính, mốc mới và focus. Luôn ghi nhãn bằng chữ.
+Theo hướng tối giản của UI/UX Pro Max. Nền sáng, mặt phẳng trắng, đường phân cách mảnh, một màu đỏ sẫm cho hành động chính, mốc mới và tiêu điểm bàn phím. Web và cửa sổ tiện ích Teams dùng chung [bộ biến CSS](../extension/tokens.css). [Bố cục web](../app/globals.css) dùng Be Vietnam Pro cục bộ, chữ số thẳng cột và biểu tượng nét Lucide.
 
-Một trang có thanh hồ sơ, vùng dán, bản tin theo lớp và lịch sắp theo hạn. Thu gọn ô dán khi đã lọc nhiều tin để lịch vẫn hiện cạnh bảng duyệt. Bảng duyệt rộng 40% trên máy chiếu, chuyển xuống đáy khi hẹp. Hộp thoại có nút đóng và Esc, giữ nháp. Mục tiêu chạm 44px, hỗ trợ bàn phím, tương phản chữ ít nhất 4.5:1, tắt chuyển động theo hệ thống.
+## Ba vùng làm việc
+
+- Trên máy tính, dán thông báo ở trên bên trái, đọc bản tin ngay bên dưới. Lịch ở cột phải để đối chiếu hạn cũ. Khi còn tối đa 750 px cho vùng làm việc, xếp dọc theo thứ tự dán, bản tin, lịch.
+- Chọn một tin để mở bảng duyệt bên phải. Trên màn hình dưới 1.000 px, bảng duyệt và hồ sơ mở từ đáy. Esc và nút đóng giữ bản nháp, trả tiêu điểm về thao tác trước.
+- Giữ chữ ở hành động chính, lý do cần xác minh và nhãn dữ liệu mẫu. Dùng biểu tượng có tên truy cập cho thao tác phụ như đặt lại và xóa. Bút chì mở lại tin đã dán, dấu ngoặc kép mở câu gốc trong lịch.
+
+Mục tiêu chạm tối thiểu 44 px, tương phản chữ ít nhất 4,5:1. Giữ viền khi dùng bàn phím, tắt chuyển động theo hệ thống.

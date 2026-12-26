@@ -1,4 +1,4 @@
-import { ChevronRight, Inbox } from "lucide-react";
+import { ChevronRight, Inbox, MailOpen } from "lucide-react";
 import { displayTime } from "../lib/domain";
 import { canApprove, type Feed, type Proposal } from "../lib/feed";
 
@@ -15,23 +15,25 @@ export function ClassFeed({feed,open,listening}:{listening:boolean;feed:Feed;ope
     return <button key={p.id} className="feedRow" onClick={()=>open(p.id)}>
       <span className="grow">
         <strong>{item.task}</strong>
-        <small>{item.course} · {item.section?"Lớp "+item.section:"Toàn học phần"} · {item.source}</small>
+        <small>{item.course} · {item.section?"Lớp "+item.section:"Toàn học phần"}
+          {!p.evidence[0].notice.id.startsWith("line-") && " · "+item.source}</small>
         {!canApprove(p) && !p.skipped && <small>{decision.reason}</small>}
       </span>
-      <span className="due">{item.due?displayTime(item.due):"Thiếu hạn"}
+      <span className="due">{item.due?displayTime(item.due).replace(" · "," "):"Thiếu hạn"}
         {canApprove(p) && <small className="accent">{decision.kind==="update"?"Gia hạn":"Hạn mới"}</small>}
       </span><ChevronRight/>
     </button>;
   }
-  return <section aria-labelledby="feed-title" className="feed">
-    <div className="row scheduleTitle">
+  return <section aria-labelledby="feed-title" className="card feed">
+    <div className="row sectionHead">
       <h2 className="line" id="feed-title" tabIndex={-1}><Inbox/>Bản tin theo lớp</h2>
-      <span className="badge">{ready.length} cần duyệt</span>
+      <span className={ready.length?"badge":"sr"}>{ready.length} cần duyệt</span>
     </div>
     {!proposals.length && !warnings.length && !chatter.length ?
-      <p className="hint">{listening?"Đang chờ tin về hạn trong nhóm Teams đã chọn.":"Chưa có tin. Dán tin hoặc chọn ví dụ mẫu. Khi tải lại trang, bạn cần dán lại tin."}</p> :
-      <div className="card">
-        {!ready.length && <p className="hint">Không có việc cần duyệt.</p>}
+      <div className="empty">
+        <MailOpen/><p>{listening?"Đang chờ tin từ Teams…":"Dán tin rồi chọn Phân tích để xem kết quả."}</p>
+      </div> :
+      <div className="groups">
         {ready.map(row)}
         {verify.length+warnings.length>0 && <details>
           <summary><ChevronRight/>Cần xác minh ({verify.length+warnings.length})</summary>

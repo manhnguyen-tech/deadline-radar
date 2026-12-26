@@ -19,6 +19,19 @@ test("Dán ba tin, kiểm tra ngoài lề, duyệt đúng một lần và so hai
   const notice=page.locator("#notice"), list=page.locator("article");
   const feed=page.locator(".feed"), dialog=page.locator("dialog");
   const row=feed.getByRole("button",{name:/Báo cáo tuần 3/});
+  const checkLayout=async()=>{
+    const input=await page.locator(".composer, .compact").boundingBox();
+    const calendar=await page.locator(".calendar").boundingBox();
+    const news=await feed.boundingBox();
+    expect(news!.y).toBeGreaterThan(input!.y+input!.height);
+    if(info.project.name==="projector"){
+      expect(calendar!.x).toBeGreaterThan(input!.x+input!.width);
+      expect(calendar!.y).toBeCloseTo(input!.y);
+    } else {
+      expect(calendar!.y).toBeGreaterThan(news!.y+news!.height);
+    }
+  };
+  await checkLayout();
   await notice.fill(chat);
   await click("Phân tích");
   await expect(feed).toContainText("1 cần duyệt");
@@ -34,6 +47,7 @@ test("Dán ba tin, kiểm tra ngoài lề, duyệt đúng một lần và so hai
   await expect(dialog).toContainText("17:00 · 06/01/2027");
   await expect(dialog).toContainText("20:00 · 08/01/2027");
   await expect(list).toContainText("17:00");
+  await checkLayout();
   await shot("compare");
   await page.keyboard.press("Escape");
   await expect(row).toBeFocused();
@@ -46,6 +60,7 @@ test("Dán ba tin, kiểm tra ngoài lề, duyệt đúng một lần và so hai
   await feed.getByText("Ngoài lề (1)").click();
   await expect(feed.getByText(/nhặt được bút/)).toBeVisible();
   await click("3 tin đã dán · Sửa");
+  await expect(notice).toBeFocused();
   await expect(notice).toHaveValue(chat);
   await notice.fill(chat+"\n");
   await click("Phân tích");
@@ -55,7 +70,7 @@ test("Dán ba tin, kiểm tra ngoài lề, duyệt đúng một lần và so hai
   await expect(list).toHaveCount(1);
   await expect(list).toContainText("20:00");
   await expect(notice).toHaveValue("");
-  await list.getByText(/Nguồn/).click();
+  await list.getByLabel(/Nguồn/).click();
   await expect(list).toContainText(examples[1].text);
   expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toMatch(/nhặt được bút|tối mai/);
   await page.getByLabel("Hồ sơ đang dùng").selectOption("162346");

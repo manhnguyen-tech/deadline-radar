@@ -12,7 +12,7 @@ Sinh viên HUST chọn lớp, dán thông báo và kiểm tra hạn phù hợp t
 | Tin tự nhập, Messenger | Tách từng dòng sau khi bấm phân tích | Bỏ dữ liệu riêng, dán và bấm Phân tích |
 | Bản tin | Đọc theo quy tắc, lọc lớp, vai trò, tách tin cần xác minh, ngoài lề và không áp dụng | Mở xem lý do, đối chiếu câu gốc, xác minh tin chưa rõ |
 | Hạn mới, gia hạn | Gộp trùng, so sánh hai hạn, chặn xung đột | Sửa ngày giờ, nơi thực hiện, duyệt từng việc hoặc bỏ qua |
-| Lịch | Sau duyệt, lưu trên trình duyệt, sắp theo hạn và đánh dấu thay đổi | Xem lại nguồn, chuyển hồ sơ |
+| Lịch | Sau duyệt, lưu trên trình duyệt, sắp theo hạn và đánh dấu thay đổi | Mở câu gốc bằng dấu ngoặc kép, chuyển hồ sơ |
 | Demo | Tách dữ liệu hai lớp mẫu khỏi lịch cá nhân | Chọn hồ sơ, ví dụ mẫu và đặt lại từng lớp |
 
 ## Chạy cục bộ
@@ -21,7 +21,7 @@ Dùng Node 24 và npm. Chạy `npm ci`, sau đó `npm run dev`. Mở http://127.
 
 ## Thử luồng mẫu
 
-1. Chọn **Dùng hồ sơ mẫu** tại bảng **Lớp của tôi**. Chọn lớp mẫu 162345 và bấm **Đặt lại ví dụ** để có báo cáo tuần 3 hạn 17:00 ngày 06/01/2027.
+1. Chọn **Dùng hồ sơ mẫu** tại bảng **Lớp của tôi**. Chọn lớp mẫu 162345 và bấm biểu tượng mũi tên vòng **Đặt lại ví dụ** bên cạnh để có báo cáo tuần 3 hạn 17:00 ngày 06/01/2027.
 2. Dán cả ba dòng dưới đây vào **Dán thông báo**, chọn **Phân tích**. Mở **Ngoài lề** để xem tin tìm bút. “Tối mai” nằm trong **Cần xác minh**, không tự đổi thành ngày giờ.
 
 ~~~text
@@ -30,7 +30,7 @@ Có ai nhặt được bút ở phòng học không?
 Hạn nộp bài tập số 5 dời sang tối mai nhé.
 ~~~
 
-3. Chọn **Báo cáo tuần 3** trong bản tin. So sánh hai hạn, xem câu gốc và bấm **Cập nhật hạn**. Lịch còn đúng một việc, hạn mới 20:00 ngày 08/01/2027. Tải lại rồi mở **Nguồn** trong lịch để kiểm tra. Chuyển lớp 162346 và dán lại đoạn trên. Xem **Không áp dụng** và hạn 06/01.
+3. Chọn **Báo cáo tuần 3** trong bản tin. So sánh hai hạn, xem câu gốc và bấm **Cập nhật hạn**. Lịch còn đúng một việc, hạn mới 20:00 ngày 08/01/2027. Tải lại rồi bấm dấu ngoặc kép cạnh tên nguồn trong lịch để kiểm tra. Chuyển lớp 162346 và dán lại đoạn trên. Xem **Không áp dụng** và hạn 06/01.
 4. Trở về 162345. Trong **Ví dụ mẫu**, thử **Hai hạn mâu thuẫn** rồi **Phân tích**. Bỏ qua để giữ lịch. Thử **Đăng ký Đồ án 2**, mở **2 mốc bị loại** và kiểm tra hạn sinh viên 15:00 ngày 10/01/2027 trên eHUST. Các ví dụ chọn sẵn có nhãn **Dữ liệu mẫu**.
 
 ## Văn bản tự nhập
@@ -72,7 +72,7 @@ Nếu mạng lỗi, quá 8 giây, không còn bài trong danh sách hoặc khôn
 
 ## AI Usage
 
-OpenAI Codex hỗ trợ viết tiện ích thử nghiệm Teams, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, đường đọc FAMI công khai, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
+OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, lịch và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, đường đọc FAMI công khai, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
 
 ## Pre-existing Code & Templates
 
