@@ -19,6 +19,7 @@ export function DeadlineList({items,highlight}:{items:Deadline[];highlight:strin
         <div className="grow"><h3>{item.task}</h3>
           <small>{item.course} · {item.section ? "Lớp "+item.section : "Toàn học phần"}</small>
           <small className="line"><MapPin/>{item.place || "Chưa rõ nơi thực hiện"}</small>
+          <details className="source"><summary>Nguồn · {item.source}</summary><p>{item.quote}</p></details>
         </div>
         <strong className="line hour"><Clock3/>{item.due.slice(11)}</strong>
       </article>)}

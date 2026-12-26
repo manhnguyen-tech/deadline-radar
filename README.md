@@ -9,19 +9,26 @@ Dùng Node 24 và npm. Chạy `npm ci`, sau đó `npm run dev`. Mở http://127.
 ## Thử luồng mẫu
 
 1. Chọn **Dùng hồ sơ mẫu** tại bảng **Lớp của tôi**. Chọn lớp mẫu 162345 và bấm **Đặt lại ví dụ** để có báo cáo tuần 3 hạn 17:00 ngày 06/01/2027.
-2. Trong **Ví dụ mẫu**, chọn **Đăng ký Đồ án 2** rồi **Phân tích**. Mở lý do loại mốc giảng viên. Duyệt đúng hạn 15:00 ngày 10/01/2027 trên eHUST.
-3. Thử **Gia hạn lớp 162345**. So sánh hai mốc trước khi xác nhận ngày 08/01. Đổi sang 162346, thử lại cùng ví dụ để thấy ngày 06/01 được giữ nguyên.
-4. Về lớp 162345 và thử **Hai hạn mâu thuẫn**. Bảng yêu cầu xác minh. Đổi sang **Lịch cá nhân** khi thử xong.
+2. Dán cả ba dòng dưới đây vào **Dán thông báo**, chọn **Phân tích**. Mở **Ngoài lề** để xem tin tìm bút. “Tối mai” nằm trong **Cần xác minh**, không tự đổi thành ngày giờ.
+
+~~~text
+Có ai nhặt được bút ở phòng học không?
+Đồ án 2, chỉ lớp 162345, Báo cáo tuần 3 trên LMS, gia hạn từ 17:00 ngày 06/01/2027 đến 20:00 ngày 08/01/2027.
+Hạn nộp bài tập số 5 dời sang tối mai nhé.
+~~~
+
+3. Chọn **Báo cáo tuần 3** trong bản tin. So sánh hai hạn, xem câu gốc và bấm **Cập nhật hạn**. Lịch còn đúng một việc, hạn mới 20:00 ngày 08/01/2027. Tải lại rồi mở **Nguồn** trong lịch để kiểm tra. Chuyển lớp 162346 và dán lại đoạn trên. Xem **Không áp dụng** và hạn 06/01.
+4. Trở về 162345. Trong **Ví dụ mẫu**, thử **Hai hạn mâu thuẫn** rồi **Phân tích**. Bỏ qua để giữ lịch. Thử **Đăng ký Đồ án 2**, mở **2 mốc bị loại** và kiểm tra hạn sinh viên 15:00 ngày 10/01/2027 trên eHUST. Các ví dụ chọn sẵn có nhãn **Dữ liệu mẫu**.
 
 ## Văn bản tự nhập
 
-Mỗi lần nhập một việc của sinh viên trong học kỳ đang chọn. Ví dụ với lớp 162345 của Đồ án 2, dán lần lượt và duyệt từng tin sau.
+Mỗi dòng một tin, bỏ qua dòng trắng. Lần phân tích mới thay phần tin dán trước đó. Nếu chỉ có một tin, ứng dụng mở bảng kiểm tra ngay. Với nhiều tin, chọn từng việc trong bản tin để duyệt. Esc giữ bản sửa trong phiên. Đổi đầu vào hoặc hồ sơ sẽ tính lại từ đầu. Ví dụ thêm việc cho lớp 162345, sau đó dán riêng tin gia hạn.
 
 > Đồ án 2, lớp 162345, Bài tập số 5 trên LMS, hạn 09:30 ngày 19/02/2027
 
 > Đồ án 2, lớp 162345, Bài tập số 5 trên LMS, gia hạn từ 09:30 ngày 19/02/2027 đến 15:00 ngày 21/02/2027
 
-**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Tin tự do, nhiều việc, ngày tương đối hay giới hạn nhóm nằm ngoài phạm vi. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Không tự truy cập hệ thống trường.
+**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Không tự truy cập hệ thống trường.
 
 ## Dữ liệu và kiểm tra
 
@@ -32,7 +39,7 @@ Mỗi lần nhập một việc của sinh viên trong học kỳ đang chọn. 
 
 ## AI Usage
 
-OpenAI Codex hỗ trợ lập kế hoạch, viết giao diện, bộ đọc theo quy tắc và logic đối chiếu, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
+OpenAI Codex hỗ trợ lập kế hoạch, viết giao diện bản tin, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
 
 ## Pre-existing Code & Templates
 

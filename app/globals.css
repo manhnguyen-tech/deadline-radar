@@ -41,8 +41,10 @@ main,.bar {width:min(900px,100% - 2 * var(--pad));margin:auto}
 main {padding-block:var(--xxl) var(--big)}
 .context {margin-bottom:var(--m);font-weight:600;gap:var(--l)}
 .card {background:var(--paper);border:var(--line);border-radius:var(--round);box-shadow:0 3px 8px #20232c05}
+.compact {padding:var(--s) var(--pad)}
+.compact .row {flex-wrap:wrap}
 .composer {padding:var(--pad);position:relative}
-textarea {resize:vertical;display:block;width:100%;padding:var(--l);margin:var(--l) 0;min-height:132px}
+textarea {resize:vertical;display:block;width:100%;padding:var(--l);margin:var(--l) 0;min-height:calc(2 * var(--big))}
 summary {list-style:none;min-height:var(--big);border-radius:var(--r)}
 summary::-webkit-details-marker {display:none}
 .examples {position:relative}
@@ -61,10 +63,26 @@ article+article {border-top:var(--line)}
 .highlight {background:var(--soft)}
 time {display:grid;text-align:center;padding:var(--s);border-radius:var(--r);font-size:var(--sm);flex:none;min-width:68px}
 time strong {font-size:var(--title);line-height:1.25}
-.grow {flex:1}
+.grow {flex:1;min-width:0}
 .grow small {margin-top:var(--xs)}
 .hour {font-size:var(--sub);letter-spacing:-.03em}
+.source {font-size:var(--sm)}
+.source summary {color:var(--muted)}
+.feed {margin-bottom:var(--xl)}
+.feed .card {overflow:hidden}
+.feed .card>*+*,.feed details>*+* {border-top:var(--line)}
+.feed summary,.evidence,.feedRow,.hint {padding:var(--m) var(--pad)}
+.feed summary {justify-content:flex-start}
+.feed details[open] summary svg {transform:rotate(90deg)}
+.feedRow {width:100%;text-align:left;border:0;border-radius:0;font-weight:400}
+.feedRow:focus-visible,.feed summary:focus-visible {outline-offset:calc(-1 * var(--xs))}
+.feedRow strong {font-size:var(--base)}
+.feedRow small {display:block}
+.due {text-align:right;font-weight:600;max-width:40%}
+.hint,.evidence {font-size:var(--sm)}
+.feed>p {padding:0}
 body:has(dialog[open]) {overflow:hidden}
+dialog:focus {outline:none}
 dialog {color:inherit;border:0;box-shadow:var(--shade);border-radius:var(--round);padding:var(--pad);width:600px;max-width:95%;max-height:94dvh;overscroll-behavior:contain}
 dialog::backdrop {background:#171d304a;backdrop-filter:blur(3px)}
 .sheetHead {margin-bottom:var(--xs)}

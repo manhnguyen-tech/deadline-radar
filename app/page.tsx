@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { GraduationCap, Radar, RotateCcw } from "lucide-react";
 import { initialCalendar, modes, type Mode } from "../fixtures/demo";
-import { initialProfile, type Candidate } from "../lib/domain";
-import { extract } from "../lib/extract";
-import { commitItem, decide, visible } from "../lib/match";
+import { initialProfile } from "../lib/domain";
+import { buildFeed, emptyReview, readBatch, type Notice } from "../lib/feed";
+import { ClassFeed } from "../components/ClassFeed";
+import { commitItem, visible } from "../lib/match";
 import { useCalendar } from "../lib/store";
 import { Profile } from "../components/Profile";
 import { DeadlineList } from "../components/DeadlineList";
 import { NoticeInput } from "../components/NoticeInput";
-import { ReviewPanel, type Proposal, type Review } from "../components/ReviewPanel";
+import { ReviewPanel } from "../components/ReviewPanel";
 
 export default function Page() {
   const [mode,setMode] = useState<Mode>();
@@ -38,7 +39,13 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   const [text,setText] = useState("");
   const [example,setExample] = useState<number|null>(null);
   const [busy,setBusy] = useState(false);
-  const [review,setReview] = useState<Review>();
+  const [compact,setCompact] = useState(false);
+  const [notices,setNotices] = useState<Notice[]>([]);
+  const [review,setReview] = useState(emptyReview);
+  const [selected,setSelected] = useState("");
+  const feed=profile && buildFeed(notices,profile,deadlines,review);
+  const proposal=feed?.proposals.find(p=>p.id===selected);
+  const resume=notices.length===1 && !review.skipped.length && !!selected;
   const [message,setMessage] = useState("");
   const [highlight,setHighlight] = useState("");
   const request = useRef(0);
@@ -49,7 +56,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   },[highlight]);
   function invalidate() {
     request.current++;
-    setBusy(false);setReview(undefined);setMessage("");
+    setBusy(false);setCompact(false);setNotices([]);setSelected("");setReview(emptyReview);setMessage("");
   }
   function input(value:string,index:number|null) {
     invalidate();setText(value);setExample(index);
@@ -61,39 +68,37 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       document.getElementById("notice")?.focus();
       return;
     }
-    if (review) return setPanel("review");
+    if (resume) return setPanel("review");
     const id=++request.current;
     setBusy(true);setMessage("");
     await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
     if(id!==request.current) return;
-    const result=extract(text,example,profile.term);
-    setBusy(false);
-    setReview({...result,skipped:[],edited:[]});
-    setPanel("review");
+    const batch=readBatch(text,example,profile.term);
+    const result=buildFeed(batch,profile,deadlines);
+    setBusy(false);setNotices(batch);setReview(emptyReview);
+    if (batch.length===1) {
+      const first=result.proposals.find(p=>p.decision.kind!=="excluded") ?? result.proposals[0];
+      open(first?.id ?? "empty");
+    } else {
+      setSelected("");setCompact(true);
+      document.getElementById("feed-title")?.focus();
+    }
   }
-  const proposals = profile && review ? review.items.map((item,index)=>({
-    item,index,decision:decide(item,text,profile,deadlines)
-  })).filter(p=>!review.skipped.includes(p.index)) : [];
-
-  function finish(index:number,notice:string) {
-    if (!review) return;
-    if(proposals.some(p=>p.index!==index && p.decision.kind!=="excluded"))
-      setReview({...review,skipped:[...review.skipped,index]});
-    else {setPanel(null);setReview(undefined);}
-    setMessage(notice);
+  function open(id:string) {
+    setSelected(id);setPanel("review");
   }
-  function approve({item,index}:Proposal) {
-    if(!profile) return;
-    const decision=decide(item,text,profile,deadlines);
+  function finish(notice:string) {
+    setPanel(null);setSelected("");setMessage(notice);
+  }
+  function approve() {
+    if(!proposal || proposal.skipped) return;
+    const {item,decision}=proposal;
     const next=commitItem(item,decision,deadlines);
     if(next===deadlines) return;
     if(save({...data,deadlines:next})) {
       setHighlight(next.at(-1)!.id);
-      finish(index,decision.kind==="new"?"Đã lưu hạn vào lịch.":"Đã cập nhật hạn.");
+      finish(decision.kind==="new"?"Đã lưu hạn vào lịch.":"Đã cập nhật hạn.");
     }
-  }
-  function edit(index:number,part:Partial<Candidate>) {
-    if(review) setReview({...review,edited:[index],items:review.items.map((item,i)=>i===index?{...item,...part}:item)});
   }
   return <div className={panel==="review"?"workspace split":"workspace"}>
     <header><div className="row bar">
@@ -111,9 +116,10 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       <div className="row context"><span>HUST &nbsp;/&nbsp; {profile?.faculty || "Chưa chọn lớp"}</span>
         <span>Học kỳ {profile?.term || initialProfile.term}</span></div>
       {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
-      <NoticeInput text={text} setText={input} example={example} busy={busy} resume={!!review} run={analyze}/>
+      <NoticeInput count={compact?notices.length:0} expand={()=>setCompact(false)} text={text} setText={input} example={example} busy={busy} resume={resume} run={analyze}/>
       <div role="status">{busy?"Đang phân tích…":message}</div>
       {!panel && error && <p role="alert">{error}</p>}
+      {feed && <ClassFeed feed={feed} open={open}/>}
       <DeadlineList items={profile?visible(deadlines,profile):[]} highlight={highlight}/>
     </main>
     {panel==="profile" && <Profile value={draft} change={setDraft} close={()=>setPanel(null)} error={error}
@@ -122,7 +128,12 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
           invalidate();setDraft(p);setPanel(null);setMessage("Đã lưu hồ sơ.");
         }
       }}/>}
-    {panel==="review" && review && <ReviewPanel review={review} proposals={proposals} close={()=>setPanel(null)}
-      skip={index=>finish(index,"Đã bỏ qua. Lịch không đổi.")} approve={approve} edit={edit} error={error}/>}
+    {panel==="review" && feed && <ReviewPanel feed={feed} proposal={proposal} close={()=>setPanel(null)}
+      skip={()=>{
+        setReview({...review,skipped:[...review.skipped,selected]});
+        finish("Đã bỏ qua. Lịch không đổi.");
+      }} approve={approve} edit={part=>setReview({...review,edits:{
+        ...review.edits,[selected]:{...review.edits[selected],...part}
+      }})} error={error}/>}
   </div>;
 }

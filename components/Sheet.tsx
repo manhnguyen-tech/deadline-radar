@@ -7,13 +7,14 @@ export function Sheet({title,close,children,side=false}:{
   const ref=useRef<HTMLDialogElement>(null);
   useLayoutEffect(()=>{
     const el=ref.current!;
-    const opener=side ? document.getElementById("analyze") :
-      document.activeElement===document.body ? document.getElementById("profile") : document.activeElement;
+    const opener=document.activeElement===document.body
+      ? document.getElementById(side?"analyze":"profile") : document.activeElement;
     el.showModal();
     el.focus();
     return ()=>{
       el.close();
-      if(opener instanceof HTMLElement && opener.isConnected) opener.focus();
+      if(opener instanceof HTMLElement && opener.isConnected) opener.focus({preventScroll:true});
+      if(side && document.activeElement===document.body) document.getElementById("feed-title")?.focus({preventScroll:true});
     };
   },[side]);
   return <dialog ref={ref} className={side?"side":""} aria-labelledby="sheet-title"
