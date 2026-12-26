@@ -37,7 +37,7 @@ export function ClassFeed({feed,open}:{feed:Feed;open:(id:string)=>void}) {
           <summary><ChevronRight/>Cần xác minh ({verify.length+warnings.length})</summary>
           {verify.map(row)}
           {warnings.map(n=><div className="evidence" key={n.id}><strong>{n.text}</strong>
-            <p>{n.warning}</p></div>)}
+            <p>{n.method} · {n.warning}</p></div>)}
         </details>}
         {excluded.length>0 && <details><summary><ChevronRight/>Không áp dụng ({excluded.length})</summary>{excluded.map(row)}</details>}
         {chatter.length>0 && <details><summary><ChevronRight/>Ngoài lề ({chatter.length})</summary>

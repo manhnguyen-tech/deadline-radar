@@ -52,7 +52,7 @@ function ProposalBody({proposal,edit}:{proposal:Proposal;edit:(part:Draft)=>void
     {current && kind==="verify" && <blockquote><strong>Lịch hiện tại · {current.source}</strong><p>{current.quote}</p></blockquote>}
     {[...evidence,...conflicts].map(({notice,original},i)=><blockquote key={i}>
       <strong className="line"><Quote/>{i<evidence.length?"Câu gốc":"Tin mâu thuẫn"} · {notice.url?
-        <a href={notice.url} target="_blank" rel="noreferrer">{original.source}{notice.published?" · "+notice.published:" (rút gọn)"}</a>:original.source}</strong>
+        <a href={notice.url} target="_blank" rel="noreferrer">{original.source}{notice.published?" · "+notice.published:""}</a>:original.source}</strong>
       {notice.title && <small>{notice.title}</small>}<p>{original.quote}</p>
     </blockquote>)}
     {!skipped && (edited || canApprove(proposal)) && <details className="edit">

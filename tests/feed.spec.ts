@@ -47,6 +47,7 @@ test("Dán ba tin, kiểm tra ngoài lề, duyệt đúng một lần và so hai
   await expect(feed.getByText(/nhặt được bút/)).toBeVisible();
   await click("3 tin đã dán · Sửa");
   await expect(notice).toHaveValue(chat);
+  await notice.fill(chat+"\n");
   await click("Phân tích");
   await expect(feed).toContainText("0 cần duyệt");
   await context.setOffline(false);
@@ -97,4 +98,16 @@ test("Duyệt việc thứ hai trước, giữ nháp theo từng việc, chặn 
   await dialog.getByText("Bỏ qua").click();
   await expect(feed).toContainText("0 cần duyệt");
   await expect(page.locator("article")).toHaveCount(1);
+});
+
+test("Đoạn quá dài không bị cắt mất tin mâu thuẫn",async({page})=>{
+  await page.goto("/");
+  await page.getByText("Dùng hồ sơ mẫu").click();
+  const input=page.locator("#notice");
+  const message=task+"\n"+"x".repeat(6000)+"\n"+task.replace("09:30","10:30");
+  await input.fill(message);
+  await page.locator("#analyze").click();
+  await expect(input).toHaveValue(message);
+  await expect(page.getByRole("status")).toContainText("6.000");
+  await expect(page.locator(".feed")).toContainText("0 cần duyệt");
 });

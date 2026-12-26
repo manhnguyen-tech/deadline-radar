@@ -46,10 +46,15 @@ export function buildFeed(notices:Notice[],profile:Profile,saved:Deadline[],revi
           original.quote.trim() && notice.text.includes(original.quote)) {
         const key=JSON.stringify([item.term,normalize(item.course),item.section,normalize(item.task)]);
         const group=groups.get(key) ?? [];
-        const same=group.find(q=>q.evidence[0].original.due===original.due
-          && q.item.previous===item.previous && q.item.role===item.role);
+        const same=group.find(q=>q.evidence[0].original.due===original.due &&
+          (!q.item.previous || !item.previous || q.item.previous===item.previous));
         if (same) {
-          same.evidence.push(...p.evidence);
+          // Prefer the explicit change over a reminder with no previous date.
+          if (item.previous && !same.item.previous) {
+            p.evidence.push(...same.evidence);
+            group[group.indexOf(same)]=p;
+            proposals[proposals.indexOf(same)]=p;
+          } else same.evidence.push(...p.evidence);
           return;
         }
         group.push(p);
@@ -61,8 +66,9 @@ export function buildFeed(notices:Notice[],profile:Profile,saved:Deadline[],revi
   for (const group of groups.values()) {
     for (const p of group) {
       // A reminder of the exact saved date is compatible with an explicit extension.
-      const rivals=group.filter(q=>q!==p && !(q.decision.kind==="duplicate" && q.item.due===p.item.previous)
-        && !(p.decision.kind==="duplicate" && p.item.due===q.item.previous));
+      const rivals=group.filter(q=>q!==p &&
+        !((q.decision.kind==="duplicate" || p.decision.kind==="duplicate") &&
+          (q.item.due===p.item.previous || p.item.due===q.item.previous)));
       if (rivals.length) {
         p.conflicts=rivals.flatMap(q=>q.evidence);
       }

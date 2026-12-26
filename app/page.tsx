@@ -85,6 +85,11 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       return;
     }
     if (resume) return setPanel("review");
+    if (notices.length>1) {
+      setCompact(true);
+      document.getElementById("feed-title")?.focus();
+      return;
+    }
     const id=++request.current;
     setBusy(true);setMessage("");
     await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));

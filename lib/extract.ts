@@ -19,7 +19,7 @@ export function extract(text:string, example:number | null, term:string):Result 
   if (chosen && text === chosen.text) return {method:"Dữ liệu mẫu",items:chosen.items};
   const warn = (warning:string):Result=>({method,items:[],warning});
   const quote = text.trim();
-  if (!/hạn|\d{1,2}\/\d{1,2}|deadline|thứ |ngày mai|nộp|đăng ký|\d{1,2}[:h]\d{2}|tối mai|dời lịch/iu.test(quote.normalize("NFC"))) return {method,items:[]};
+  if (!/hạn|\d{1,2}\/\d{1,2}|deadline|thứ |ngày mai|nộp|đăng ký|\d{1,2}[:h]\d{2}|tối mai|dời lịch|\b(?:han nop|nop bai|gia han|dang ky|dl)\b/iu.test(quote.normalize("NFC"))) return {method,items:[]};
   if (quote.length>500 || /[\r\n?@]|nghe nói|có thể|chắc là|hình như|dự kiến|tin đồn|chưa|không|nhóm|khóa |học kỳ|giảng viên|doanh nghiệp|\b(GV|GVHD|DN|K\d+)\b/iu.test(quote.normalize("NFC")))
     return warn("Cần kiểm tra lại đối tượng và hạn với lớp. "+format);
   const parts=quote.normalize("NFC").replace(/\.$/,"").split(",").map(s=>s.trim().replace(/\s+/g," "));

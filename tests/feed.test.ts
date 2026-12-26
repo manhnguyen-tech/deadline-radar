@@ -52,3 +52,16 @@ test("Hai việc có nháp riêng, nguồn tin khác nơi nộp, mẫu đã sử
   assert.deepEqual(buildFeed(sample,profile!,[]).proposals.map(p=>p.decision.kind),["new","excluded","excluded"]);
   assert.ok(readBatch(examples[0].text+"!",0,"2026.2").every(n=>n.method==="Theo quy tắc" && !n.items.length));
 });
+
+test("Tin nhắc cùng hạn với tin gia hạn giữ đủ hai căn cứ, không phụ thuộc thứ tự",()=>{
+  const reminder=extension.replace("gia hạn từ 17:00 ngày 06/01/2027 đến","hạn");
+  for(const lines of [[extension,reminder],[reminder,extension]]) {
+    const notices=batch(lines.join("\n"));
+    const {proposals}=buildFeed(notices,profile!,deadlines);
+    assert.equal(proposals.length,1);
+    const [p]=proposals;
+    assert.equal(p.decision.kind,"update");
+    assert.equal(p.evidence.length,2);
+    assert.equal(p.item.quote,extension);
+  }
+});
