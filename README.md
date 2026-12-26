@@ -63,7 +63,7 @@ Mở một tab [Deadline Radar trên máy](http://127.0.0.1:3030/) và [thử ba
 | OpenAI Codex | Hỗ trợ viết tiện ích cho Teams, Messenger, Outlook và các cổng trường, nhập lịch thi FAMI, tự mở nguồn đã lưu, theo dõi nhiều tab, tạo dữ liệu mẫu, kiểm thử trên Chrome, sửa lỗi và soạn tài liệu CP3. |
 | UI/UX Pro Max (bộ hướng dẫn dùng với Codex) | Hỗ trợ thiết kế và rà soát bố cục bản tin, bảng duyệt và lịch trên điện thoại và máy tính. |
 
-**AI trong sản phẩm.** Mặc định Radar dùng quy tắc trên trình duyệt. Codex hỗ trợ tích hợp và kiểm thử [Gemini API](https://ai.google.dev/gemini-api/docs) qua [máy chủ Next.js](app/api/extract/route.ts). Đặt `GEMINI_API_KEY` trong `.env.local` rồi khởi động lại máy chủ. Dán một tin tối đa 500 ký tự và tích ô gửi Gemini trước khi phân tích. Gemini 3.1 Flash-Lite trích tên môn và việc cần nộp. Radar kiểm tra hai cụm có trong tin và đọc mã lớp, ngày, giờ bằng quy tắc. Nếu thiếu khóa, lỗi, quá 8 giây hoặc kết quả không hợp lệ, Radar dùng bộ đọc cục bộ. Kết quả có nhãn Gemini AI cần được đối chiếu vì AI có thể chọn sai cụm từ. Người dùng xem câu gốc rồi duyệt từng mục hoặc bấm **Nhận các mục rõ ràng**. Mục thiếu căn cứ và xung đột không được ghi hàng loạt. Có thể hoàn tác lần ghi gần nhất trong phiên đang mở.
+**AI trong sản phẩm.** Mặc định Radar dùng quy tắc trên trình duyệt. Codex hỗ trợ tích hợp và kiểm thử [Gemini API](https://ai.google.dev/gemini-api/docs) qua [máy chủ Next.js](app/api/extract/route.ts). Đặt `GEMINI_API_KEY` trong `.env.local` rồi khởi động lại máy chủ. Dán một dòng tối đa 500 ký tự có tên môn, mã lớp 4–7 chữ số, một ngày và một giờ cụ thể. Tích ô gửi Gemini rồi bấm **Phân tích**. Với lớp mẫu 162345, thử “Lớp 162345 môn Đồ án 2 nộp Bài tập số 5 trước 09:30 ngày 19/02/2027.” Gemini 3.1 Flash-Lite trích tên môn và việc cần nộp. Radar kiểm tra hai cụm có trong tin và đọc mã lớp, ngày, giờ bằng quy tắc. Nếu thiếu khóa, lỗi, quá 8 giây hoặc kết quả không hợp lệ, Radar dùng bộ đọc cục bộ. Kết quả có nhãn Gemini AI cần được đối chiếu vì AI có thể chọn sai cụm từ. Người dùng xem câu gốc rồi duyệt từng mục hoặc bấm **Nhận các mục rõ ràng**. Mục thiếu căn cứ và xung đột không được ghi hàng loạt. Có thể hoàn tác lần ghi gần nhất trong phiên đang mở.
 
 ## Pre-existing Code & Templates
 
@@ -195,6 +195,10 @@ Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ 
 
 - Bỏ thông tin cá nhân trước khi dán. Hồ sơ, hạn đã duyệt và câu dẫn được lưu tại localStorage theo địa chỉ trang. Với tin một dòng, câu dẫn có thể là cả dòng. Bản nháp chỉ ở bộ nhớ trang. Hai lớp mẫu có vùng lưu riêng. Đặt lại chỉ tác động đến lớp mẫu đang mở.
 - Sau khi mở ứng dụng, việc phân tích và duyệt không cần Internet. Để tải lại trang cần máy chủ cục bộ. Liên kết nguồn FAMI cần Internet.
-- `npm test` chạy kiểm thử logic. Mở bản chạy trên cổng 3030, đặt `$env:RADAR_URL='http://127.0.0.1:3030'` trong PowerShell rồi chạy `npx playwright test` với Chrome đã cài. Nếu không đặt biến, bộ thử dùng cổng 3030.
+- `npm test` chạy kiểm thử logic. Mở bản chạy trên cổng 3030, đặt `$env:RADAR_URL='http://127.0.0.1:3030'` trong PowerShell rồi chạy `npx playwright test --grep-invert Gemini` với Chrome đã cài. Để kiểm tra riêng với Gemini thật, cấu hình khóa như mục AI Usage và chạy `npx playwright test gemini.spec.ts` khi có mạng. Nếu không đặt biến, bộ thử dùng cổng 3030.
 - Chạy `npx playwright install chromium --no-shell` một lần, sau đó `node tests/teams.mjs` khi Radar đang ở cổng 3030. Bài thử mở Chrome for Testing với hồ sơ tách biệt và dùng ba cổng trường, Outlook, Teams và Messenger mô phỏng. [Bộ mẫu](fixtures/sohoa.ts) dùng ngày giờ quan sát trên cổng số hóa ngày 26/12/2026 với mã lớp giả lập.
 - [Bộ ca](tests/cases.md) · [Kịch bản](DEMO.md) · [Sơ đồ CP2](output/cp2/luong.png) · [Kỹ thuật](output/cp2/ky-thuat.md)
+
+### Gói tin thử ngoại tuyến
+
+[Gói 16 tin và kết quả từng lượt](fixtures/radar-mau/README.md) do Codex soạn từ kịch bản thử và các mẫu FAMI của dự án. Các tin nhắn đều được viết lại, không chứa thư gốc hoặc thông tin cá nhân.
