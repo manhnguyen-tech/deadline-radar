@@ -23,7 +23,7 @@ Thanh tổng quan đếm tin trong phiên sau khi gộp bài đăng từ các c�
 
 ## Chạy cục bộ
 
-Dùng Node 24 và npm. Chạy `npm ci`, sau đó `npm run dev`. Mở http://127.0.0.1:3030. Khi trình diễn, dừng máy chủ cũ trước khi chạy `npm run build` rồi `npm start`. Cổng thử nghiệm dùng `npm start -- --port 3030` và [Radar 3030](http://127.0.0.1:3030/). Chỉ mở một tab Radar. Chỉ dùng một phiên chuẩn ở cổng 3030. Không mở Radar ở cổng khác vì tiện ích sẽ từ chối kết nối.
+Dùng Node 24 và npm. Chạy `npm ci` rồi `npm run dev -- --port 3030`. Để trình diễn, dừng máy chủ cũ, chạy `npm run build` rồi `npm start -- --port 3030`. Chỉ mở một tab [Radar](http://127.0.0.1:3030/). Tiện ích chỉ kết nối ở địa chỉ này.
 
 ## Thử luồng mẫu
 
@@ -79,7 +79,7 @@ Bài trùng tiêu đề và nội dung sau khi chuẩn hóa chữ hoa, chữ th�
 
 ## Thử Teams Web trên Chrome
 
-Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Bộ kiểm thử trong repo dùng Chrome tách biệt và giao diện mô phỏng, chưa xác minh tài khoản thật trong phiên CP3 này.** cho Teams (chat cá nhân), FAMI Thi LT và chuông eHUST. Outlook nhận một thư, gộp lần nhập lại và nhận riêng phần bôi đen. Messenger nhận một tin đang hiện và một tin khi cuộn trong cùng nhóm, sau đó dừng theo dõi thành công. Sau khi sửa bộ đọc, quét lại tin có nhãn “Tin thử Radar —” trong nhóm đã tạo đúng một đề xuất Hạn mới, giữ nguyên câu gốc. Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
+Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Trong lần kiểm tra CP3, đội dùng hồ sơ Chrome tách biệt với giao diện mô phỏng, chưa xác minh trên tài khoản thật.** Bộ thử kiểm tra nhận tin, gộp tin trùng, theo dõi nhiều nguồn và dừng từng tab. Bản sao tạm của tiện ích có quyền truy cập các trang giả lập. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích.
 
 1. Trong Chrome, mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển** → **Tải tiện ích đã giải nén** (Load unpacked) → chọn thư mục [extension](extension) chứa manifest.json. Ghim Deadline Radar.
 2. Cùng hồ sơ Chrome, mở đúng một tab [Radar trên máy](http://127.0.0.1:3030/) sau khi cài. Nếu đã mở, tải lại. Chọn hồ sơ mẫu 162345 và đặt lại ví dụ trước khi kết nối.
@@ -117,7 +117,7 @@ Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ 
 
 Codex hỗ trợ theo dõi nhiều nguồn, cảnh báo Chrome, kiểm thử đồng thời và nhập Thi LT theo chủ đề, sửa nhận diện chuông eHUST và tên miền teams.cloud.microsoft, kiểm tra trên Chrome.
 
-OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, thanh đếm, lịch tháng, đối chiếu lần gia hạn gần nhất và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, Messenger, Outlook và ba cổng trường, bộ lọc tin đăng trùng, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
+OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, thanh đếm, lịch tháng, đối chiếu lần gia hạn gần nhất và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, Messenger, Outlook và ba cổng trường, bộ lọc tin đăng trùng, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Codex cũng hỗ trợ triển khai nhận hàng loạt, hoàn tác và rà soát tài liệu CP3. Người dùng duyệt từng mục hoặc chủ động nhận các mục đủ căn cứ trong một lần.
 
 ## Pre-existing Code & Templates
 

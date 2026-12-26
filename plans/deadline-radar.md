@@ -340,3 +340,35 @@ Không có câu hỏi làm đổi hướng kế hoạch. Nếu nhận hàng lo�
 - [x] `npm.cmd test`: 21/21 ca logic.
 - [x] `npm.cmd run build`: thành công.
 - [x] Playwright `calendar.spec.ts` và `demo.spec.ts` trên phone/projector: 6/6 ca đạt, gồm ca nhận hàng loạt và hoàn tác.
+
+## 11. Checklist CP3 còn lại
+
+**Đội Damn (HUST) · Deadline Radar · 26/12/2026, giờ Hà Nội**
+
+**Mô tả để điền form.** Deadline Radar lọc thông báo theo mã lớp để sinh viên HUST biết hạn nào áp dụng cho mình. Sinh viên đối chiếu câu gốc, hạn cũ và hạn mới trước khi duyệt cập nhật lịch trên trình duyệt.
+
+### Ưu tiên ngay
+
+- [x] Đội đã xác nhận nộp CP1.
+- [ ] Tìm xác nhận CP2. Nếu thiếu, kiểm tra lại [form CP2](https://docs.google.com/forms/d/e/1FAIpQLSdXCo_jQFJqyTowKyflAfaRDIhWmGWPfIsc-Ko0aY2uQf8QFA/viewform) và hoàn tất nếu chưa gửi. Đã có [sơ đồ](../output/cp2/luong.png) và [mô tả kỹ thuật](../output/cp2/ky-thuat.md).
+- [ ] Xác định đúng repo GitHub công khai của đội và người có quyền đẩy mã. Khi rà soát, nhánh cục bộ là `master`, `git remote -v` chưa có kết quả.
+- [ ] Mở form CP3 do BTC cung cấp, kiểm tra mẫu README và các trường bắt buộc. Đội tự kiểm tra bộ 5–7 slide theo yêu cầu CP3. Lần rà soát này không tạo slide.
+
+### Đã kiểm tra trên máy
+
+- [x] Bản mã `578ec2c` đã bỏ ký tự thừa dưới bản tin. Đạt 21/21 ca logic, dựng bản production thành công và đạt 24/24 ca Playwright ở kích thước điện thoại và máy chiếu.
+- [x] Cùng một tin gia hạn, lớp 162345 đổi hạn sau khi duyệt, lớp 162346 thấy **Không áp dụng**. Đã thử nhận hai mục, hoàn tác về một việc ban đầu và lưu riêng một mục.
+- [x] `node tests/teams.mjs` chạy đạt trên giao diện mô phỏng, gồm nhiều nguồn đồng thời, dừng từng tab và kết nối lại. Chưa xác minh tài khoản thật trong lần rà soát này.
+- [x] Đối chiếu [README](../README.md) và [kịch bản demo](../DEMO.md) với luồng chính. Tệp trả lời riêng CP1 được Git bỏ qua. Chỉ dẫn nội bộ `AGENTS.md` và `.agents/` ở ngoài commit.
+
+### Trước 15:10 · Chuẩn bị trình chiếu
+
+- [ ] Chạy bản production trên máy trình chiếu. Mở đúng một tab [Radar](http://127.0.0.1:3030/), đặt lại ví dụ từng lớp, quay về 162345. Thử bàn phím, đọc chữ qua HDMI thật và chạy lại bằng ba tin mẫu khi mất mạng.
+- [ ] Đọc thành tiếng cùng thao tác, ghi thời gian thực vào [DEMO.md](../DEMO.md). Dừng phần trình bày ở 5:00, tập hỏi đáp riêng 2 phút. Cả hai phần hiện chưa đo.
+- [ ] Khuyến nghị quay video dự phòng 1–2 phút từ cùng bản demo. Chỉ dùng tin tự tạo, nói rõ nguồn mô phỏng và việc ứng dụng dùng quy tắc, chưa gọi Gemini.
+
+### Trước 15:30 · Đội tự hoàn tất và xác nhận
+
+- [ ] Đối chiếu tên đội, mô tả, `AI Usage` và `Pre-existing Code & Templates` với mẫu BTC. Kiểm tra `git status --short`, tệp môi trường, khóa và dữ liệu riêng trước khi công khai.
+- [ ] Người có quyền đẩy bản chốt lên repo của đội. Mở repo trong cửa sổ ẩn danh, kiểm tra README, tài liệu và so sánh SHA commit trên GitHub với `git rev-parse HEAD`. Không ghi đè lịch sử.
+- [ ] Đội gửi form CP3, lưu xác nhận và kiểm tra đủ CP1, CP2, CP3 trước **15:30**. BTC chỉ chấm commit cuối trước 15:30 dù form đóng lúc 15:35. Dùng đúng bản đã nộp khi trình chiếu.

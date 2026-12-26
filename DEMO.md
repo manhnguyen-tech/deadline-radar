@@ -31,9 +31,16 @@ Sao chép sẵn [ba dòng tự tạo](README.md#thử-luồng-mẫu). Đây là 
 
 Dùng khi cần chứng minh xử lý nhiều deadline trong cùng một lượt. Kịch bản này không thay thế luồng chính duyệt từng mục.
 
+Dán hai dòng tự tạo từ [ca kiểm thử lịch](tests/calendar.spec.ts) trong cùng một lượt.
+
+~~~text
+Đồ án 2, lớp 162345, Bài tập số 5 trên LMS, hạn 09:30 ngày 19/02/2027
+Đồ án 2, lớp 162345, Bài tập số 6 trên LMS, hạn 09:30 ngày 20/02/2027
+~~~
+
 | Bước | Thao tác | Kết quả cần thấy | Nếu lỗi |
 |---|---|---|---|
-| 1 | Chọn **Lớp mẫu 162345**, bấm **Đặt lại ví dụ**, rồi dán hai dòng deadline rõ ràng vào ô **Dán thông báo** | Bản tin có hai mục **Cần duyệt**, không có mục xung đột hoặc cần xác minh | Chép lại hai dòng trong ca kiểm thử `tests/calendar.spec.ts`, không dùng tin thật |
+| 1 | Chọn **Lớp mẫu 162345**, bấm **Đặt lại ví dụ**, rồi dán hai dòng deadline rõ ràng vào ô **Dán thông báo** | Ô nhập có hai dòng riêng, lịch vẫn có một việc mẫu | Chép lại hai dòng phía trên, giữ nguyên xuống dòng |
 | 2 | Bấm **Phân tích** | Nút **Nhận các mục rõ ràng (2)** xuất hiện. Bộ đếm **Chờ duyệt** là 2 | Mở từng mục để duyệt riêng. Đây là đường dự phòng ổn định |
 | 3 | Bấm **Nhận các mục rõ ràng (2)** | Cả hai deadline được ghi trong một lần. Bộ đếm **Chờ duyệt** về 0 và lịch tăng thêm hai việc | Nếu ghi lỗi, nói rõ lịch chưa đổi và quay lại duyệt từng mục |
 | 4 | Bấm **Hoàn tác** trong thông báo thành công | Hai deadline vừa ghi biến mất, deadline mẫu ban đầu vẫn còn, thông báo nói đã hoàn tác | Nếu nút không còn sau tải lại, công khai rằng hoàn tác chỉ có trong phiên hiện tại |
