@@ -24,4 +24,10 @@ Lớp 162345 có 1 gia hạn cần duyệt, 1 tin cần xác minh và 1 tin ngo�
 
 - Trong 4 dòng, loại 2 lịch tháng 11. Giải tích I lúc 09:30 ngày 16/01/2027 tại D9-305 và Đại số lúc 09:30 ngày 21/01/2027 tại D9-401 chờ duyệt. Nhập lại sau khi lưu không tạo thêm mục.
 - Thử cả bảng thiếu phòng và bảng trống đợt thi. Sai kỳ, sai mã, tên trùng không có mã, ngày sai hoặc kíp thiếu giờ đều không được tự gán. Hồ sơ mẫu không nhận dữ liệu tài khoản.
-- Chạy `node tests/teams.mjs` với Radar cổng 3000 để kiểm tra tiện ích bằng bảng mô phỏng. Ảnh kết quả lưu tại `.checks/fami-portal.png`. Trình duyệt thử cấp quyền cho hai trang mô phỏng trong bản sao tạm. Bản cài dùng quyền tạm thời khi bấm biểu tượng.
+- Chạy `node tests/teams.mjs` với Radar cổng 3000 để kiểm tra tiện ích bằng bảng mô phỏng. Ảnh kết quả lưu tại `.checks/fami-portal.png`. Trình duyệt thử cấp quyền cho các trang mô phỏng trong bản sao tạm. Bản cài dùng quyền tạm thời khi bấm biểu tượng.
+
+## Thông báo từ bảy nguồn
+
+- Chạy `npm test` để kiểm tra cùng bài qua ba nguồn web, giữ ngày khác, loại liên kết sai và chặn xung đột nơi nộp. Kiểm tra trích đoạn và toàn văn theo hai thứ tự.
+- Chạy `npx playwright test` để kiểm tra hai kích thước màn hình, mở đủ ba nguồn trong bảng duyệt, không tự ghi hạn và xóa tin phiên khi đổi hồ sơ.
+- Chạy `node tests/teams.mjs` để thử tiện ích với các tab giả lập. Đặt `RADAR_URL=http://127.0.0.1:3030` nếu dùng cổng 3030. Nhập lại tin chính xác, nhập riêng phần bôi đen trên Outlook, nhận tin mới trên Messenger rồi đổi nhóm để kiểm tra ngắt kết nối. Các thử nghiệm dùng nội dung tự tạo.

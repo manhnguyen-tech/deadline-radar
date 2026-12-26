@@ -1,6 +1,6 @@
 // Read the exam grid once. FAMI can omit the room column on narrow screens.
 (()=>{
-  if(location.origin!=="https://fami.hust.edu.vn" || location.pathname!=="/sohoa/lich-thi") return [];
+  if(location.origin!=="https://fami.hust.edu.vn" || location.pathname.replace(/\/$/,"")!=="/sohoa/lich-thi") return [];
   const columns=["ki_hoc","ma","ma_hp","ten_hp","loai","ngay_thi","kip_thi"];
   const rows=[];
   for(const row of document.querySelectorAll('[role="row"]')) {

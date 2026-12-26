@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Deadline Radar · FAMI và Teams",
-  "version": "0.2.0",
-  "description": "Nhập lịch thi từ cổng số hóa FAMI hoặc lọc tin trong nhóm Teams Web bạn chọn.",
+  "name": "Deadline Radar · Tin sinh viên HUST",
+  "version": "0.3.0",
+  "description": "Nhập thông báo từ FAMI, Quản lý đào tạo, eHUST, Outlook và lọc tin trong nhóm Teams hoặc Messenger bạn chọn.",
   "permissions": ["activeTab", "scripting"],
   "action": {"default_title": "Deadline Radar", "default_popup": "popup.html"},
   "background": {"service_worker": "relay.js"},
-  "content_scripts": [{"matches":["http://127.0.0.1/*"], "include_globs":["http://127.0.0.1:3000/"], "js":["bridge.js"]}]
+  "content_scripts": [{"matches":["http://127.0.0.1/*"], "include_globs":["http://127.0.0.1:3000/","http://127.0.0.1:3030/"], "js":["bridge.js"]}]
 }

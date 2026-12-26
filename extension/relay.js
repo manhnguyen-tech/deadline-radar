@@ -1,7 +1,7 @@
 // One pair of open tabs. Never persist message contents or tab identifiers.
 const dashboards=new Set();
 chrome.runtime.onMessage.addListener((data,sender,reply)=>{
-  if(sender.url!==chrome.runtime.getURL("popup.html") || data?.type!=="exams") return;
+  if(sender.url!==chrome.runtime.getURL("popup.html") || !["exams","bulletins"].includes(data?.type)) return;
   if(dashboards.size!==1) {reply({ok:false});return;}
   const [dashboard]=dashboards;
   chrome.tabs.sendMessage(dashboard.sender.tab.id,data,{frameId:0}).then(reply,()=>reply({ok:false}));
@@ -11,12 +11,15 @@ let source;
 chrome.runtime.onConnect.addListener(port=>{
   const sender=port.sender;
   if (!sender?.tab || sender.frameId!==0) return port.disconnect();
-  if (port.name==="radar" && sender.url==="http://127.0.0.1:3000/") {
+  if (port.name==="radar" && ["http://127.0.0.1:3000/","http://127.0.0.1:3030/"].includes(sender.url)) {
     dashboards.add(port);
     port.onDisconnect.addListener(()=>dashboards.delete(port));
     return;
   }
-  if (port.name!=="teams" || sender.origin!=="https://teams.microsoft.com" ||
+  const chat=port.name==="teams" && sender.origin==="https://teams.microsoft.com" ? "Teams" :
+    port.name==="messenger" && ["https://www.messenger.com","https://messenger.com","https://www.facebook.com"].includes(sender.origin) &&
+      /^\/(?:messages\/)?(?:e2ee\/)?t\/[^/]+/.test(new URL(sender.url).pathname) ? "Messenger" : null;
+  if (!chat ||
       source || dashboards.size!==1) return port.disconnect();
   const [dashboard]=dashboards;
   source=port;
@@ -34,7 +37,7 @@ chrome.runtime.onConnect.addListener(port=>{
   port.onMessage.addListener(data=>{
     if(source===port && data.type==="batch") dashboard.postMessage(data);
   });
-  dashboard.postMessage({type:"start"});
+  dashboard.postMessage({type:"start",chat});
   chrome.action.setBadgeText({tabId,text:"ON"}).catch(()=>{});
   port.postMessage({type:"ready"});
 });

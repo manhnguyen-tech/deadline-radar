@@ -14,7 +14,8 @@ const path=resolve(ext,"manifest.json");
 const manifest=JSON.parse(readFileSync(path,"utf8"));
 expect(manifest.permissions).toEqual(["activeTab","scripting"]);
 expect(manifest.host_permissions).toBeUndefined();
-manifest.host_permissions=["https://teams.microsoft.com/*","https://fami.hust.edu.vn/*"];
+manifest.host_permissions=["https://teams.microsoft.com/*","https://fami.hust.edu.vn/*",
+  "https://e.hust.edu.vn/*","https://outlook.office.com/*","https://www.messenger.com/*"];
 writeFileSync(path,JSON.stringify(manifest));
 const ctx=await chromium.launchPersistentContext("",{channel:"chromium",headless:true,
   args:["--disable-extensions-except="+ext,"--load-extension="+ext]});
@@ -24,7 +25,7 @@ try {
   const errors=[];
   ctx.on("page",p=>p.on("pageerror",e=>errors.push(e.message)));
   radar.on("pageerror",e=>errors.push(e.message));
-  const address="http://127.0.0.1:3000/";
+  const address=process.env.RADAR_URL==="http://127.0.0.1:3030"?"http://127.0.0.1:3030/":"http://127.0.0.1:3000/";
   await radar.goto(address);
   await radar.getByText("Dùng hồ sơ mẫu").click();
   await expect(radar.locator("#radar-teams")).toHaveCount(1);
@@ -148,4 +149,59 @@ try {
   await radar.screenshot({path:".checks/fami-portal.png"});
   expect(errors).toEqual([]);
   console.log("FAMI Số hóa fixture passed");
+
+  const mock=async(url,html)=>{
+    const tab=await ctx.newPage();
+    await tab.route("**/*",route=>route.fulfill({contentType:"text/html",body:'<meta charset="utf-8">'+html}));
+    await tab.goto(url);
+    return tab;
+  };
+  const importTab=async(tab,name="Nhập thông báo")=>{
+    const ui=await launch(tab);
+    await ui.getByText(name,{exact:true}).click();
+    await expect(ui.locator("#status")).toContainText("Đã gửi");
+    await ui.close();
+  };
+  const post="Giải tích I, lớp 900002, Bài tập 7, hạn 15:00 ngày 06/01/2027";
+  const shared='<article><h3>Kế hoạch</h3><div class="article-body">Mở lớp mới</div></article>';
+  const news=await mock("https://e.hust.edu.vn/students/news",
+    '<a href="/students/news/a"><div class="news-item-info"><h3 class="news-item-info-title">Kế hoạch</h3>'+
+    '<div class="news-item-info-excerpt">Mở lớp mới</div></div></a>');
+  const personal=await mock("https://e.hust.edu.vn/students",shared+'<article>'+post+'</article>');
+  const fami=await mock("https://fami.hust.edu.vn/sohoa",shared+'<article>'+post+'</article>');
+  for(const tab of [news,personal,fami,news]) await importTab(tab);
+  const feed=radar.locator(".feed");
+  await feed.getByText("Thông báo (1)",{exact:true}).click();
+  await feed.locator("summary").filter({hasText:"Kế hoạch"}).click();
+  await expect(feed.locator("a")).toHaveCount(3);
+  await expect(feed.locator("a").first()).toHaveAttribute("href","https://e.hust.edu.vn/students/news/a");
+  await expect(feed).toContainText("1 cần duyệt");
+  await feed.getByText("Bài tập 7",{exact:true}).click();
+  await expect(radar.locator("dialog a")).toHaveCount(2);
+  await radar.getByText("Lưu hạn",{exact:true}).click();
+  await expect(radar.locator("article")).toHaveCount(3);
+  const outlook=await mock("https://outlook.office.com/mail/inbox/id/test",
+    '<div id="UniqueMessageBody">'+post.replace("tập 7","tập 8")+'</div><aside>'+post.replace("tập 7","tập 9")+'</aside>');
+  await importTab(outlook,"Nhập thư");
+  await expect(feed).toContainText("Outlook");
+  await expect(feed).not.toContainText("Bài tập 9");
+  await outlook.locator("aside").evaluate(node=>window.getSelection().selectAllChildren(node));
+  await importTab(outlook,"Nhập thư");
+  await expect(feed).toContainText("Bài tập 9");
+  const chat=await mock("https://www.messenger.com/e2ee/t/1234",
+    '<div role="main"><h2>Nhóm thử</h2><div role="grid"><div role="row"><span dir="auto">'+
+    post.replace("tập 7","tập 10")+'</span></div></div></div>');
+  popup=await launch(chat);
+  await popup.getByText("Theo dõi nhóm này").click();
+  await expect(radar.locator(".teams")).toContainText("Messenger");
+  await popup.close();
+  await expect(feed).toContainText("Bài tập 10");
+  await chat.locator('[role="grid"]').evaluate((el,s)=>el.insertAdjacentHTML("beforeend",
+    '<div role="row"><span dir="auto">'+s+'</span></div>'),post.replace("tập 7","tập 11"));
+  await expect(feed).toContainText("Bài tập 11");
+  await chat.locator("h2").evaluate(el=>el.textContent="Nhóm khác");
+  await expect(radar.locator(".teams")).toContainText("Đã dừng");
+  expect(await radar.evaluate(()=>JSON.stringify(localStorage))).not.toMatch(/Mở lớp mới|Bài tập (8|10|11)/);
+  expect(errors).toEqual([]);
+  console.log("Web, Outlook and Messenger fixtures passed");
 } finally {await ctx.close();}

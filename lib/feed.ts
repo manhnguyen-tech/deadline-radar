@@ -1,10 +1,11 @@
 import { normalize, type Candidate, type Profile, type Deadline } from "./domain.ts";
+import type {Reference} from "./bulletins.ts";
 import { extract, type Result } from "./extract.ts";
 import { decide, type Decision } from "./match.ts";
 import { examples, famiUrl } from "../fixtures/demo.ts";
 
 export type Notice = Result & {
-  id:string; text:string; url?:string; title?:string; published?:string;
+  id:string; text:string; url?:string; title?:string; published?:string; references?:Reference[];
 };
 export type Draft = Partial<Pick<Candidate,"due"|"place">>;
 export type ReviewState = { edits:Record<string,Draft>; skipped:string[] };
@@ -29,11 +30,11 @@ export function canApprove(p:Proposal) {
 
 export function buildFeed(notices:Notice[],profile:Profile,saved:Deadline[],review:ReviewState=emptyReview) {
   const proposals:Proposal[]=[];
-  const chatter:Notice[]=[], warnings:Notice[]=[];
+  const chatter:Notice[]=[], warnings:Notice[]=[], bulletins:Notice[]=[];
   const groups=new Map<string,Proposal[]>();
   for (const notice of notices) {
     if (notice.warning) warnings.push(notice);
-    else if (!notice.items.length) chatter.push(notice);
+    else if (!notice.items.length) (notice.references ? bulletins : chatter).push(notice);
     notice.items.forEach((original,index)=>{
       const id=notice.id+":"+index;
       const draft=review.edits[id];
@@ -48,6 +49,7 @@ export function buildFeed(notices:Notice[],profile:Profile,saved:Deadline[],revi
           item.examClass && item.task==="Lịch thi" ? item.examClass : normalize(item.task)]);
         const group=groups.get(key) ?? [];
         const same=group.find(q=>q.evidence[0].original.due===original.due && q.item.examClass===item.examClass &&
+          (!q.evidence[0].original.place || !original.place || normalize(q.evidence[0].original.place)===normalize(original.place)) &&
           (!q.item.previous || !item.previous || q.item.previous===item.previous));
         if (same) {
           // Prefer the explicit change over a reminder with no previous date.
@@ -79,6 +81,6 @@ export function buildFeed(notices:Notice[],profile:Profile,saved:Deadline[],revi
         reason:"Các tin về cùng một việc không thống nhất. Xác minh với lớp trước khi đổi lịch."};
     }
   }
-  return {proposals,chatter,warnings};
+  return {proposals,chatter,warnings,bulletins};
 }
 export type Feed = ReturnType<typeof buildFeed>;

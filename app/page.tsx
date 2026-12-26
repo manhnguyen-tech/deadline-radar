@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ClipboardPaste, GraduationCap, Radar, Radio, RotateCcw } from "lucide-react";
+import { ChevronRight, ChevronDown, ClipboardPaste, GraduationCap, Radar, Radio, RotateCcw } from "lucide-react";
 import { initialCalendar, modes, type Mode } from "../fixtures/demo";
 import { initialProfile } from "../lib/domain";
 import { buildFeed, emptyReview, readBatch, type Notice } from "../lib/feed";
 import { examUrl } from "../lib/fami";
-import { useTeams } from "../lib/useTeams";
+import { useSources } from "../lib/useSources";
 import { useFami } from "../lib/useFami";
 import { ClassFeed } from "../components/ClassFeed";
 import { commitItem, visible } from "../lib/match";
@@ -46,12 +46,12 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   const [notices,setNotices] = useState<Notice[]>([]);
   const [review,setReview] = useState(emptyReview);
   const [selected,setSelected] = useState("");
-  const teams=useTeams(profile);
-  const exams=useFami(teams.ref,demo?null:profile);
-  const sources=[...teams.notices,...notices,...(exams?.notices ?? [])];
+  const imports=useSources(profile);
+  const exams=useFami(imports.ref,demo?null:profile);
+  const sources=[...notices,...imports.bulletins,...imports.notices,...(exams?.notices ?? [])];
   const feed=profile && buildFeed(sources,profile,deadlines,review);
   const proposal=feed?.proposals.find(p=>p.id===selected);
-  const resume=notices.length===1 && !!selected && !/^(fami:|teams-)/.test(selected) && !review.skipped.includes(selected);
+  const resume=notices.length===1 && !!selected && /^(line-|sample:)/.test(selected) && !review.skipped.includes(selected);
   const [message,setMessage] = useState("");
   const [highlight,setHighlight] = useState("");
   const request = useRef(0);
@@ -62,8 +62,8 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
   },[highlight]);
   function resetInputReview() {
     setReview({
-      edits:Object.fromEntries(Object.entries(review.edits).filter(([id])=>/^(fami:|teams-)/.test(id))),
-      skipped:review.skipped.filter(id=>/^(fami:|teams-)/.test(id))
+      edits:Object.fromEntries(Object.entries(review.edits).filter(([id])=>!/^(line-|sample:)/.test(id))),
+      skipped:review.skipped.filter(id=>!/^(line-|sample:)/.test(id))
     });
   }
   function invalidate() {
@@ -143,23 +143,34 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
     <main>
       <div className="inbox">
         {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
-        {profile && <div id="radar-teams" data-profile={teams.key} data-exams={!demo} ref={teams.ref}>
-          {teams.status && <div className="row teams card">
-            <small className="line" aria-live="polite"><Radio/>{teams.status} · {teams.notices.length} tin</small>
-            {teams.active && <button onClick={teams.stop}>Dừng theo dõi</button>}
+        {profile && <div id="radar-teams" data-profile={imports.key} data-exams={!demo} ref={imports.ref}>
+          {imports.status && <div className="row teams card">
+            <small className="line" aria-live="polite"><Radio/>{imports.status} · {imports.count} tin</small>
+            {imports.active && <button onClick={imports.stop}>Dừng theo dõi</button>}
           </div>}
         </div>}
-        {teams.active ? <details className="manual" open={!!text}>
+        {imports.active ? <details className="manual" open={!!text}>
           <summary><ClipboardPaste/>Dán thông báo khác<ChevronDown/></summary>{composer}
         </details> : composer}
         <div role="status">{message}</div>
         {!panel && error && <p role="alert">{error}</p>}
-        {!demo && profile && <div className="line fami">
+        {!demo && profile && <div className="fami">
           <small><a href={examUrl} target="_blank" rel="noreferrer">Lịch thi FAMI</a> · <span aria-live="polite">
             {exams?.status ?? "Trên Chrome, mở tiện ích Radar và chọn Nhập lịch thi."}
           </span></small>
+          <details className="sources">
+            <summary><ChevronRight/>Nhập tin từ web và ứng dụng</summary>
+            <p>Mở nguồn trên Chrome, đăng nhập nếu cần rồi bấm tiện ích Radar.</p>
+            <p>Nhập thông báo từ <a href="https://fami.hust.edu.vn/sohoa" target="_blank" rel="noreferrer">FAMI Số hóa</a> ·
+              <a href="https://e.hust.edu.vn/students/news" target="_blank" rel="noreferrer">Quản lý đào tạo</a> ·
+              <a href="https://e.hust.edu.vn/students" target="_blank" rel="noreferrer">eHUST</a>
+              hoặc thư đang mở trên <a href="https://outlook.office.com/mail/" target="_blank" rel="noreferrer">Outlook</a>.
+              Có thể bôi đen phần cần lấy.</p>
+            <p>Theo dõi từng nhóm trên <a href="https://teams.microsoft.com/" target="_blank" rel="noreferrer">Teams</a> hoặc
+              <a href="https://www.messenger.com/" target="_blank" rel="noreferrer">Messenger</a>. Giữ hai tab mở.</p>
+          </details>
         </div>}
-        {feed && <ClassFeed listening={teams.active} feed={feed} open={open}/>}
+        {feed && <ClassFeed listening={imports.active?imports.chat:""} feed={feed} open={open}/>}
       </div>
       <DeadlineList items={profile?visible(deadlines,profile):[]} highlight={highlight}/>
     </main>

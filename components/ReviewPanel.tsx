@@ -1,6 +1,7 @@
 import { ArrowRight, Check, ChevronRight, Pencil, Quote } from "lucide-react";
 import { classLabel, displayTime } from "../lib/domain";
 import { canApprove, type Draft, type Feed, type Proposal } from "../lib/feed";
+import { Sources } from "./Sources";
 import { Sheet } from "./Sheet";
 
 const titles = {new:"Hạn mới",update:"Gia hạn",duplicate:"Đã có trong lịch",verify:"Cần xác minh",excluded:"Không áp dụng"};
@@ -54,7 +55,7 @@ function ProposalBody({proposal,edit}:{proposal:Proposal;edit:(part:Draft)=>void
     </div>
     {current && kind==="verify" && <blockquote><strong>Lịch hiện tại · {current.source}</strong><p>{current.quote}</p></blockquote>}
     {[...evidence,...conflicts].map(({notice,original},i)=><blockquote key={i}>
-      <strong className="line"><Quote/>{i<evidence.length?"Câu gốc":"Tin mâu thuẫn"} · {notice.url?
+      <strong className="line"><Quote/>{i<evidence.length?"Câu gốc":"Tin mâu thuẫn"} · {notice.references?<Sources notice={notice}/>:notice.url?
         <a href={notice.url} target="_blank" rel="noreferrer">{original.source}{notice.published?" · "+notice.published:""}</a>:original.source}</strong>
       {notice.title && <small>{notice.title}</small>}<p>{original.quote}</p>
     </blockquote>)}

@@ -94,6 +94,9 @@ textarea:focus {background:var(--paper)}
 .grow>small,.due small {display:block;margin-top:var(--xs)}
 .due {text-align:right;font-weight:600;max-width:40%}
 .evidence {font-size:var(--sm)}
+.postText {white-space:pre-line;margin-bottom:var(--s)}
+.sources a {display:inline-block;padding:var(--s) var(--xs)}
+.sources p {font-size:var(--sm)}
 
 article {padding:var(--gap) var(--pad) var(--m);gap:var(--l);transition:background var(--fast);align-items:flex-start}
 .highlight {background:var(--soft)}

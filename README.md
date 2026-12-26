@@ -7,9 +7,11 @@ Sinh viên HUST chọn lớp, dán thông báo và kiểm tra hạn phù hợp t
 | Tính năng | Ứng dụng tự làm | Sinh viên thao tác |
 |---|---|---|
 | Hồ sơ HUST | Mở lại hồ sơ đã lưu, phát hiện trùng mã lớp | Nhập hoặc sửa khóa, khoa, kỳ, học phần, mã lớp. Thêm, bỏ hoặc hoàn tác bỏ lớp |
-| Teams Web thử nghiệm | Lọc tin đang hiển thị, nhận tin mới, dừng khi phát hiện đổi nhóm | Cài tiện ích, bật theo dõi trên một nhóm được phép, giữ hai tab mở, dừng khi muốn |
+| Teams Web và Messenger thử nghiệm | Lọc tin đang hiển thị, nhận tin mới, dừng khi phát hiện đổi nhóm | Cài tiện ích, bật theo dõi trên một nhóm được phép, giữ hai tab mở, dừng khi muốn |
 | FAMI Số hóa | Lọc lịch thi sắp tới theo kỳ và học phần, đối chiếu lịch đã lưu | Đăng nhập tại FAMI, mở Lịch thi, bấm Nhập lịch thi trong tiện ích Chrome và duyệt ở Radar |
-| Tin tự nhập, Messenger | Tách từng dòng sau khi bấm phân tích | Bỏ dữ liệu riêng, dán và bấm Phân tích |
+| FAMI Số hóa, Quản lý đào tạo, eHUST | Gộp tin đăng lại và giữ liên kết đối chiếu | Mở thông báo hoặc chọn nội dung, bấm Nhập thông báo |
+| Outlook Web | Đọc nội dung một thư hoặc phần bôi đen | Mở thư rồi bấm Nhập thư |
+| Văn bản tự nhập | Tách từng dòng sau khi bấm phân tích | Bỏ dữ liệu riêng, dán và bấm Phân tích |
 | Bản tin | Đọc theo quy tắc, lọc lớp, vai trò, tách tin cần xác minh, ngoài lề và không áp dụng | Mở xem lý do, đối chiếu câu gốc, xác minh tin chưa rõ |
 | Hạn mới, gia hạn | Gộp trùng, so sánh hai hạn, chặn xung đột | Sửa ngày giờ, nơi thực hiện, duyệt từng việc hoặc bỏ qua |
 | Lịch | Sau duyệt, lưu trên trình duyệt, sắp theo hạn và đánh dấu thay đổi | Mở câu gốc bằng dấu ngoặc kép, chuyển hồ sơ |
@@ -17,7 +19,7 @@ Sinh viên HUST chọn lớp, dán thông báo và kiểm tra hạn phù hợp t
 
 ## Chạy cục bộ
 
-Dùng Node 24 và npm. Chạy `npm ci`, sau đó `npm run dev`. Mở http://127.0.0.1:3000. Khi trình diễn dùng `npm run build` rồi `npm start`.
+Dùng Node 24 và npm. Chạy `npm ci`, sau đó `npm run dev`. Mở http://127.0.0.1:3000. Khi trình diễn, dừng máy chủ cũ trước khi chạy `npm run build` rồi `npm start`. Cổng thử nghiệm dùng `npm start -- --port 3030` và [Radar 3030](http://127.0.0.1:3030/). Chỉ mở một tab Radar. Mỗi cổng lưu hồ sơ và lịch riêng.
 
 ## Thử luồng mẫu
 
@@ -41,18 +43,30 @@ Mỗi dòng một tin, tối đa 6.000 ký tự mỗi lượt, bỏ qua dòng tr
 
 > Đồ án 2, lớp 162345, Bài tập số 5 trên LMS, gia hạn từ 09:30 ngày 19/02/2027 đến 15:00 ngày 21/02/2027
 
-**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Radar không nhận thông tin đăng nhập của trường. Messenger cần dán thủ công. Outlook và Microsoft Graph chưa kết nối. Teams có bản thử qua tiện ích Chrome.
+**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Radar không nhận thông tin đăng nhập của trường. Các nguồn được nhập bằng tiện ích Chrome hoặc dán tay. Không dùng Microsoft Graph.
+
+## Nhập tin từ các cổng trường và Outlook
+
+Sau khi [cài tiện ích](#thử-teams-web-trên-chrome), mở đúng một tab Radar, lưu **hồ sơ cá nhân** và đóng bảng duyệt. Đăng nhập tại nguồn nếu cần. Trong tab nguồn, chờ nội dung hiện đầy đủ, bấm Radar rồi chọn **Nhập thông báo** hoặc **Nhập thư**. Bôi đen đoạn cần nhập trước khi mở tiện ích nếu giao diện không khớp, có nhiều thư đang mở hoặc muốn chỉ lấy một phần.
+
+- [Quản lý đào tạo](https://e.hust.edu.vn/students/news) có danh sách trích đoạn và trang chi tiết. Đã thử bộ đọc trên danh sách công khai và một bài thật. Các đường dẫn con của mục news cũng mang nhãn Quản lý đào tạo.
+- [eHUST](https://e.hust.edu.vn/students) và [FAMI Số hóa](https://fami.hust.edu.vn/sohoa) hỗ trợ các khối thông báo nhận diện được hoặc phần bôi đen. [Lịch thi](#nguồn-fami) có nút nhập riêng.
+- [Outlook Web](https://outlook.office.com/mail/) chỉ nhập nội dung thư đang mở hoặc phần đã chọn. Không tải cả hộp thư, tệp đính kèm hoặc liên kết riêng của thư.
+
+Mỗi lượt tối đa 100 mục, mỗi mục tối đa 30.000 ký tự. Tin web và thư tích lũy trong phiên cho đến khi tải lại hoặc đổi hồ sơ. Mục **Thông báo** giữ tin chung. **Cần xác minh** giữ tin có dấu hiệu về hạn nhưng thiếu cấu trúc. Để phân tích riêng một dòng đúng mẫu trong bài dài, bôi đen dòng đó rồi nhập. Chỉ hạn đã duyệt và câu dẫn được lưu cùng hồ sơ.
+
+Bài trùng tiêu đề và nội dung sau khi chuẩn hóa chữ hoa, chữ thường và khoảng trắng được gộp, giữ các liên kết nguồn. Toàn văn thay trích đoạn cùng bài trên Quản lý đào tạo nếu trích đoạn không có mốc khác cần giữ. Cùng việc, cùng lớp và cùng hạn chỉ cần duyệt một lần. Mốc hoặc nơi nộp mâu thuẫn cần đối chiếu. Chưa so khớp các bài viết lại bằng lời khác.
 
 ## Thử Teams Web trên Chrome
 
-Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Chưa kiểm chứng với Teams HUST.** Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
+Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Chưa kiểm chứng trên tài khoản thật** với Teams, Messenger, Outlook hoặc các mục thông báo sau đăng nhập. Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
 
 1. Trong Chrome, mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển** → **Tải tiện ích đã giải nén** (Load unpacked) → chọn thư mục [extension](extension) chứa manifest.json. Ghim Deadline Radar.
 2. Cùng hồ sơ Chrome, mở đúng một tab [Radar trên máy](http://127.0.0.1:3000/) sau khi cài. Nếu đã mở, tải lại. Chọn hồ sơ mẫu 162345 và đặt lại ví dụ trước khi kết nối.
-3. Mở [Teams Web](https://teams.microsoft.com/) ở tab khác, vào nhóm thử có ít nhất một tin đang hiển thị. Bấm biểu tượng Radar, kiểm tra đúng tên nhóm rồi chọn **Theo dõi nhóm này**. Nếu sai tên, đóng tiện ích. Không nhập tài khoản vào Radar.
-4. Giữ cả hai tab và nhóm đang mở. Cho một tin thử có cấu trúc như dòng gia hạn ở trên xuất hiện trong nhóm. Bản tin tự nhận đề xuất **Teams Web**. Không cần dán vào Radar. Xem câu gốc rồi duyệt hoặc bỏ qua. **Dừng theo dõi** ở Radar hoặc trong tiện ích. Dừng sẽ giữ kết quả đã nhận trong phiên để xem lại. Bắt đầu phiên mới thay tin Teams cũ.
+3. Mở [Teams Web](https://teams.microsoft.com/) hoặc [Messenger](https://www.messenger.com/) ở tab khác, vào nhóm thử có ít nhất một tin đang hiển thị. Bấm biểu tượng Radar, kiểm tra đúng tên nhóm rồi chọn **Theo dõi nhóm này**. Nếu sai tên, đóng tiện ích. Không nhập tài khoản vào Radar.
+4. Giữ cả hai tab và nhóm đang mở. Cho một tin thử có cấu trúc như dòng gia hạn ở trên xuất hiện trong nhóm. Bản tin tự nhận đề xuất **Teams Web** hoặc **Messenger**. Không cần dán vào Radar. Xem câu gốc rồi duyệt hoặc bỏ qua. **Dừng theo dõi** ở Radar hoặc trong tiện ích. Dừng sẽ giữ kết quả đã nhận trong phiên để xem lại. Mỗi lần chỉ theo dõi một nhóm. Bắt đầu phiên mới thay tin cũ của cùng ứng dụng.
 
-Tiện ích chỉ xét phần nội dung tin nhắn hiển thị lúc bật và khi giao diện thay đổi, bỏ qua tin ngoài lề không có dấu hiệu deadline. Tối đa 100 nội dung khác nhau mỗi phiên, mỗi tin tối đa 6.000 ký tự. Không tự cuộn lấy lịch sử. Đổi nhóm, đổi hồ sơ hoặc đóng/tải lại tab sẽ ngắt phiên. Tab bị treo, tin bị ẩn, bố cục Teams khác hoặc thay đổi có thể khiến tin bị bỏ sót hay dừng sớm. Nếu không nhận diện được nhóm, dùng bản dán tin. Không hỗ trợ cuộc họp, kênh lớp hoặc nhóm chạy ngầm khi đóng tab.
+Tiện ích chỉ xét phần nội dung tin nhắn hiển thị lúc bật và khi giao diện thay đổi, bỏ qua tin ngoài lề không có dấu hiệu deadline. Tối đa 100 nội dung khác nhau mỗi phiên, mỗi tin tối đa 6.000 ký tự. Không tự cuộn lấy lịch sử. Đổi nhóm, đổi hồ sơ hoặc đóng/tải lại tab sẽ ngắt phiên. Tab bị treo, tin bị ẩn, bố cục nhóm khác hoặc thay đổi có thể khiến tin bị bỏ sót hay dừng sớm. Nếu không nhận diện được nhóm, dùng bản dán tin. Không hỗ trợ cuộc họp, kênh lớp hoặc nhóm chạy ngầm khi đóng tab.
 
 Đường truyền chỉ giữa hai tab qua Chrome. Không gửi hội thoại sang máy chủ hoặc AI, không đọc cookie hay mật khẩu. Tin có dấu hiệu hạn có thể chứa thông tin cá nhân trong chính nội dung. Khi duyệt, câu dẫn được lưu cùng hạn. Dùng quy tắc như tin dán, câu tự do có thể cần xác minh.
 
@@ -72,12 +86,12 @@ Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ 
 - Bỏ thông tin cá nhân trước khi dán. Hồ sơ, hạn đã duyệt và câu dẫn được lưu tại localStorage theo địa chỉ trang. Với tin một dòng, câu dẫn có thể là cả dòng. Bản nháp chỉ ở bộ nhớ trang. Hai lớp mẫu có vùng lưu riêng. Đặt lại chỉ tác động đến lớp mẫu đang mở.
 - Sau khi mở ứng dụng, việc phân tích và duyệt không cần Internet. Để tải lại trang cần máy chủ cục bộ. Liên kết nguồn FAMI cần Internet.
 - `npm test` chạy kiểm thử logic. Mở bản chạy trên cổng 3000, đặt `$env:RADAR_URL='http://127.0.0.1:3000'` trong PowerShell rồi chạy `npx playwright test` với Chrome đã cài. Nếu không đặt biến, bộ thử dùng cổng 3030.
-- Chạy `npx playwright install chromium --no-shell` một lần, sau đó `node tests/teams.mjs` khi Radar đang ở cổng 3000. Bài thử mở Chrome for Testing với hồ sơ tách biệt và dùng bảng FAMI và nhóm Teams mô phỏng. [Bộ mẫu](fixtures/sohoa.ts) dùng ngày giờ quan sát trên cổng số hóa ngày 26/12/2026 với mã lớp giả lập.
+- Chạy `npx playwright install chromium --no-shell` một lần, sau đó `node tests/teams.mjs` khi Radar đang ở cổng 3000. Bài thử mở Chrome for Testing với hồ sơ tách biệt và dùng ba cổng trường, Outlook, Teams và Messenger mô phỏng. [Bộ mẫu](fixtures/sohoa.ts) dùng ngày giờ quan sát trên cổng số hóa ngày 26/12/2026 với mã lớp giả lập.
 - [Bộ ca](tests/cases.md) · [Kịch bản](DEMO.md) · [Sơ đồ CP2](output/cp2/luong.png) · [Kỹ thuật](output/cp2/ky-thuat.md)
 
 ## AI Usage
 
-OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, lịch và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
+OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, lịch và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, Messenger, Outlook và ba cổng trường, bộ lọc tin đăng trùng, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
 
 ## Pre-existing Code & Templates
 

@@ -16,7 +16,7 @@
 | Phạm vi toàn HUST | Tạo hồ sơ mới với khoa, học phần tự nhập ngoài danh sách gợi ý. Lọc được tin đúng mã lớp đó. Mẫu FAMI không tự động áp cho các khoa khác. |
 | Hồ sơ CP2 | Người ngoài đội xem sơ đồ có thể đi từ hồ sơ đến kết quả trên lịch, nhận ra đâu là dữ liệu mẫu, đâu là tin dán và đâu là kết nối đã kiểm chứng. Kiểm tra chi tiết ở mục 6. |
 
-**Giới hạn của bản thử nghiệm.** Bản tin chỉ bao gồm dữ liệu đã nhận. Sinh viên vẫn cần chọn và dán nội dung Messenger. Nếu FAMI chưa chạy thật, không tuyên bố ứng dụng tự tìm tin khi mở trang. Không hứa cập nhật khi đóng trang hay bao phủ mọi nhóm.
+**Giới hạn của bản thử nghiệm.** Bản tin chỉ bao gồm dữ liệu đã nhận. Tiện ích chỉ đọc tab người dùng chọn. Có thể dán tin khi trang thay đổi hoặc thiếu quyền. Không hứa cập nhật khi đóng trang hay bao phủ mọi nhóm.
 
 ## 2. Vị trí trong demo và tiêu chí chấm
 
@@ -49,14 +49,17 @@ Thời lượng dự kiến, **chưa đo**. Khi thay đổi luồng, cập nhậ
 
 ## 4. Quyết định và ranh giới kỹ thuật
 
-**Đã chốt với đội.** Ưu tiên bản tin chạy được, thử FAMI song song, Teams thử qua Chrome, Microsoft Graph và Outlook chờ quyền, Messenger dán thủ công. Dùng web Next.js, React và TypeScript hiện có. Không để dịch vụ ngoài chặn việc chuẩn bị CP2.
+**Đã chốt với đội.** Sau CP2, giữ đúng bảy nguồn dưới đây. Tận dụng tiện ích Chrome đã có, đăng nhập tại từng dịch vụ, xử lý cục bộ, không dùng Microsoft Graph.
 
 | Nguồn | Đường vào bản tin | Bằng chứng và phương án dự phòng |
 |---|---|---|
 | [FAMI Số hóa](https://fami.hust.edu.vn/sohoa/lich-thi) | Sau CP2, người dùng chọn nhập từng lần bằng tiện ích Chrome từ bảng Lịch thi đang mở. Chỉ ghép kỳ và học phần khớp duy nhất, giữ riêng lớp thi. | [Cách dùng](../README.md#nguồn-fami). Giữ ví dụ Đồ án 2 ngoại tuyến có nhãn. Đã bỏ đường tự tải bài công khai. |
-| Messenger | Sinh viên chọn đoạn hội thoại, bỏ thông tin riêng và dán một lần. Với bản theo quy tắc, mỗi dòng là một tin. | Thử tin tự tạo chưa có trong mẫu. Không đọc tài khoản, không tự nhận biết nền tảng qua tên nơi nộp. Nếu chưa khai báo nguồn thì ghi “Văn bản tự nhập”. |
+| [Quản lý đào tạo](https://e.hust.edu.vn/students/news) | Nhập danh sách trích đoạn hoặc mở bài chi tiết. | Giữ tiêu đề, ngày, nội dung và liên kết nếu có. Cùng bài chỉ giữ toàn văn nếu không có mốc khác cần kiểm tra. |
+| [eHUST](https://e.hust.edu.vn/students) | Nhập các thông báo đã hiển thị sau đăng nhập. FAMI Số hóa cũng hỗ trợ nhập thông báo ngoài mục lịch thi. | Có thể bôi đen đoạn cần nhập trước khi mở tiện ích. |
+| Messenger | Theo dõi nhóm được chọn trong trình duyệt. | Cùng cơ chế dừng như Teams. Mỗi lần theo dõi một nhóm, không lấy lịch sử. |
 | Teams | Đội duyệt bản thử Chrome trên một nhóm được phép, chỉ xét tin hiển thị. Chưa dùng Graph. | [Cách thử](../README.md#thử-teams-web-trên-chrome). Chưa xác minh trên Teams HUST, giữ tin dán làm phương án dự phòng. |
-| Outlook | Khi có quyền, dùng Microsoft Graph đọc nội dung thư được phép để lọc hạn. | Chưa có quyền thì dùng thư tự tạo có nhãn. Không thu mật khẩu hay đưa mã truy cập vào hồ sơ. |
+| Outlook | Bấm nhập thư đang mở hoặc phần bôi đen trong Outlook Web. | Không lưu đường dẫn riêng vào hộp thư. |
+| Văn bản tự nhập | Dán thủ công mỗi dòng một tin. | Giữ luồng dự phòng cho mọi nguồn. |
 
 **Kỹ thuật đã duyệt.** Một trang, bản tin là phần chính. Giữ ô nhập để bổ sung tin và giữ lịch đã duyệt ở cùng trang. Không tạo bốn trang theo nguồn. Bản tin và tin ngoài lề nằm trong bộ nhớ phiên trang. Chỉ hồ sơ, lịch đã duyệt và câu dẫn cần thiết được lưu cục bộ như hiện nay. Khi tải lại, xây lại bản tin từ các nguồn hiện có, nói rõ tin dán cần nhập lại. Không lưu toàn bộ hội thoại để giả lập đồng bộ.
 
@@ -111,7 +114,7 @@ Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin
 - [x] **4 · 11:15–11:40 · Kiểm tra nguồn và trường hợp sai.** Chỉ khi bước 3 đạt và thử FAMI thành công mới nối kết quả qua cùng luồng trong `app/page.tsx`. `components/ReviewPanel.tsx` hiện gắn cứng liên kết FAMI mẫu, cần dùng đúng URL của từng bài. Nếu chỉ lấy được tiêu đề, báo đúng giới hạn. Không ghép mốc trích sẵn vào bài vừa tải. Đồng bộ `tests/local.spec.ts`, README và DEMO. Thử FAMI không phản hồi trong khi tin dán vẫn dùng được, nhầm khoa, hai lớp và xung đột. Giữ AI ngoài luồng bắt buộc đến CP2. Đã nối một bài qua API chỉ cho hồ sơ cá nhân phù hợp. Đạt kiểm tra nguồn thật khi lưu rồi tải lại, ca đổi ngày tổng hợp, ca nguồn treo 8 giây, JSON thiếu, HTTP 502 và sai khoa trên hai cỡ Chrome.
 - [x] **5 · 11:40–12:00 · Chốt bản minh họa.** A và B chạy `npm.cmd test`, `npm.cmd run build`, `npm.cmd start`. Đặt `RADAR_URL` trỏ đến `http://127.0.0.1:3000` rồi chạy `npx.cmd playwright test` theo [cấu hình](../playwright.config.ts). Kiểm tra Chrome 390×844 và 1366×768, console, bàn phím, một đầu vào sai, mất mạng sau khi mở và khôi phục. C chụp hoặc phác thảo bốn khung. Kết quả 10:24 trên máy phát triển, build thành công, 13/13 ca logic và 18/18 lượt Chrome. Đã thử riêng nguồn thật trên bản production từ hồ sơ đến tải lại. Đã kiểm tra tràn ngang và console trong luồng chính. Chưa thử máy chiếu HDMI.
 - [x] **6 · 12:00–12:15 · Hoàn thiện hồ sơ CP2.** C cập nhật đúng hai tệp bên dưới, giữ đường dẫn trong README và DEMO. A đọc thử trên máy chiếu, B đối chiếu từng tuyên bố với bản được kiểm tra. Đã xuất 4 ảnh Chrome 390×844 thành một sơ đồ, kiểm tra bố cục ở 1366×768 và đối chiếu 5 dòng kỹ thuật. Đội cần đối chiếu mẫu BTC, kiểm tra trên thiết bị chiếu thực tế và nộp.
-- [x] **Thử Teams theo phê duyệt bổ sung.** Thư mục extension dùng quyền activeTab và scripting. lib/useTeams.ts chuyển tin sang bộ đọc hiện có. Dừng khi đổi nhóm hoặc hồ sơ. Kiểm tra với tests/teams.mjs trong trình duyệt tách biệt, không dùng tài khoản thật. Giữ demo CP2 bằng dữ liệu tự tạo.
+- [x] **Thử Teams theo phê duyệt bổ sung.** Thư mục extension dùng quyền activeTab và scripting. lib/useSources.ts chuyển tin sang bộ đọc hiện có. Dừng khi đổi nhóm hoặc hồ sơ. Kiểm tra với tests/teams.mjs trong trình duyệt tách biệt, không dùng tài khoản thật. Giữ demo CP2 bằng dữ liệu tự tạo.
 - [ ] **7 · 12:15–12:30 · Đội nộp CP2.** Đối chiếu mẫu BTC nếu đã có. Mở ảnh xuất cuối và kiểm tra liên kết ở chế độ người xem nếu dùng liên kết. Đại diện đội gửi và lưu xác nhận. Chỉ đánh dấu đã nộp khi đội xác nhận. Nếu chưa có biểu mẫu, liên hệ BTC qua đầu mối của đội và giữ bộ hồ sơ sẵn sàng.
 
 **Điểm kiểm tra.** Sau bước 2 phải phân loại đúng ba dòng mà không làm hỏng luồng một tin. Sau bước 4 chạy được ít nhất bản cục bộ ngay cả khi mọi kết nối ngoài đều lỗi. Sau bước 6, người không tham gia làm ảnh phải lần theo được một lần duyệt từ đầu tới cuối.
@@ -122,6 +125,8 @@ Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin
 2. [output/cp2/ky-thuat.md](../output/cp2/ky-thuat.md) gồm 3–5 dòng. Nội dung đã cập nhật theo bản chạy, lấy trực tiếp từ tệp kỹ thuật khi nộp.
 
 ### Sau CP2 đến CP3
+
+- [x] **Bảy nguồn và lọc trùng.** `extension/chat.js` theo dõi Teams hoặc Messenger. `extension/bulletins.js` nhận tin web và Outlook. `lib/bulletins.ts` gộp tiêu đề và nội dung đã chuẩn hóa, giữ liên kết từ các nguồn. `lib/feed.ts` kiểm tra hạn và nơi nộp. Hiện tin chung và tin cần xác minh tách biệt. Đạt 19 ca logic, 20 lượt kiểm thử giao diện và thử tiện ích bằng các tab mô phỏng. Đã thử bộ đọc với [trang công khai](https://e.hust.edu.vn/students/news) và một bài chi tiết. Các luồng đăng nhập vẫn cần xác minh trên tài khoản được phép. Giữ demo chính bằng dữ liệu tự tạo.
 
 - [x] **FAMI Số hóa · 26/12/2026.** Đăng nhập tại trường và bấm Nhập lịch thi. Đã đọc 4 dòng trên bảng thật. [Mẫu](../fixtures/sohoa.ts) thay mã lớp, giữ giờ thi, có 2 dòng sắp tới. Lọc trong trình duyệt ở `lib/fami.ts`. Thử đường truyền bằng `node tests/teams.mjs` với trang mô phỏng. Chưa kiểm tra nút tiện ích trên chính tab FAMI đăng nhập. Ghi chú API và biểu mẫu trước mục này mô tả bản CP2.
 
@@ -166,10 +171,10 @@ C chuẩn bị dữ liệu công khai đã bỏ thông tin liên hệ hoặc t�
 
 ## 8. Để sau
 
-Zalo ngoài phạm vi đã chốt. Để sau việc đọc tự động Messenger, quét khi trình duyệt đóng, thông báo đẩy, OCR, tích hợp trực tiếp hệ thống trường, đồng bộ nhiều thiết bị, xuất lịch, chatbot, điểm số, huấn luyện mô hình và trang quản trị. Không đưa kết nối đang chờ quyền vào luồng bắt buộc.
+Zalo ngoài phạm vi đã chốt. Để sau việc quét khi trình duyệt đóng, thông báo đẩy, OCR, tích hợp trực tiếp hệ thống trường, đồng bộ nhiều thiết bị, xuất lịch, chatbot, điểm số, huấn luyện mô hình và trang quản trị. Không đưa kết nối đang chờ quyền vào luồng bắt buộc.
 
 ## 9. Câu hỏi mở không cản trở luồng chính
 
 - C xác minh mẫu CP2, kênh nộp, người phụ trách A/B/C, người trình bày và máy HDMI. Nếu BTC bổ sung trường, cập nhật hai tệp CP2 theo mẫu.
-- B kiểm tra khả năng truy cập FAMI, quyền Microsoft Graph và điều kiện thử Gemini. Chỉ ghi trạng thái, không đưa khóa hay nội dung riêng vào repo.
+- B kiểm tra các giao diện sau đăng nhập và điều kiện thử Gemini. Chỉ ghi trạng thái, không đưa khóa hay nội dung riêng vào repo.
 - Đội xác nhận repo công khai và người có quyền push trước CP3.

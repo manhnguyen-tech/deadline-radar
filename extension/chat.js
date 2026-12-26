@@ -1,6 +1,9 @@
 // Runs in Chrome's isolated world, only after the user invokes the action.
-if (location.origin==="https://teams.microsoft.com" && !globalThis.radarTeams) {
-  const bodies='[data-tid="chat-pane-item"] [data-tid="chat-pane-message"]';
+if (!globalThis.radarChat) {
+  const messenger=location.origin!=="https://teams.microsoft.com";
+  const bodies=messenger
+    ? '[role="row"] [dir="auto"],[data-message-id] [dir="auto"]'
+    : '[data-tid="chat-pane-item"] [data-tid="chat-pane-message"]';
   function visible(node) {
     const rect=node.getBoundingClientRect();
     // A virtual list can keep rows mounted outside its scrollable area.
@@ -14,7 +17,9 @@ if (location.origin==="https://teams.microsoft.com" && !globalThis.radarTeams) {
       rect.top<innerHeight && rect.left<innerWidth && !node.closest('[aria-hidden="true"]');
   }
   function group() {
-    const headers=['[data-tid="chat-header-title"]','[data-tid="chat-title"]',
+    const headers=messenger ? ['[role="main"] [role="banner"] [role="heading"]',
+      '[role="main"] h2','[role="main"] [role="heading"]','[role="main"] h1','main h2'] :
+      ['[data-tid="chat-header-title"]','[data-tid="chat-title"]',
       '[data-tid="chat-header"] [role="heading"]','[data-tid="chat-header"] h2',
       '[role="main"] h2','[role="main"] h1'];
     for (const selector of headers) {
@@ -22,7 +27,7 @@ if (location.origin==="https://teams.microsoft.com" && !globalThis.radarTeams) {
       if (nodes.length!==1) continue;
       const name=nodes[0].innerText.trim();
       if (!name || name.length>200) continue;
-      if (!selector.startsWith('[role="main"]') || selected()?.innerText.includes(name)) return nodes[0];
+      if (messenger || !selector.startsWith('[role="main"]') || selected()?.innerText.includes(name)) return nodes[0];
     }
   }
   const selected=()=>document.querySelector('[role="treeitem"][aria-selected="true"]');
@@ -42,7 +47,7 @@ if (location.origin==="https://teams.microsoft.com" && !globalThis.radarTeams) {
     port.disconnect();
   }
   const active=()=>({message:"Đang theo dõi “"+session.title+"”. Giữ nguyên nhóm và mở tab Radar.",next:"stop"});
-  globalThis.radarTeams=async action=>{
+  globalThis.radarChat=async action=>{
     if(action==="stop") {
       stop();
       return {message:"Đã dừng theo dõi."};
@@ -51,17 +56,19 @@ if (location.origin==="https://teams.microsoft.com" && !globalThis.radarTeams) {
     if(session) return active();
     if(action==="check") {
       const header=group();
-      const items=[...document.querySelectorAll(bodies)].filter(visible);
-      const anchor=items[0]?.closest('[role="log"],[data-tid="message-pane-list-runway"],[data-tid="chat-pane-list"]') ??
+      const items=[...document.querySelectorAll(bodies)].filter(node=>visible(node) &&
+        (!messenger || node.closest('[role="main"], main')));
+      const anchor=messenger ? items[0]?.closest('[role="grid"],[role="log"]') :
+        items[0]?.closest('[role="log"],[data-tid="message-pane-list-runway"],[data-tid="chat-pane-list"]') ??
         items[0]?.closest('[data-tid="chat-pane-item"]')?.parentElement;
-      if(!header || !anchor || anchor===document.body || items.some(item=>!anchor.contains(item))) return {message:"Chưa nhận diện được nhóm hoặc tin nhắn. Mở một nhóm có tin đang hiển thị. Nếu vẫn lỗi, giao diện Teams này chưa được hỗ trợ."};
+      if(!header || !anchor || anchor===document.body || items.some(item=>!anchor.contains(item))) return {message:"Chưa nhận diện được nhóm hoặc tin nhắn. Mở nhóm có tin đang hiển thị hoặc dán tin vào Radar."};
       pending={header,anchor,title:header.innerText.trim(),row:selected(),url:location.href};
       return {message:"“"+pending.title+"” · Chỉ dùng với nhóm thử được phép. Tin hiển thị có dấu hiệu về hạn sẽ chuyển sang Radar trên máy này. Không gửi lên AI. Đổi nhóm sẽ dừng.",next:"start"};
     }
     if(action!=="start" || !matches(pending)) return {message:"Nhóm đã thay đổi. Mở lại tiện ích để chọn."};
     const lock=pending;
     pending=null;
-    const port=chrome.runtime.connect({name:"teams"});
+    const port=chrome.runtime.connect({name:messenger?"messenger":"teams"});
     const ready=await new Promise(resolve=>{
       const timeout=setTimeout(()=>resolve(false),3000);
       port.onMessage.addListener(data=>{clearTimeout(timeout);resolve(data.type==="ready");});
@@ -69,7 +76,7 @@ if (location.origin==="https://teams.microsoft.com" && !globalThis.radarTeams) {
     });
     if(!ready || !matches(lock)) {
       port.disconnect();
-      return {message:"Hãy mở đúng một tab http://127.0.0.1:3000/ có hồ sơ, tải lại sau khi cài tiện ích và dừng phiên trước nếu có."};
+      return {message:"Hãy mở đúng một tab Radar có hồ sơ, tải lại sau khi cài tiện ích và dừng phiên trước nếu có."};
     }
     const seen=new Set();
     const controller=new AbortController();
@@ -82,6 +89,7 @@ if (location.origin==="https://teams.microsoft.com" && !globalThis.radarTeams) {
       const messages=[];
       for(const node of document.querySelectorAll(bodies)) {
         if (!lock.anchor.contains(node) || !visible(node) || node.closest('[contenteditable="true"]')) continue;
+        if(messenger && node.querySelector('[dir="auto"]')) continue;
         const text=node.innerText.trim();
         if(!text || text.length>6000 || seen.has(text) ||
           !/hạn|deadline|nộp|đăng ký|dời lịch|thứ |tối mai|ngày mai|\d{1,2}[:h/]\d{1,2}|\b(?:han nop|nop bai|gia han|dang ky|dl)\b/iu.test(text.normalize("NFC"))) continue;

@@ -1,13 +1,13 @@
-if (location.href==="http://127.0.0.1:3000/" && window===top) {
+if (["http://127.0.0.1:3000/","http://127.0.0.1:3030/"].includes(location.href) && window===top) {
   let channel;
-  const target=()=>location.href==="http://127.0.0.1:3000/" && document.getElementById("radar-teams");
+  const target=()=>["http://127.0.0.1:3000/","http://127.0.0.1:3030/"].includes(location.href) && document.getElementById("radar-teams");
   chrome.runtime.onMessage.addListener((data,sender,reply)=>{
-    if(sender.id!==chrome.runtime.id || data?.type!=="exams") return;
+    if(sender.id!==chrome.runtime.id || !["exams","bulletins"].includes(data?.type)) return;
     const el=target();
     const ok=!!el && el.dataset.exams==="true" && channel?.element===el &&
       channel.key===el.dataset.profile && !document.querySelector("dialog[open]");
     if(!ok) {reply({ok:false});return;}
-    const accepted=!el.dispatchEvent(new CustomEvent("radar-exams",{
+    const accepted=!el.dispatchEvent(new CustomEvent("radar-"+data.type,{
       detail:JSON.stringify(data.rows),cancelable:true
     }));
     reply({ok:accepted});
