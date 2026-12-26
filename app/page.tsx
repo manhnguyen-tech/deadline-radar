@@ -1,0 +1,128 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { GraduationCap, Radar, RotateCcw } from "lucide-react";
+import { initialCalendar, modes, type Mode } from "../fixtures/demo";
+import { initialProfile, type Candidate } from "../lib/domain";
+import { extract } from "../lib/extract";
+import { commitItem, decide, visible } from "../lib/match";
+import { useCalendar } from "../lib/store";
+import { Profile } from "../components/Profile";
+import { DeadlineList } from "../components/DeadlineList";
+import { NoticeInput } from "../components/NoticeInput";
+import { ReviewPanel, type Proposal, type Review } from "../components/ReviewPanel";
+
+export default function Page() {
+  const [mode,setMode] = useState<Mode>();
+  useEffect(()=>{
+    let current:Mode = "Cá nhân";
+    try {
+      const last = sessionStorage.getItem("radar-mode");
+      current = modes.find(m=>m===last) ?? current;
+    } catch { /* Browsers can block session storage. */ }
+    setMode(current);
+  },[]);
+  if (!mode) return <main role="status">Đang mở lịch…</main>;
+  return <Workspace key={mode} mode={mode} switchMode={next=>{
+    try {sessionStorage.setItem("radar-mode",next);} catch { /* Keep selection in memory. */ }
+    setMode(next);
+  }}/>;
+}
+
+function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
+  const demo = mode!=="Cá nhân";
+  const {data,save,error,blocked} = useCalendar(mode);
+  const {profile,deadlines} = data;
+  const [draft,setDraft] = useState(profile || initialProfile);
+  const [panel,setPanel] = useState<"profile"|"review"|null>(profile?null:"profile");
+  const [text,setText] = useState("");
+  const [example,setExample] = useState<number|null>(null);
+  const [busy,setBusy] = useState(false);
+  const [review,setReview] = useState<Review>();
+  const [message,setMessage] = useState("");
+  const [highlight,setHighlight] = useState("");
+  const request = useRef(0);
+  useEffect(()=>{
+    if(!highlight) return;
+    const timer=setTimeout(()=>setHighlight(""),1800);
+    return ()=>clearTimeout(timer);
+  },[highlight]);
+  function invalidate() {
+    request.current++;
+    setBusy(false);setReview(undefined);setMessage("");
+  }
+  function input(value:string,index:number|null) {
+    invalidate();setText(value);setExample(index);
+  }
+  async function analyze() {
+    if (!profile) return setPanel("profile");
+    if (!text.trim()) {
+      setMessage("Dán thông báo hoặc chọn ví dụ mẫu để phân tích.");
+      document.getElementById("notice")?.focus();
+      return;
+    }
+    if (review) return setPanel("review");
+    const id=++request.current;
+    setBusy(true);setMessage("");
+    await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+    if(id!==request.current) return;
+    const result=extract(text,example,profile.term);
+    setBusy(false);
+    setReview({...result,skipped:[],edited:[]});
+    setPanel("review");
+  }
+  const proposals = profile && review ? review.items.map((item,index)=>({
+    item,index,decision:decide(item,text,profile,deadlines)
+  })).filter(p=>!review.skipped.includes(p.index)) : [];
+
+  function finish(index:number,notice:string) {
+    if (!review) return;
+    if(proposals.some(p=>p.index!==index && p.decision.kind!=="excluded"))
+      setReview({...review,skipped:[...review.skipped,index]});
+    else {setPanel(null);setReview(undefined);}
+    setMessage(notice);
+  }
+  function approve({item,index}:Proposal) {
+    if(!profile) return;
+    const decision=decide(item,text,profile,deadlines);
+    const next=commitItem(item,decision,deadlines);
+    if(next===deadlines) return;
+    if(save({...data,deadlines:next})) {
+      setHighlight(next.at(-1)!.id);
+      finish(index,decision.kind==="new"?"Đã lưu hạn vào lịch.":"Đã cập nhật hạn.");
+    }
+  }
+  function edit(index:number,part:Partial<Candidate>) {
+    if(review) setReview({...review,edited:[index],items:review.items.map((item,i)=>i===index?{...item,...part}:item)});
+  }
+  return <div className={panel==="review"?"workspace split":"workspace"}>
+    <header><div className="row bar">
+      <div className="line brand"><Radar/><span>Deadline <b>Radar</b></span></div>
+      {demo ? <div className="line modes">
+        <select aria-label="Hồ sơ đang dùng" value={mode} onChange={e=>switchMode(e.target.value as Mode)}>
+          {modes.map(m=><option key={m} value={m}>{m==="Cá nhân"?"Lịch cá nhân":"Lớp mẫu "+m}</option>)}
+        </select>
+        <button className="plain" onClick={()=>{
+          if(save(initialCalendar(mode))) {input("",null);setMessage("Đã đặt lại ví dụ cho lớp "+mode+".");}
+        }}><RotateCcw/>Đặt lại ví dụ</button>
+      </div> : <button onClick={()=>{request.current++;setBusy(false);setPanel("profile");}}><GraduationCap/>Lớp của tôi</button>}
+    </div></header>
+    <main>
+      <div className="row context"><span>HUST &nbsp;/&nbsp; {profile?.faculty || "Toán - Tin"}</span>
+        <span>Học kỳ {profile?.term || initialProfile.term}</span></div>
+      {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
+      <NoticeInput text={text} setText={input} example={example} busy={busy} resume={!!review} run={analyze}/>
+      <div role="status">{busy?"Đang phân tích…":message}</div>
+      {!panel && error && <p role="alert">{error}</p>}
+      <DeadlineList items={profile?visible(deadlines,profile):[]} highlight={highlight}/>
+    </main>
+    {panel==="profile" && <Profile value={draft} change={setDraft} close={()=>setPanel(null)} error={error}
+      demo={()=>switchMode("162345")} save={p=>{
+        if(save({...data,profile:p})) {
+          invalidate();setDraft(p);setPanel(null);setMessage("Đã lưu hồ sơ.");
+        }
+      }}/>}
+    {panel==="review" && review && <ReviewPanel review={review} proposals={proposals} close={()=>setPanel(null)}
+      skip={index=>finish(index,"Đã bỏ qua. Lịch không đổi.")} approve={approve} edit={edit} error={error}/>}
+  </div>;
+}

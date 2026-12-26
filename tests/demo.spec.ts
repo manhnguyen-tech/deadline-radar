@@ -1,0 +1,96 @@
+import {expect,test,type Page} from "@playwright/test";
+
+const click = (page:Page,name:string)=>page.getByRole("button",{name,exact:true}).click();
+async function example(page:Page,name:string) {
+  await page.getByText("Ví dụ mẫu",{exact:true}).click();
+  await click(page,name);
+  await click(page,"Phân tích");
+  await expect(page.locator("dialog")).toContainText("Dữ liệu mẫu");
+}
+async function checkWidth(page:Page) {
+  expect(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll("dialog")]
+    .every(el=>el.scrollWidth<=el.clientWidth+1))).toBe(true);
+}
+test("Hồ sơ, hai lớp, xác nhận, xung đột và khôi phục",async({page},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  page.on("console",m=>{if(m.type()==="error") errors.push(m.text());});
+  const shot=async(name:string)=>{
+    await checkWidth(page);
+    await page.screenshot({path:".checks/"+info.project.name+"-"+name+".png"});
+  };
+  await page.goto("/");
+  const dialog=page.locator("dialog"), list=page.locator("article");
+  await expect(dialog).toBeVisible();
+  await page.getByPlaceholder("K69").fill("K69");
+  await page.getByPlaceholder("Đồ án 2").fill("Đồ án 2");
+  await page.getByPlaceholder("162345").fill("162345");
+  await shot("profile");
+  await click(page,"Thêm học phần");
+  await page.getByPlaceholder("Đồ án 2").last().fill("Đồ án 1");
+  await page.getByPlaceholder("162345").last().fill("162345");
+  await click(page,"Lưu hồ sơ");
+  await expect(dialog).toContainText("Mã lớp bị trùng");
+  await click(page,"Bỏ lớp 2");
+  await page.keyboard.press("Escape");
+  await click(page,"Lớp của tôi");
+  await expect(page.getByPlaceholder("162345")).toHaveValue("162345");
+  await click(page,"Lưu hồ sơ");
+  await page.reload();
+  await click(page,"Phân tích");
+  await expect(page.getByRole("status")).toContainText("Dán thông báo");
+  await example(page,"Đăng ký Đồ án 2");
+  await expect(dialog).toContainText("15:00 · 10/01/2027");
+  await dialog.getByText("2 mốc bị loại").click();
+  await expect(dialog).toContainText("giảng viên");
+  await expect(dialog).toContainText("12/01/2027");
+  await click(page,"Bỏ qua");
+  await expect(list).toHaveCount(0);
+  await click(page,"Phân tích");
+  await click(page,"Lưu hạn");
+  await page.reload();
+  await expect(list).toHaveCount(1);
+  await expect(list).toContainText("eHUST");
+  await click(page,"Lớp của tôi");
+  await click(page,"Dùng hồ sơ mẫu");
+  await example(page,"Đăng ký Đồ án 2");
+  await click(page,"Lưu hạn");
+  await expect(list).toHaveCount(2);
+  await page.getByText("Ví dụ mẫu",{exact:true}).click();
+  await click(page,"Gia hạn lớp 162345");
+  await shot("main");
+  await click(page,"Phân tích");
+  await expect(dialog).toContainText("20:00 · 08/01/2027");
+  await expect(list.first()).toContainText("17:00");
+  await shot("review");
+  await dialog.getByText("Sửa đề xuất").click();
+  await page.getByLabel("Hạn theo giờ Hà Nội").fill("2027-01-08T21:00");
+  await page.keyboard.press("Escape");
+  await click(page,"Xem lại");
+  await expect(dialog).toContainText("21:00");
+  await click(page,"Bỏ qua");
+  await click(page,"Phân tích");
+  await click(page,"Cập nhật hạn");
+  await page.reload();
+  await expect(list.first()).toContainText("20:00");
+  await example(page,"Gia hạn lớp 162345");
+  await expect(dialog).toContainText("Đã có trong lịch");
+  await click(page,"Bỏ qua");
+  await example(page,"Hai hạn mâu thuẫn");
+  await expect(dialog).toContainText("Cần xác minh");
+  await expect(dialog.getByText("Cập nhật hạn")).toHaveCount(0);
+  await shot("conflict");
+  await click(page,"Bỏ qua");
+  await page.getByLabel("Hồ sơ đang dùng").selectOption("162346");
+  await example(page,"Gia hạn lớp 162345");
+  await expect(dialog).toContainText("Không áp dụng");
+  await click(page,"Quay lại");
+  await expect(list).toContainText("17:00");
+  await page.getByLabel("Hồ sơ đang dùng").selectOption("162345");
+  await click(page,"Đặt lại ví dụ");
+  await expect(list).toHaveCount(1);
+  await expect(list).toContainText("17:00");
+  await page.getByLabel("Hồ sơ đang dùng").selectOption("Cá nhân");
+  await expect(list).toContainText("eHUST");
+  expect(errors).toEqual([]);
+});

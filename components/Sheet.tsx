@@ -1,0 +1,25 @@
+import { useLayoutEffect,useRef } from "react";
+import { X } from "lucide-react";
+
+export function Sheet({title,close,children,side=false}:{
+  title:string; close:()=>void; children:React.ReactNode; side?:boolean
+}) {
+  const ref=useRef<HTMLDialogElement>(null);
+  useLayoutEffect(()=>{
+    const el=ref.current!, opener=document.activeElement;
+    el.showModal();
+    el.focus();
+    return ()=>{
+      el.close();
+      if(opener instanceof HTMLElement && opener.isConnected) opener.focus();
+    };
+  },[]);
+  return <dialog ref={ref} className={side?"side":""} aria-labelledby="sheet-title"
+    onCancel={e=>{e.preventDefault();close();}}>
+    <div className="row sheetHead">
+      <h2 id="sheet-title">{title}</h2>
+      <button className="plain square" aria-label="Đóng" onClick={close}><X/></button>
+    </div>
+    {children}
+  </dialog>;
+}
