@@ -1,6 +1,6 @@
 # Deadline Radar · Demo HUST
 
-Mở bản cục bộ. Hồ sơ mới cần điền khoa, hồ sơ mẫu đã có sẵn khoa. Chọn **Lớp của tôi → Dùng hồ sơ mẫu**. Chọn lần lượt 162346 và 162345, bấm biểu tượng mũi tên vòng **Đặt lại ví dụ** cạnh tên lớp cho từng lớp. Giữ 162345. Nút này chỉ đặt lại lớp mẫu đang mở. Không cần mạng ngoài. Thông báo FAMI đã rút gọn, có câu trích. Hai lớp, bài tập và tin gia hạn là tự tạo. **Dữ liệu mẫu** dùng kết quả trích xuất soạn sẵn, đối chiếu và lưu chạy thật trên máy. Chưa tích hợp Gemini.
+Mở bản cục bộ. Hồ sơ mới cần điền khoa, hồ sơ mẫu đã có sẵn khoa. Chọn **Lớp của tôi → Dùng hồ sơ mẫu**. Chọn lần lượt 162346 và 162345, bấm biểu tượng mũi tên vòng **Đặt lại ví dụ** cạnh tên lớp cho từng lớp. Giữ 162345. Nút này chỉ đặt lại lớp mẫu đang mở. Không cần mạng ngoài. Thông báo FAMI đã rút gọn, có câu trích. Hai lớp, bài tập và tin gia hạn là tự tạo. **Dữ liệu mẫu** dùng kết quả trích xuất soạn sẵn, đối chiếu và lưu chạy thật trên máy. Luồng chính không dùng Gemini. Gemini là tùy chọn, xem phần hỏi đáp.
 
 Sao chép sẵn [ba dòng tự tạo](README.md#thử-luồng-mẫu). Đây là nội dung giả lập giống đoạn Messenger, xử lý trực tiếp bằng quy tắc. Không truy cập tài khoản. Khi dán lại trên lớp khác, dùng cùng ba dòng. Không dùng tin thật.
 
