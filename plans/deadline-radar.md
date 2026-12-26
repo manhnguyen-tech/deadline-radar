@@ -33,14 +33,14 @@
 
 Thời lượng dự kiến, **chưa đo**. Khi thay đổi luồng, cập nhật [DEMO.md](../DEMO.md) trong cùng bước, gồm lời nói, thao tác, phương án lỗi, người trả lời và minh chứng. Tập nói kèm thao tác, ghi giờ dừng thực tế, tập riêng 2 phút hỏi đáp.
 
-## 3. Hiện trạng và khoảng cách với CP1
+## 3. Bản nền trước khi triển khai và tiến độ CP2
 
 - [x] Đội xác nhận đã nộp CP1. [PDF đã chuẩn bị](../output/pdf/Deadline-Radar-HUST-CP1.pdf) và [biểu mẫu](https://docs.google.com/forms/d/e/1FAIpQLSfLSXAfZhQqkrA4RvYq8eUqFEWzJ0HznH1V7eG9YY443rpFMA/viewform). Giữ tệp trả lời có email ngoài Git.
 - [x] Bản nền ở `f8e2ba3` và `4a4a2e8` có hồ sơ, mẫu, đọc một việc có cấu trúc, lọc vai trò, so hạn, sửa và lưu. Ghi nhận lúc 09:27 bản sản xuất build đạt, 7/7 kiểm thử logic, 10/10 lượt Chrome trên hai kích cỡ. Kết quả này chỉ áp dụng cho luồng cũ.
-- [x] Đã có [ảnh CP2 cũ](../output/cp2/luong.png) và [bốn dòng kỹ thuật](../output/cp2/ky-thuat.md). Ảnh đi từ chọn lớp đến phân tích một tin và so sánh hai hạn. Kết quả mới ghi bằng chữ. Thiếu bản tin, bảng ngoài lề và trạng thái lịch sau duyệt. **Chưa dùng nguyên bản này để nộp.**
+- [x] Đã thay bản CP2 cũ bằng [ảnh bốn khung](../output/cp2/luong.png) và [năm dòng kỹ thuật](../output/cp2/ky-thuat.md) theo bước 6. Chưa nộp.
 - Chưa có mẫu CP2 riêng theo đội. Tạm theo [hướng dẫn cuộc thi trong dự án](../.agents/skills/minihack-2026/SKILL.md). Đối chiếu lại khi BTC cấp mẫu. Chưa có xác nhận nộp CP2, CP3 hoặc Git remote tại lần kiểm tra này.
 
-| Nơi đang chạy | Cần thay đổi trong lần triển khai tới |
+| Nơi trong bản nền | Khoảng cách đã xử lý ở các bước 1–5 |
 |---|---|
 | `lib/domain.ts`, `components/Profile.tsx`, `app/page.tsx` | Khoa hiện điền sẵn Toán - Tin, tiêu đề cũng dùng giá trị này khi thiếu hồ sơ. Dùng mặc định trung lập cho hồ sơ mới, vẫn giữ hồ sơ đã lưu và hai lớp mẫu. Học phần hiện nhập tự do được. |
 | `components/NoticeInput.tsx`, `lib/extract.ts`, `fixtures/demo.ts` | Ô nhận 6.000 ký tự nhưng bộ đọc loại câu nhiều dòng, chỉ hỗ trợ một việc theo mẫu tối đa 500 ký tự. Mẫu đã chọn có mốc trích sẵn. Cần tách các tin và bảo toàn văn bản gốc của từng tin. |
@@ -110,21 +110,15 @@ Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin
 - [x] **Nhánh song song · 10:05–10:35 · Thử FAMI, không chặn bước 1–3.** C phác trước khung CP2 theo mục 5 và thử nguồn công khai trên máy thi và so sánh bài gốc với `fixtures/demo.ts`. Nếu khả thi, dùng đường đọc phía máy chủ `app/api/fami/route.ts` giới hạn ở trang FAMI đã chọn, không nhận URL tùy ý, giới hạn thời gian 8 giây, không gửi hồ sơ. Thử danh sách, bài chi tiết, trang lỗi và mất mạng. Ghi mức đạt ở đây. Nếu sau 15 phút chưa rõ cách đọc ổn định, chuyển sang bản rút gọn có nhãn. Đã kiểm tra danh sách, ngày đăng 19/12/2026, tiêu đề, liên kết, ba mốc và câu dẫn trên máy thi. Bài trực tiếp dùng giờ lấy từ văn bản. Bản rút gọn diễn đạt lại mốc thực tập, giữ hai câu trích đầu.
 - [x] **4 · 11:15–11:40 · Kiểm tra nguồn và trường hợp sai.** Chỉ khi bước 3 đạt và thử FAMI thành công mới nối kết quả qua cùng luồng trong `app/page.tsx`. `components/ReviewPanel.tsx` hiện gắn cứng liên kết FAMI mẫu, cần dùng đúng URL của từng bài. Nếu chỉ lấy được tiêu đề, báo đúng giới hạn. Không ghép mốc trích sẵn vào bài vừa tải. Đồng bộ `tests/local.spec.ts`, README và DEMO. Thử FAMI không phản hồi trong khi tin dán vẫn dùng được, nhầm khoa, hai lớp và xung đột. Giữ AI ngoài luồng bắt buộc đến CP2. Đã nối một bài qua API chỉ cho hồ sơ cá nhân phù hợp. Đạt kiểm tra nguồn thật khi lưu rồi tải lại, ca đổi ngày tổng hợp, ca nguồn treo 8 giây, JSON thiếu, HTTP 502 và sai khoa trên hai cỡ Chrome.
 - [x] **5 · 11:40–12:00 · Chốt bản minh họa.** A và B chạy `npm.cmd test`, `npm.cmd run build`, `npm.cmd start`. Đặt `RADAR_URL` trỏ đến `http://127.0.0.1:3000` rồi chạy `npx.cmd playwright test` theo [cấu hình](../playwright.config.ts). Kiểm tra Chrome 390×844 và 1366×768, console, bàn phím, một đầu vào sai, mất mạng sau khi mở và khôi phục. C chụp hoặc phác thảo bốn khung. Kết quả 10:24 trên máy phát triển, build thành công, 13/13 ca logic và 18/18 lượt Chrome. Đã thử riêng nguồn thật trên bản production từ hồ sơ đến tải lại. Đã kiểm tra tràn ngang và console trong luồng chính. Chưa thử máy chiếu HDMI.
-- [ ] **6 · 12:00–12:15 · Hoàn thiện hồ sơ CP2.** C cập nhật đúng hai tệp bên dưới, giữ đường dẫn trong README và DEMO. A đọc thử trên máy chiếu, B đối chiếu từng tuyên bố với bản được kiểm tra. Không đưa email, khóa, tin nhắn thật hay dữ liệu cá nhân vào ảnh.
+- [x] **6 · 12:00–12:15 · Hoàn thiện hồ sơ CP2.** C cập nhật đúng hai tệp bên dưới, giữ đường dẫn trong README và DEMO. A đọc thử trên máy chiếu, B đối chiếu từng tuyên bố với bản được kiểm tra. Đã xuất 4 ảnh Chrome 390×844 thành một sơ đồ, kiểm tra bố cục ở 1366×768 và đối chiếu 5 dòng kỹ thuật. Đội cần đối chiếu mẫu BTC, kiểm tra trên thiết bị chiếu thực tế và nộp.
 - [ ] **7 · 12:15–12:30 · Đội nộp CP2.** Đối chiếu mẫu BTC nếu đã có. Mở ảnh xuất cuối và kiểm tra liên kết ở chế độ người xem nếu dùng liên kết. Đại diện đội gửi và lưu xác nhận. Chỉ đánh dấu đã nộp khi đội xác nhận. Nếu chưa có biểu mẫu, liên hệ BTC qua đầu mối của đội và giữ bộ hồ sơ sẵn sàng.
 
 **Điểm kiểm tra.** Sau bước 2 phải phân loại đúng ba dòng mà không làm hỏng luồng một tin. Sau bước 4 chạy được ít nhất bản cục bộ ngay cả khi mọi kết nối ngoài đều lỗi. Sau bước 6, người không tham gia làm ảnh phải lần theo được một lần duyệt từ đầu tới cuối.
 
-### Hai tệp CP2 cần cập nhật sau khi duyệt kế hoạch
+### Hai tệp CP2 đã chuẩn bị
 
 1. [output/cp2/luong.png](../output/cp2/luong.png) dùng bốn khung ở mục 5, nằm trong giới hạn 2–5 màn hình. Có mũi tên vào bản tin, mở duyệt, lưu và quay lại. Thể hiện tin ngoài lề, nhánh giữ hạn, kết quả thực tế và nguồn dữ liệu. Có thể dùng liên kết Figma/FigJam nếu đội chọn. Bỏ dòng phụ khiến người xem hiểu sản phẩm chỉ dành cho một khoa.
-2. [output/cp2/ky-thuat.md](../output/cp2/ky-thuat.md) gồm 3–5 dòng. Dưới đây là nội dung dự kiến khi luồng chính đạt. Trước khi nộp, thay câu về FAMI và AI bằng đúng mức đã kiểm chứng.
-
-> 1. Web Next.js, React và TypeScript dùng hồ sơ học phần và mã lớp để lọc bản tin cho sinh viên HUST.
-> 2. Sinh viên dán đoạn Messenger đã bỏ thông tin riêng. Ví dụ FAMI dùng mốc trích sẵn có nhãn. Teams và Outlook chờ quyền.
-> 3. Bộ đọc theo quy tắc tách từng tin, giữ câu gốc và đưa tin ngoài lề vào bảng riêng.
-> 4. Radar so với lịch, chặn mốc khác lớp hoặc mâu thuẫn và cho xem hạn cũ cạnh hạn mới.
-> 5. Chỉ sau khi sinh viên duyệt, ứng dụng mới ghi thay đổi vào lịch trong trình duyệt.
+2. [output/cp2/ky-thuat.md](../output/cp2/ky-thuat.md) gồm 3–5 dòng. Nội dung đã cập nhật theo bản chạy, lấy trực tiếp từ tệp kỹ thuật khi nộp.
 
 ### Sau CP2 đến CP3
 

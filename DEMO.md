@@ -8,7 +8,7 @@ Sao chép sẵn [ba dòng tự tạo](README.md#thử-luồng-mẫu). Đây là 
 
 | Mốc | Lời nói | Thao tác | Nếu lỗi |
 |---|---|---|---|
-| 0:00–0:30 | Một sinh viên HUST tắt thông báo nhóm để tập trung học. Lúc mở lại, bạn thấy tin gia hạn báo cáo xen giữa chuyện tìm bút và một lời nhắc “tối mai”. Bạn có thể nộp muộn hơn hai ngày không? | Chỉ lớp 162345 và hạn 17 giờ ngày 6 tháng 1 trên LMS. | Mở [sơ đồ CP2](output/cp2/luong.png), nói rõ đây là ảnh minh họa. |
+| 0:00–0:30 | Một sinh viên HUST tắt thông báo nhóm để tập trung học. Lúc mở lại, bạn thấy tin gia hạn báo cáo xen giữa chuyện tìm bút và một lời nhắc “tối mai”. Bạn có thể nộp muộn hơn hai ngày không? | Chỉ lớp 162345 và hạn 17 giờ ngày 6 tháng 1 trên LMS. | Mở [sơ đồ CP2](output/cp2/luong.png), nói rõ đây là ảnh chụp bản chạy với dữ liệu tự tạo. |
 | 0:30–0:50 | Deadline Radar dùng học phần và mã lớp đã khai báo để lọc những việc cần xem. Bạn kiểm tra câu gốc rồi mới quyết định đổi lịch. | Chỉ ô dán và lịch ban đầu. | Nếu lịch mẫu đã đổi, bấm Đặt lại ví dụ. |
 | 0:50–1:40 | Tôi đã chọn một đoạn chat tự tạo. Tôi dán cả ba tin một lần. Chuyện tìm bút vẫn xem lại được. “Tối mai” thiếu ngày gửi nên phải hỏi lại. Chỉ có một việc đủ căn cứ để duyệt. | Dán → Phân tích → mở rồi đóng Ngoài lề và Cần xác minh. | Nếu mất xuống dòng, chép lại từ README. Nếu vẫn lỗi, chọn ví dụ Gia hạn lớp 162345 và nói rõ đây là kết quả trích sẵn. |
 | 1:40–2:40 | Tin ghi đúng mã lớp và hạn cũ. Hạn mới là 20 giờ ngày 8 tháng 1. Trước khi bấm, lịch vẫn là ngày 6. Sau khi duyệt, chỉ một việc thay đổi. Lớp bên cạnh vẫn phải nộp ngày 6. | Chọn Báo cáo tuần 3, chỉ hai hạn và câu gốc → Cập nhật hạn. Chuyển 162346, dán lại, Phân tích → Không áp dụng. | Lỗi ghi thì nói rõ chưa lưu, chỉ bảng đối chiếu và ảnh kết quả dự phòng. |
@@ -23,6 +23,6 @@ Sao chép sẵn [ba dòng tự tạo](README.md#thử-luồng-mẫu). Đây là 
 - **B · Vì sao lớp kia không đổi?** Mã lớp là điều kiện bắt buộc của tin gia hạn. Chỉ lý do loại ở 162346 và mô tả việc so khớp hạn cũ.
 - **B · AI làm gì?** Codex hỗ trợ viết mã. Chỉ hai nhãn Dữ liệu mẫu và Theo quy tắc. Bộ đọc cục bộ chỉ hỗ trợ câu có cấu trúc như trong README. Tin dán chỉ xử lý tại máy.
 - **B · Nguồn nào chạy thật?** Hai lớp mẫu không gọi mạng. Khi có Internet, dùng hồ sơ cá nhân Toán - Tin, Đồ án 2, kỳ 2026.2 đã chuẩn bị riêng để chỉ bài FAMI có ngày đăng, liên kết và câu gốc. Chỉ thử đọc một bài theo cấu trúc đã kiểm chứng. Nếu nguồn lỗi sau 8 giây, chỉ cảnh báo và chuyển sang bản rút gọn có nhãn. Không có kết nối Teams hay Outlook.
-- **C · Dữ liệu và tác động?** Hồ sơ cục bộ, lớp tự tạo, [nguồn FAMI trong README](README.md). Mở [bộ ca và cách đo](tests/cases.md). Chưa có số đo người dùng.
+- **C · Dữ liệu và tác động?** Hồ sơ cục bộ, lớp tự tạo, [nguồn FAMI trong README](README.md). Mở [bộ ca và cách đo](tests/cases.md), [cách triển khai](output/cp2/ky-thuat.md). Chưa có số đo người dùng.
 
 Kết thúc pitch thực tế **chưa đo**. Diễn tập hỏi đáp **chưa đo**. Đọc thành tiếng cùng thao tác thật, đo riêng hai phần, thử HDMI và quay video dự phòng 1–2 phút.
