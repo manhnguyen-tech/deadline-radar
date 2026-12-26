@@ -1,4 +1,5 @@
-import {normalize} from "./domain.ts";
+import {parseTime} from "./extract.ts";
+import {normalize,type Course} from "./domain.ts";
 import {extract} from "./extract.ts";
 import type {Notice} from "./feed.ts";
 
@@ -10,7 +11,20 @@ const portals={
 export type Reference={source:string;url?:string;published?:string;excerpt?:boolean};
 type Bulletin=Notice & {references:Reference[]};
 
-export function readBulletins(rows:unknown[],term:string):Bulletin[] {
+function theory(text:string,title:string,term:string,courses:Course[]) {
+  const [code,name,topic,range,...rest]=text.split("\n");
+  const dates=/^Từ ngày (\d{2}\/\d{2}\/\d{4}) đến trước ngày (\d{2}\/\d{2}\/\d{4})$/i.exec(range);
+  const course=courses.filter(c=>c.code?normalize(c.code)===normalize(code):normalize(c.name)===normalize(name||""));
+  const due=dates && parseTime("00:00 ngày "+dates[2]);
+  const start=dates && parseTime("00:00 ngày "+dates[1]);
+  if(!due || !start || start>=due || rest.length || topic!==title || !/^CĐ\s*\d+\s*[-–]/i.test(title) || course.length!==1)
+    return {items:[],warning:"Kiểm tra chủ đề, ngày thi và mã học phần trong hồ sơ."};
+  if(Date.parse(due+":00+07:00")<=Date.now()) return {items:[],warning:"Đợt thi LT này đã đóng."};
+  return {items:[{term,course:course[0].name,section:course[0].section,courseCode:code,
+    role:"Sinh viên" as const,task:"Thi LT · "+topic,due,place:"FAMI Số hóa",quote:text,source:"FAMI Số hóa"}]};
+}
+
+export function readBulletins(rows:unknown[],term:string,courses:Course[]=[]):Bulletin[] {
   const result:Bulletin[]=[];
   for(const row of rows.slice(0,100)) {
     if(!row || typeof row!=="object") continue;
@@ -29,9 +43,10 @@ export function readBulletins(rows:unknown[],term:string):Bulletin[] {
       ref.excerpt=excerpt===true;
     }
     const heading=typeof title==="string" && title.length<=500 ? title.trim() : "";
-    const parsed=extract(text,null,term);
+    const lt=source==="FAMI Số hóa" && ref.url?.includes("/sohoa/phong-hoc/kiem-tra/");
+    const parsed=lt?theory(text,heading,term,courses):extract(text,null,term);
     const hasHint=parsed.warning || (heading && extract(heading,null,term).warning);
-    const warning=!parsed.items.length && hasHint ? "Kiểm tra thời hạn trong tin gốc." : undefined;
+    const warning=lt?parsed.warning:!parsed.items.length && hasHint ? "Kiểm tra thời hạn trong tin gốc." : undefined;
     result.push({id:"import-"+crypto.randomUUID(),text,title:heading,references:[ref],
       method:source+" · Theo quy tắc",warning,items:parsed.items.map(item=>({...item,source}))});
   }

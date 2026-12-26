@@ -16,7 +16,7 @@ chrome.runtime.onConnect.addListener(port=>{
     port.onDisconnect.addListener(()=>dashboards.delete(port));
     return;
   }
-  const chat=port.name==="teams" && sender.origin==="https://teams.microsoft.com" ? "Teams" :
+  const chat=port.name==="teams" && ["https://teams.microsoft.com","https://teams.cloud.microsoft"].includes(sender.origin) ? "Teams" :
     port.name==="messenger" && ["https://www.messenger.com","https://messenger.com","https://www.facebook.com"].includes(sender.origin) &&
       /^\/(?:messages\/)?(?:e2ee\/)?t\/[^/]+/.test(new URL(sender.url).pathname) ? "Messenger" : null;
   if (!chat ||

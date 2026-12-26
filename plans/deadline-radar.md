@@ -126,6 +126,8 @@ Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin
 
 ### Sau CP2 đến CP3
 
+- [x] Bản 0.3.1 nhập từng chủ đề Thi LT, đọc danh sách chuông eHUST và hỗ trợ Teams trên teams.cloud.microsoft. Kiểm thử bằng dữ liệu tự tạo trong tests/teams.mjs.
+
 - [x] **Bảy nguồn và lọc trùng.** `extension/chat.js` theo dõi Teams hoặc Messenger. `extension/bulletins.js` nhận tin web và Outlook. `lib/bulletins.ts` gộp tiêu đề và nội dung đã chuẩn hóa, giữ liên kết từ các nguồn. `lib/feed.ts` kiểm tra hạn và nơi nộp. Hiện tin chung và tin cần xác minh tách biệt. Đạt 19 ca logic, 20 lượt kiểm thử giao diện và thử tiện ích bằng các tab mô phỏng. Đã thử bộ đọc với [trang công khai](https://e.hust.edu.vn/students/news) và một bài chi tiết. Các luồng đăng nhập vẫn cần xác minh trên tài khoản được phép. Giữ demo chính bằng dữ liệu tự tạo.
 
 - [x] **FAMI Số hóa · 26/12/2026.** Đăng nhập tại trường và bấm Nhập lịch thi. Đã đọc 4 dòng trên bảng thật. [Mẫu](../fixtures/sohoa.ts) thay mã lớp, giữ giờ thi, có 2 dòng sắp tới. Lọc trong trình duyệt ở `lib/fami.ts`. Thử đường truyền bằng `node tests/teams.mjs` với trang mô phỏng. Chưa kiểm tra nút tiện ích trên chính tab FAMI đăng nhập. Ghi chú API và biểu mẫu trước mục này mô tả bản CP2.

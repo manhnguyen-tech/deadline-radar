@@ -35,6 +35,10 @@
     }
     return [];
   }
+  if(hust && !news) {
+    const alerts=find(".ks-uni-portal-noti-popover .ant-list-item");
+    if(alerts.length) return alerts.slice(0,100).map(node=>({source,text:node.innerText.trim(),url:link(node)})).filter(r=>r.text);
+  }
   const [detail]=find(".detail-news-page-view-content");
   if(detail) return [{source,title:text(detail,".detail-news-header-title"),
     published:text(detail,".detail-news-header-date"),text:text(detail,".detail-news-page-view-body"),url:link()}];

@@ -23,7 +23,7 @@ export function useSources(profile:Profile|null) {
       let rows;
       try {rows=JSON.parse(event.detail);} catch {return;}
       if(!Array.isArray(rows) || rows.length>100) return;
-      const incoming=readBulletins(rows,term);
+      const incoming=readBulletins(rows,term,profile?.courses);
       if(!incoming.length || incoming.length!==rows.length) return;
       setBulletins(last=>mergeBulletins(last,incoming));
       event.preventDefault();

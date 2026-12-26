@@ -46,6 +46,7 @@ function ProposalBody({proposal,edit}:{proposal:Proposal;edit:(part:Draft)=>void
     </div>
     <h3 className="reviewTask">{item.task}</h3>
     <p>{item.course} · {classLabel(item)} · {item.place || current?.place || "Chưa rõ nơi thực hiện"}</p>
+    {item.task.startsWith("Thi LT · ") && <p>FAMI đóng đợt thi ngay đầu ngày ghi dưới đây. Kiểm tra đúng kỳ và lớp trước khi lưu.</p>}
     {kind!=="duplicate" && <p className="reason">{reason}</p>}
     <div className="compare">
       {current && <div><small>Hạn đã lưu</small><strong>{displayTime(current.due)}</strong></div>}

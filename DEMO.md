@@ -28,3 +28,5 @@ Sao chép sẵn [ba dòng tự tạo](README.md#thử-luồng-mẫu). Đây là 
 - **C · Dữ liệu và tác động?** Hồ sơ cục bộ, lớp tự tạo, [nguồn FAMI trong README](README.md). Mở [bộ ca và cách đo](tests/cases.md), [cách triển khai](output/cp2/ky-thuat.md). Chưa có số đo người dùng.
 
 Kết thúc pitch thực tế **chưa đo**. Diễn tập hỏi đáp **chưa đo**. Đọc thành tiếng cùng thao tác thật, đo riêng hai phần, thử HDMI và quay video dự phòng 1–2 phút.
+
+**Hỏi đáp về nguồn (5:00–7:00).** Thi LT lấy ngày đóng của chủ đề đang mở. eHUST đọc danh sách khi mở chuông. Teams chỉ theo dõi chat đã chọn. Khi mất mạng, dùng ví dụ tự tạo và nói rõ đây là dữ liệu mẫu.

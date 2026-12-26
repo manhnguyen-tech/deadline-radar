@@ -46,3 +46,16 @@ test("Từ chối nguồn và liên kết sai, không tự điền mốc mơ h�
   assert.equal(emails[0].references[0].url,undefined);
   assert.equal(buildFeed(emails,profile!,[]).warnings.length,1);
 });
+
+test("Thi LT đóng đầu ngày, chỉ khớp một lớp và bỏ đợt cũ",t=>{
+  t.mock.timers.enable({apis:["Date"],now:Date.parse("2026-12-26")});
+  const title="CĐ10 - Chủ đề mẫu";
+  const row={...third,title,url:third.url+"/phong-hoc/kiem-tra/100",
+    text:"MI1111E\nGiải tích I\n"+title+"\nTừ ngày 14/12/2026 đến trước ngày 11/01/2027"};
+  const course={name:"Giải tích I",code:"MI1111E",section:"900002"};
+  const parse=(courses=[course])=>readBulletins([row],"2026.1",courses)[0];
+  assert.equal(parse().items[0].due,"2027-01-11T00:00");
+  assert.equal(parse([course,course]).items.length,0);
+  t.mock.timers.setTime(Date.parse("2027-01-11T00:00:00+07:00"));
+  assert.equal(parse().items.length,0);
+});

@@ -1,6 +1,6 @@
 // Runs in Chrome's isolated world, only after the user invokes the action.
 if (!globalThis.radarChat) {
-  const messenger=location.origin!=="https://teams.microsoft.com";
+  const messenger=!["https://teams.microsoft.com","https://teams.cloud.microsoft"].includes(location.origin);
   const bodies=messenger
     ? '[role="row"] [dir="auto"],[data-message-id] [dir="auto"]'
     : '[data-tid="chat-pane-item"] [data-tid="chat-pane-message"]';

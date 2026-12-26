@@ -72,6 +72,10 @@ Tiện ích chỉ xét phần nội dung tin nhắn hiển thị lúc bật và 
 
 ## Nguồn FAMI
 
+Trong **Thi LT**, mở lớp, chọn đúng chủ đề và kiểm tra tiêu đề đang hiển thị trước khi bấm **Nhập lịch thi LT**. Mỗi lượt nhập một chủ đề. Radar dùng kỳ trong hồ sơ và yêu cầu khớp duy nhất một lớp. “Đến trước ngày” là 00:00 đầu ngày đó theo giờ Hà Nội. Không lấy điểm.
+
+Với eHUST, mở chuông, chờ danh sách tải rồi bấm **Nhập thông báo**.
+
 1. Trong Chrome, tải [tiện ích](extension) theo bước 1 ở trên. Nếu đã cài bản Teams, mở `chrome://extensions`, bấm tải lại tiện ích và tải lại [Radar](http://127.0.0.1:3000/).
 2. Mở một tab Radar, vào **Lịch cá nhân → Lớp của tôi**. Lưu đúng kỳ và học phần, ưu tiên điền mã HP. Kỳ 20261 trên FAMI tương ứng 2026.1 trong Radar. Dùng mã lớp **học** trong hồ sơ.
 3. Cùng hồ sơ Chrome, đăng nhập trực tiếp trên [cổng số hóa](https://fami.hust.edu.vn/sohoa/), chọn [Lịch thi](https://fami.hust.edu.vn/sohoa/lich-thi). Khi các dòng cần nhập đã hiện, mở tiện ích Radar → **Nhập lịch thi**. Mỗi lần bấm chỉ đọc một lần, tối đa 100 dòng đang hiển thị. Đóng hộp thoại đang mở ở Radar trước khi nhập.
@@ -90,6 +94,8 @@ Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ 
 - [Bộ ca](tests/cases.md) · [Kịch bản](DEMO.md) · [Sơ đồ CP2](output/cp2/luong.png) · [Kỹ thuật](output/cp2/ky-thuat.md)
 
 ## AI Usage
+
+Codex hỗ trợ nhập Thi LT theo chủ đề, sửa nhận diện chuông eHUST và tên miền teams.cloud.microsoft, kiểm tra trên Chrome.
 
 OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, lịch và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, Messenger, Outlook và ba cổng trường, bộ lọc tin đăng trùng, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
 

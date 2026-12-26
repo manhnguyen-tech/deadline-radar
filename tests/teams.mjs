@@ -14,7 +14,7 @@ const path=resolve(ext,"manifest.json");
 const manifest=JSON.parse(readFileSync(path,"utf8"));
 expect(manifest.permissions).toEqual(["activeTab","scripting"]);
 expect(manifest.host_permissions).toBeUndefined();
-manifest.host_permissions=["https://teams.microsoft.com/*","https://fami.hust.edu.vn/*",
+manifest.host_permissions=["https://teams.cloud.microsoft/*","https://fami.hust.edu.vn/*",
   "https://e.hust.edu.vn/*","https://outlook.office.com/*","https://www.messenger.com/*"];
 writeFileSync(path,JSON.stringify(manifest));
 const ctx=await chromium.launchPersistentContext("",{channel:"chromium",headless:true,
@@ -36,7 +36,7 @@ try {
   await teams.route("**/*",route=>route.fulfill({contentType:"text/html",body:
     '<meta charset="utf-8"><h2 data-tid="chat-header-title">Nhóm thử A</h2><div role="log">'+
     row("Ai nhặt được bút?")+row(task)+'<div hidden>'+row(other)+'</div></div><aside>'+other+'</aside>'}));
-  await teams.goto("https://teams.microsoft.com/v2/");
+  await teams.goto("https://teams.cloud.microsoft/v2/");
   const launch=async(tab=teams)=>{
     await tab.bringToFront();
     const opened=ctx.waitForEvent("page");
@@ -202,6 +202,17 @@ try {
   await chat.locator("h2").evaluate(el=>el.textContent="Nhóm khác");
   await expect(radar.locator(".teams")).toContainText("Đã dừng");
   expect(await radar.evaluate(()=>JSON.stringify(localStorage))).not.toMatch(/Mở lớp mới|Bài tập (8|10|11)/);
+  expect(errors).toEqual([]);
+  const bell=await mock("https://e.hust.edu.vn/students/home",
+    '<div class="ks-uni-portal-noti-popover"><div class="ant-list-item">'+post.replace("tập 7","tập 12")+'</div></div>');
+  await importTab(bell);
+  await expect(feed).toContainText("Bài tập 12");
+  const lt=await mock("https://fami.hust.edu.vn/sohoa/phong-hoc/kiem-tra/100",
+    '<h3>CĐ10 - Chủ đề mẫu</h3><table><tr><td>Mã học phần</td><td>'+examProfile.courses[0].code+
+    '</td></tr><tr><td>Tên học phần</td><td>'+examProfile.courses[0].name+
+    '</td></tr><tr><td>Thời gian thi</td><td>Từ ngày 14/12/2026 đến trước ngày 11/01/2027</td></tr></table>');
+  await importTab(lt,"Nhập lịch thi LT");
+  await expect(feed).toContainText("Thi LT · CĐ10");
   expect(errors).toEqual([]);
   console.log("Web, Outlook and Messenger fixtures passed");
 } finally {await ctx.close();}
