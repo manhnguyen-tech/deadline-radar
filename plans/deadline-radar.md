@@ -39,9 +39,11 @@ Một sinh viên Khoa Toán - Tin, Đại học Bách khoa Hà Nội, muốn bi�
 
 ## 4. Quyết định và kiến trúc
 
-**Đã chốt theo CP1 và trao đổi.** Website tiếng Việt cho HUST, nhập văn bản thủ công, một hồ sơ lưu trên trình duyệt, người dùng duyệt từng thay đổi. Ba thành viên làm cùng một sản phẩm. Bắt đầu bằng mẫu có nhãn, tích hợp Gemini sau khi có khóa. Không chờ API mới làm giao diện và đối chiếu.
+**Phạm vi đề xuất CP1 đã cập nhật.** Sinh viên tắt thông báo nhóm và mở bản tin để duyệt hạn đúng lớp. Bốn nguồn đã chốt gồm FAMI công khai, Teams và Outlook khi được cấp quyền, Messenger qua đoạn chat sinh viên chọn dán. Bản chạy vẫn nhận từng tin theo mẫu, chưa có bản tin tự động hay kết nối trực tiếp. Bản CP1 mô tả mục tiêu, chưa thay đổi luồng demo.
 
-**Kiến trúc đã duyệt.** Một ứng dụng Next.js và TypeScript, một trang, một đường xử lý phía máy chủ khi có Gemini. Không cần cơ sở dữ liệu, tài khoản HUST hoặc đồng bộ trực tiếp sáu nền tảng. Chạy bản cục bộ trên máy demo, dùng tài nguyên hình ảnh và phông chữ cục bộ. Các tên tệp dưới đây là dự kiến.
+**Bản triển khai hiện tại.** Website tiếng Việt cho HUST, nhập văn bản thủ công, một hồ sơ lưu trên trình duyệt, người dùng duyệt từng thay đổi. Ba thành viên làm cùng một sản phẩm. Bắt đầu bằng mẫu có nhãn, tích hợp Gemini sau khi có khóa. Không chờ API mới làm giao diện và đối chiếu.
+
+**Kiến trúc đã duyệt.** Một ứng dụng Next.js và TypeScript, một trang, một đường xử lý phía máy chủ khi có Gemini. Không cần cơ sở dữ liệu, tài khoản HUST hoặc đồng bộ trực tiếp các nguồn. Chạy bản cục bộ trên máy demo, dùng tài nguyên hình ảnh và phông chữ cục bộ. Các tên tệp dưới đây là dự kiến.
 
 | Thành phần | Trách nhiệm và ranh giới |
 |---|---|
@@ -162,7 +164,7 @@ C chuẩn bị dữ liệu công khai đã bỏ thông tin liên hệ hoặc t�
 
 ## 8. Để sau
 
-Đăng nhập HUST, đọc tự động eHUST/FAMI/LMS/Teams/Outlook/Zalo, OCR ảnh, đồng bộ đa thiết bị, xuất lịch, thông báo đẩy, chatbot, quản lý điểm và huấn luyện mô hình. Không xây hệ thống phân quyền, cơ sở dữ liệu hay trang quản trị cho bản thi. Giữ một luồng cốt lõi.
+Đăng nhập HUST, đọc tự động các nguồn chưa được cấp quyền, OCR ảnh, đồng bộ đa thiết bị, xuất lịch, thông báo đẩy, chatbot, quản lý điểm và huấn luyện mô hình. Không xây hệ thống phân quyền, cơ sở dữ liệu hay trang quản trị cho bản thi. Giữ một luồng cốt lõi.
 
 ## 9. Câu hỏi mở không cản trở triển khai
 
