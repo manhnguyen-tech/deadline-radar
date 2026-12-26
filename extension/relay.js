@@ -90,7 +90,7 @@ chrome.runtime.onMessage.addListener((data,sender,reply)=>{
 chrome.runtime.onConnect.addListener(port=>{
   const sender=port.sender;
   if(!sender?.tab || sender.frameId!==0) return port.disconnect();
-  if(port.name==="radar" && ["http://127.0.0.1:3000/","http://127.0.0.1:3030/"].includes(sender.url)) {
+  if(port.name==="radar" && ["http://127.0.0.1:3030/"].includes(sender.url)) {
     dashboards.add(port);
     port.onMessage.addListener(data=>{
       if(data.type==="profile") port.personal=data.personal;

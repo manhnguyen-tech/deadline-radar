@@ -22,7 +22,7 @@ Thanh tổng quan đếm tin trong phiên sau khi gộp bài đăng từ các c�
 
 ## Chạy cục bộ
 
-Dùng Node 24 và npm. Chạy `npm ci`, sau đó `npm run dev`. Mở http://127.0.0.1:3000. Khi trình diễn, dừng máy chủ cũ trước khi chạy `npm run build` rồi `npm start`. Cổng thử nghiệm dùng `npm start -- --port 3030` và [Radar 3030](http://127.0.0.1:3030/). Chỉ mở một tab Radar. Mỗi cổng lưu hồ sơ và lịch riêng.
+Dùng Node 24 và npm. Chạy `npm ci`, sau đó `npm run dev`. Mở http://127.0.0.1:3030. Khi trình diễn, dừng máy chủ cũ trước khi chạy `npm run build` rồi `npm start`. Cổng thử nghiệm dùng `npm start -- --port 3030` và [Radar 3030](http://127.0.0.1:3030/). Chỉ mở một tab Radar. Chỉ dùng một phiên chuẩn ở cổng 3030. Không mở Radar ở cổng khác vì tiện ích sẽ từ chối kết nối.
 
 ## Thử luồng mẫu
 
@@ -80,7 +80,7 @@ Bài trùng tiêu đề và nội dung sau khi chuẩn hóa chữ hoa, chữ th�
 Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Đã thử trên Chrome với tài khoản thật** cho Teams (chat cá nhân), FAMI Thi LT và chuông eHUST. Outlook nhận một thư, gộp lần nhập lại và nhận riêng phần bôi đen. Messenger nhận một tin đang hiện và một tin khi cuộn trong cùng nhóm, sau đó dừng theo dõi thành công. Sau khi sửa bộ đọc, quét lại tin có nhãn “Tin thử Radar —” trong nhóm đã tạo đúng một đề xuất Hạn mới, giữ nguyên câu gốc. Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
 
 1. Trong Chrome, mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển** → **Tải tiện ích đã giải nén** (Load unpacked) → chọn thư mục [extension](extension) chứa manifest.json. Ghim Deadline Radar.
-2. Cùng hồ sơ Chrome, mở đúng một tab [Radar trên máy](http://127.0.0.1:3000/) sau khi cài. Nếu đã mở, tải lại. Chọn hồ sơ mẫu 162345 và đặt lại ví dụ trước khi kết nối.
+2. Cùng hồ sơ Chrome, mở đúng một tab [Radar trên máy](http://127.0.0.1:3030/) sau khi cài. Nếu đã mở, tải lại. Chọn hồ sơ mẫu 162345 và đặt lại ví dụ trước khi kết nối.
 3. Mở [Teams Web](https://teams.microsoft.com/) hoặc [Messenger](https://www.messenger.com/) ở tab khác, vào nhóm thử có ít nhất một tin đang hiển thị. Bấm biểu tượng Radar, kiểm tra đúng tên nhóm rồi chọn **Theo dõi nhóm này**. Nếu sai tên, đóng tiện ích. Không nhập tài khoản vào Radar.
 4. Giữ cả hai tab và nhóm đang mở. Cho một tin thử có cấu trúc như dòng gia hạn ở trên xuất hiện trong nhóm. Bản tin tự nhận đề xuất **Teams Web** hoặc **Messenger**. Không cần dán vào Radar. Xem câu gốc rồi duyệt hoặc bỏ qua. **Dừng theo dõi** ở Radar hoặc trong tiện ích. Dừng sẽ giữ kết quả đã nhận trong phiên để xem lại. Có thể bật nhiều nhóm. Tin được giữ trong phiên Radar, lọc trùng theo nguồn và nội dung.
 
@@ -94,7 +94,7 @@ Trong **Thi LT**, mở lớp, chọn đúng chủ đề và kiểm tra tiêu đ�
 
 Với eHUST, mở chuông, chờ danh sách tải rồi bấm **Nhập thông báo**.
 
-1. Trong Chrome, tải [tiện ích](extension) theo bước 1 ở trên. Nếu đã cài bản Teams, mở `chrome://extensions`, bấm tải lại tiện ích và tải lại [Radar](http://127.0.0.1:3000/).
+1. Trong Chrome, tải [tiện ích](extension) theo bước 1 ở trên. Nếu đã cài bản Teams, mở `chrome://extensions`, bấm tải lại tiện ích và tải lại [Radar](http://127.0.0.1:3030/).
 2. Mở một tab Radar, vào **Lịch cá nhân → Lớp của tôi**. Lưu đúng kỳ và học phần, ưu tiên điền mã HP. Kỳ 20261 trên FAMI tương ứng 2026.1 trong Radar. Dùng mã lớp **học** trong hồ sơ.
 3. Cùng hồ sơ Chrome, đăng nhập trực tiếp trên [cổng số hóa](https://fami.hust.edu.vn/sohoa/), chọn [Lịch thi](https://fami.hust.edu.vn/sohoa/lich-thi). Khi các dòng cần nhập đã hiện, mở tiện ích Radar → **Nhập lịch thi**. Mỗi lần bấm chỉ đọc một lần, tối đa 100 dòng đang hiển thị. Đóng hộp thoại đang mở ở Radar trước khi nhập.
 4. Quay lại Radar. Kiểm tra giờ bắt đầu, phòng nếu có, mã lớp **thi** và dòng nguồn. Duyệt từng việc rồi mới chuyển trang ở FAMI để nhập đợt khác. Lần nhập tiếp theo thay các dòng FAMI trong bản tin. Lịch đã lưu vẫn còn.
@@ -107,8 +107,8 @@ Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ 
 
 - Bỏ thông tin cá nhân trước khi dán. Hồ sơ, hạn đã duyệt và câu dẫn được lưu tại localStorage theo địa chỉ trang. Với tin một dòng, câu dẫn có thể là cả dòng. Bản nháp chỉ ở bộ nhớ trang. Hai lớp mẫu có vùng lưu riêng. Đặt lại chỉ tác động đến lớp mẫu đang mở.
 - Sau khi mở ứng dụng, việc phân tích và duyệt không cần Internet. Để tải lại trang cần máy chủ cục bộ. Liên kết nguồn FAMI cần Internet.
-- `npm test` chạy kiểm thử logic. Mở bản chạy trên cổng 3000, đặt `$env:RADAR_URL='http://127.0.0.1:3000'` trong PowerShell rồi chạy `npx playwright test` với Chrome đã cài. Nếu không đặt biến, bộ thử dùng cổng 3030.
-- Chạy `npx playwright install chromium --no-shell` một lần, sau đó `node tests/teams.mjs` khi Radar đang ở cổng 3000. Bài thử mở Chrome for Testing với hồ sơ tách biệt và dùng ba cổng trường, Outlook, Teams và Messenger mô phỏng. [Bộ mẫu](fixtures/sohoa.ts) dùng ngày giờ quan sát trên cổng số hóa ngày 26/12/2026 với mã lớp giả lập.
+- `npm test` chạy kiểm thử logic. Mở bản chạy trên cổng 3030, đặt `$env:RADAR_URL='http://127.0.0.1:3030'` trong PowerShell rồi chạy `npx playwright test` với Chrome đã cài. Nếu không đặt biến, bộ thử dùng cổng 3030.
+- Chạy `npx playwright install chromium --no-shell` một lần, sau đó `node tests/teams.mjs` khi Radar đang ở cổng 3030. Bài thử mở Chrome for Testing với hồ sơ tách biệt và dùng ba cổng trường, Outlook, Teams và Messenger mô phỏng. [Bộ mẫu](fixtures/sohoa.ts) dùng ngày giờ quan sát trên cổng số hóa ngày 26/12/2026 với mã lớp giả lập.
 - [Bộ ca](tests/cases.md) · [Kịch bản](DEMO.md) · [Sơ đồ CP2](output/cp2/luong.png) · [Kỹ thuật](output/cp2/ky-thuat.md)
 
 ## AI Usage

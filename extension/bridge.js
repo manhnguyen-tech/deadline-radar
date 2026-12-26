@@ -1,6 +1,6 @@
-if (["http://127.0.0.1:3000/","http://127.0.0.1:3030/"].includes(location.href) && window===top) {
+if (["http://127.0.0.1:3030/"].includes(location.href) && window===top) {
   let channel;
-  const target=()=>["http://127.0.0.1:3000/","http://127.0.0.1:3030/"].includes(location.href) && document.getElementById("radar-teams");
+  const target=()=>["http://127.0.0.1:3030/"].includes(location.href) && document.getElementById("radar-teams");
   chrome.runtime.onMessage.addListener((data,sender,reply)=>{
     if(sender.id!==chrome.runtime.id || !["exams","bulletins"].includes(data?.type)) return;
     const el=target();

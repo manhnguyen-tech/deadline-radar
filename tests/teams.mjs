@@ -29,7 +29,7 @@ try {
   const errors=[];
   ctx.on("page",p=>p.on("pageerror",e=>errors.push(e.message)));
   radar.on("pageerror",e=>errors.push(e.message));
-  const address=process.env.RADAR_URL==="http://127.0.0.1:3030"?"http://127.0.0.1:3030/":"http://127.0.0.1:3000/";
+  const address="http://127.0.0.1:3030/";
   await radar.goto(address);
   await radar.getByText("Dùng hồ sơ mẫu").click();
   await expect(radar.locator("#radar-teams")).toHaveCount(1);
