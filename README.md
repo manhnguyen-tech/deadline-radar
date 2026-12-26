@@ -60,7 +60,7 @@ Mở một tab [Deadline Radar trên máy](http://127.0.0.1:3030/) và [thử ba
 | Tool | Used for |
 |---|---|
 | OpenAI Codex | Hỗ trợ lập kế hoạch, xây dựng giao diện, viết bộ lọc theo lớp, xử lý hạn trùng và xung đột, duyệt từng mục, nhận hàng loạt và hoàn tác. |
-| OpenAI Codex | Hỗ trợ viết tiện ích cho Teams, Messenger, Outlook và các cổng trường, nhập lịch thi FAMI, theo dõi nhiều tab, tạo dữ liệu mẫu, kiểm thử trên Chrome, sửa lỗi và soạn tài liệu CP3. |
+| OpenAI Codex | Hỗ trợ viết tiện ích cho Teams, Messenger, Outlook và các cổng trường, nhập lịch thi FAMI, tự mở nguồn đã lưu, theo dõi nhiều tab, tạo dữ liệu mẫu, kiểm thử trên Chrome, sửa lỗi và soạn tài liệu CP3. |
 | UI/UX Pro Max (bộ hướng dẫn dùng với Codex) | Hỗ trợ thiết kế và rà soát bố cục bản tin, bảng duyệt và lịch trên điện thoại và máy tính. |
 
 **AI trong sản phẩm.** Bản dự thi không gọi Gemini hay mô hình AI nào. Radar xử lý tin bằng quy tắc trên trình duyệt. Người dùng xem câu gốc rồi duyệt từng mục hoặc bấm **Nhận các mục rõ ràng**. Mục thiếu căn cứ và xung đột không được ghi hàng loạt. Có thể hoàn tác lần ghi gần nhất trong phiên đang mở.
@@ -134,7 +134,11 @@ Mỗi dòng một tin, tối đa 6.000 ký tự mỗi lượt, bỏ qua dòng tr
 
 ### Cập nhật trực tiếp trên Chrome
 
-Dùng tiện ích 0.4.0, một tab Radar với hồ sơ cá nhân và một tab riêng cho mỗi nguồn hoặc nhóm. Bấm tiện ích trên từng tab rồi chọn **Theo dõi**. Radar hiện trạng thái, giờ kiểm tra và nút dừng riêng. Số báo tính từ lần bạn xóa số báo trước. Chọn **Bật thông báo Chrome** nếu muốn nhận cảnh báo khi Radar ở nền. Cảnh báo chỉ có số tin và số hạn cần duyệt. Việc lưu lịch vẫn cần xác nhận.
+Tải lại tiện ích 0.5.0 tại chrome://extensions. Lần đầu mở từng nguồn, bấm tiện ích, chọn **Tự mở và theo dõi khi vào Radar** và cấp quyền cho trang đó. Chrome lưu địa chỉ và tên nhóm nếu có trong bộ nhớ cục bộ của tiện ích. Dùng hồ sơ Chrome riêng, không dùng chung máy với tài khoản khác. Địa chỉ có chuỗi truy vấn và thư riêng lẻ không có lựa chọn lưu.
+
+Khi mở lại đúng một tab http://127.0.0.1:3030/ với hồ sơ cá nhân, Radar dùng lại tab cùng địa chỉ trong cửa sổ đó hoặc mở tab nền. Radar chờ tối đa 20 giây để nhận diện trang, chỉ đọc chat nếu khớp cả địa chỉ và tên nhóm. Nếu cần, đăng nhập, mở đúng nhóm rồi tải lại Radar. Các nhóm dùng chung một địa chỉ chỉ lưu được một nhóm. Bấm tiện ích tại Radar để bỏ chọn nguồn cho lần sau. Có thể thu hồi quyền trang trong Chrome. Muốn dùng một lần, chọn **Theo dõi** tại nguồn.
+
+ Radar hiện trạng thái, giờ kiểm tra và nút dừng riêng. Số báo tính từ lần bạn xóa số báo trước. Chọn **Bật thông báo Chrome** nếu muốn nhận cảnh báo khi Radar ở nền. Cảnh báo chỉ có số tin và số hạn cần duyệt. Việc lưu lịch vẫn cần xác nhận.
 
 | Tab đang theo dõi | Phạm vi và tần suất |
 |---|---|
@@ -161,7 +165,7 @@ Bài trùng tiêu đề và nội dung sau khi chuẩn hóa chữ hoa, chữ th�
 
 ### Thử Teams Web trên Chrome
 
-Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Trong lần kiểm tra CP3, đội dùng hồ sơ Chrome tách biệt với giao diện mô phỏng, chưa xác minh trên tài khoản thật.** Bộ thử kiểm tra nhận tin, gộp tin trùng, theo dõi nhiều nguồn và dừng từng tab. Bản sao tạm của tiện ích có quyền truy cập các trang giả lập. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích.
+Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Trong lần kiểm tra CP3, đội dùng hồ sơ Chrome tách biệt với giao diện mô phỏng, chưa xác minh trên tài khoản thật.** Bộ thử kiểm tra nhận tin, gộp tin trùng, theo dõi nhiều nguồn và dừng từng tab. Bản sao tạm của tiện ích có quyền truy cập các trang giả lập. Chế độ một lần dùng activeTab. Tự mở cần quyền truy cập lâu dài trên từng trang đã chọn.
 
 1. Trong Chrome, mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển** → **Tải tiện ích đã giải nén** (Load unpacked) → chọn thư mục [extension](extension) chứa manifest.json. Ghim Deadline Radar.
 2. Cùng hồ sơ Chrome, mở đúng một tab [Radar trên máy](http://127.0.0.1:3030/) sau khi cài. Nếu đã mở, tải lại. Chọn hồ sơ mẫu 162345 và đặt lại ví dụ trước khi kết nối.

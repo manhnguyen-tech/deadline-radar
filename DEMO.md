@@ -50,4 +50,4 @@ Dán hai dòng tự tạo từ [ca kiểm thử lịch](tests/calendar.spec.ts) 
 
 Kết thúc pitch thực tế **chưa đo**. Diễn tập hỏi đáp **chưa đo**. Đọc thành tiếng cùng thao tác thật, đo riêng hai phần, thử HDMI và quay video dự phòng 1–2 phút.
 
-**Hỏi đáp về nguồn (5:00–7:00).** Mở bản thử với dữ liệu tự tạo, chỉ trạng thái từng tab và nút dừng riêng. Teams, Messenger, Outlook cập nhật theo nội dung hiển thị. Các tab trường ở nền làm mới theo chu kỳ 2–5 phút. Thi LT lấy hạn trên tài liệu đã mở. Không chiếu hộp thư hoặc nhóm thật. Khi mất mạng, dùng ví dụ tự tạo và nói rõ đây là dữ liệu mẫu.
+**Hỏi đáp về nguồn (5:00–7:00).** Nói “Mỗi lần mở Radar, các nguồn tôi chọn sẽ tự kết nối”. Tải lại Radar trên hồ sơ cá nhân thử nghiệm có nguồn giả lập đã lưu, chỉ vào bản tin. Nếu cần đăng nhập, chuyển sang ví dụ tự tạo và công khai đây là dữ liệu dự phòng. Mở bản thử với dữ liệu tự tạo, chỉ trạng thái từng tab và nút dừng riêng. Teams, Messenger, Outlook cập nhật theo nội dung hiển thị. Các tab trường ở nền làm mới theo chu kỳ 2–5 phút. Thi LT lấy hạn trên tài liệu đã mở. Không chiếu hộp thư hoặc nhóm thật. Khi mất mạng, dùng ví dụ tự tạo và nói rõ đây là dữ liệu mẫu.

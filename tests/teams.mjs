@@ -16,11 +16,15 @@ writeFileSync(watchPath,readFileSync(watchPath,"utf8").replace("minutes*60000",
   '(url.endsWith("/students/refresh")?900:minutes*60000)'));
 const path=resolve(ext,"manifest.json");
 const manifest=JSON.parse(readFileSync(path,"utf8"));
-expect(manifest.permissions).toEqual(["activeTab","scripting"]);
+expect(manifest.permissions).toEqual(["activeTab","scripting","storage"]);
 expect(manifest.host_permissions).toBeUndefined();
-manifest.host_permissions=["https://teams.cloud.microsoft/*","https://fami.hust.edu.vn/*",
+manifest.host_permissions=["http://127.0.0.1/*","https://teams.cloud.microsoft/*","https://fami.hust.edu.vn/*",
   "https://e.hust.edu.vn/*","https://outlook.office.com/*","https://www.messenger.com/*"];
+manifest.optional_host_permissions=manifest.optional_host_permissions.filter(h=>!manifest.host_permissions.includes(h));
 writeFileSync(path,JSON.stringify(manifest));
+// Chrome can navigate a worker-created tab before Playwright attaches its route.
+const relayPath=resolve(ext,"relay.js");
+writeFileSync(relayPath,readFileSync(relayPath,"utf8").replace("active:false,windowId","active:false,url:'about:blank',windowId"));
 const ctx=await chromium.launchPersistentContext("",{channel:"chromium",headless:true,
   args:["--disable-extensions-except="+ext,"--load-extension="+ext]});
 try {
@@ -272,4 +276,39 @@ try {
   await expect(radar.locator(".teams")).toContainText("Đã đóng tab");
   expect(errors).toEqual([]);
   console.log("Topic list, bell, scheduled background refresh and reconnect passed");
+  for(const tab of [news,chat,inbox]) {
+    const ui=await launch(tab);
+    await ui.locator("input").check();
+    await expect(ui.locator("#status")).toContainText("Đã lưu");
+    await ui.close();
+  }
+  await ctx.route("https://outlook.office.com/**",route=>route.fulfill({contentType:"text/html",body:
+    '<div data-app-section="MessageList"><div role="listbox"><div role="option">T<br>Ban tin<br>Auto Inbox<br>12:30<br>Tin đầu</div></div></div>'}));
+  await inbox.close();
+  const opening=ctx.waitForEvent("page");
+  await radar.reload();
+  const reopened=await opening;
+  await reopened.goto(inbox.url());
+  await expect(feed).toContainText("Auto Inbox",{timeout:10000});
+  await expect(feed).toContainText("Bài tập 23");
+  await expect(feed).toContainText("Bài tập 26");
+  expect(ctx.pages().filter(p=>p.url()===news.url())).toHaveLength(1);
+  await worker.evaluate(()=>chrome.storage.local.set({"source:https://e.hust.edu.vn/students/login-test":{url:"https://e.hust.edu.vn/students/login-test",title:""}}));
+  const loginTab=ctx.waitForEvent("page");
+  await radar.reload();
+  const login=await loginTab;
+  await login.route("**/*",r=>r.fulfill({contentType:"text/html",body:'<input type="password">'}));
+  await login.goto("https://e.hust.edu.vn/students/login-test");
+  await expect(radar.locator(".teams")).toContainText("Cần đăng nhập");
+  const manage=await launch(radar);
+  await expect(manage.locator("input")).toHaveCount(4);
+  for(const box of await manage.locator("input").all()) {
+    await box.uncheck();
+    await expect(box).toBeEnabled();
+  }
+  await radar.reload();
+  await expect(radar.locator("#radar-teams")).toHaveCount(1);
+  await expect(radar.locator(".teams")).toHaveCount(0);
+  expect(errors).toEqual([]);
+  console.log("Saved sources restored, reused and disabled");
 } finally {await ctx.close();}

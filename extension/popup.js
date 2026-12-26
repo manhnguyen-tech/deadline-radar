@@ -1,8 +1,42 @@
 const statusLine=document.querySelector("#status");
 const button=document.querySelector("button");
+async function remember(url,title="",saved=false) {
+  if(url.username || url.password || url.search && !saved) return;
+  const key="source:"+url.href;
+  const label=document.createElement("label");
+  const box=document.createElement("input");
+  box.type="checkbox";
+  box.checked=!!(await chrome.storage.local.get(key))[key];
+  label.style.display="block";
+  label.append(box,saved?(title || url.host)+ " · "+url.pathname:"Tự mở và theo dõi khi vào Radar");
+  label.style.overflowWrap="anywhere";
+  document.body.append(label);
+  box.onchange=async()=>{
+    box.disabled=true;
+    try {
+      if(box.checked) {
+        if(!await chrome.permissions.request({origins:[url.origin+"/*"]})) throw Error();
+        await chrome.storage.local.set({[key]:{url:url.href,title}});
+        statusLine.textContent="Đã lưu trên Chrome này. Mở lại Radar với hồ sơ cá nhân để tự kết nối.";
+      } else {
+        await chrome.storage.local.remove(key);
+        statusLine.textContent="Đã tắt tự mở. Phiên đang theo dõi vẫn tiếp tục đến khi bạn dừng.";
+      }
+    } catch {
+      box.checked=!box.checked;
+      statusLine.textContent="Không đổi được lựa chọn. Kiểm tra quyền truy cập trang trong Chrome.";
+    } finally {box.disabled=false;}
+  };
+}
 async function init() {
   const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
   const url=new URL(tab.url || "about:blank");
+  if(url.href==="http://127.0.0.1:3030/") {
+    const sources=Object.entries(await chrome.storage.local.get(null)).filter(([k])=>k.startsWith("source:"));
+    statusLine.textContent=sources.length?"Nguồn tự mở trên Chrome này. Bỏ chọn để tắt.":"Mở từng nguồn, bấm tiện ích rồi chọn Tự mở và theo dõi.";
+    for(const [,s] of sources) await remember(new URL(s.url),s.title,true);
+    return;
+  }
   const fami=url.origin==="https://fami.hust.edu.vn" && /^\/sohoa(?:\/|$)/.test(url.pathname);
   const exams=fami && /^\/sohoa\/lich-thi\/?$/.test(url.pathname);
   const lt=fami && /^\/sohoa\/phong-hoc\/kiem-tra\/\d+\/?$/.test(url.pathname);
@@ -31,7 +65,10 @@ async function init() {
         try {render(await command(state.active?"stop":"start"));} catch {watch.disabled=false;failed();}
       };
     }
-    if(watch.isConnected) render(await command("check"));
+    if(watch.isConnected) {
+      render(await command("check"));
+      if(!mail || /^\/mail\/(?:\d+\/)?(?:inbox\/?)?$/i.test(url.pathname)) await remember(url);
+    }
     button.hidden=false;
     button.textContent=topics?"Nhập danh sách chủ đề":lt?"Nhập lịch thi LT":exams?"Nhập lịch thi":mail?"Nhập thư":"Nhập thông báo";
     button.onclick=async()=>{
@@ -81,7 +118,9 @@ async function init() {
       try { show(await invoke(state.next)); } catch { failed(); }
     };
   }
-  show(await invoke("check"));
+  const state=await invoke("check");
+  show(state);
+  if(state.title) await remember(url,state.title);
 }
 function failed() {
   button.hidden=true;

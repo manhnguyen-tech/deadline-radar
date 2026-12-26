@@ -156,7 +156,7 @@ Bản hiện tại chưa gọi AI. Nhóm dự kiến dùng Gemini để trích h
 ### Sau CP2 đến CP3
 
 - [x] 0.4.0 dùng quyền activeTab để theo dõi nhiều tab cùng lúc qua extension/relay.js, extension/watch.js và lib/useSources.ts. Bật và dừng từng nguồn, hiện số báo, giờ kiểm tra, cảnh báo Chrome tùy chọn. Thư đến lấy trích đoạn. Trang trường làm mới ở nền sau 2–5 phút, trừ tài liệu Thi LT. Dán văn bản vẫn thủ công.
-- [ ] Kiểm tra lại phiên đồng thời 0.4.0 trên Chrome thật sau khi tải lại tiện ích. Xem hướng dẫn trong README.md.
+- [ ] Kiểm tra lại phiên đồng thời 0.5.0 trên Chrome thật sau khi tải lại tiện ích. Xem hướng dẫn trong README.md.
 
 - [x] Bản 0.3.1 nhập từng chủ đề Thi LT, đọc danh sách chuông eHUST và hỗ trợ Teams trên teams.cloud.microsoft. Kiểm thử bằng dữ liệu tự tạo trong tests/teams.mjs.
 
@@ -372,3 +372,5 @@ Không có câu hỏi làm đổi hướng kế hoạch. Nếu nhận hàng lo�
 - [ ] Đối chiếu tên đội, mô tả, `AI Usage` và `Pre-existing Code & Templates` với mẫu BTC. Kiểm tra `git status --short`, tệp môi trường, khóa và dữ liệu riêng trước khi công khai.
 - [ ] Người có quyền đẩy bản chốt lên repo của đội. Mở repo trong cửa sổ ẩn danh, kiểm tra README, tài liệu và so sánh SHA commit trên GitHub với `git rev-parse HEAD`. Không ghi đè lịch sử.
 - [ ] Đội gửi form CP3, lưu xác nhận và kiểm tra đủ CP1, CP2, CP3 trước **15:30**. BTC chỉ chấm commit cuối trước 15:30 dù form đóng lúc 15:35. Dùng đúng bản đã nộp khi trình chiếu.
+
+- [x] 0.5.0 lưu từng nguồn trong Chrome, xin quyền theo trang, khôi phục khi mở Radar cá nhân và kiểm tra tên nhóm. Xem extension/popup.js, extension/relay.js và tests/teams.mjs.

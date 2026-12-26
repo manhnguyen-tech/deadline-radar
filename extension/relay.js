@@ -93,7 +93,10 @@ chrome.runtime.onConnect.addListener(port=>{
   if(port.name==="radar" && ["http://127.0.0.1:3030/"].includes(sender.url)) {
     dashboards.add(port);
     port.onMessage.addListener(data=>{
-      if(data.type==="profile") port.personal=data.personal;
+      if(data.type==="profile" && !port.personal) {
+        port.personal=data.personal;
+        if(port.personal) restore(port);
+      }
       if(data.type==="stop" && jobs.get(data.id)?.dashboard===port) finish(jobs.get(data.id));
       if(data.type==="count") chrome.action.setBadgeText({text:data.count?String(data.count):""}).catch(()=>{});
     });
@@ -120,3 +123,53 @@ chrome.runtime.onConnect.addListener(port=>{
   });
   port.postMessage({type:"ready"});
 });
+
+async function restore(dashboard) {
+  const current=()=>dashboards.size===1 && dashboards.has(dashboard);
+  const saved=await chrome.storage.local.get(null);
+  let placeholder=-1;
+  for(const [key,source] of Object.entries(saved)) {
+    if(!key.startsWith("source:") || !current()) continue;
+    const {url,title}=source;
+    const origin=new URL(url).origin;
+    const settings=title?{name:origin.includes("teams.")?"Teams":"Messenger"}:config(url);
+    if(!settings) continue;
+    const job={...settings,id:placeholder--,dashboard,url,token:crypto.randomUUID()};
+    resume().catch(()=>{
+      if(current() && job.id<0) {
+        emit(job,"start");
+        emit(job,"stop",{reason:"Kiểm tra đăng nhập, quyền truy cập hoặc nhóm đã lưu rồi tải lại Radar"});
+      }
+    });
+    async function resume() {
+      if(!await chrome.permissions.contains({origins:[origin+"/*"]})) throw Error();
+      const tabs=await chrome.tabs.query({windowId:dashboard.sender.tab.windowId});
+      if(!current()) return;
+      const tab=tabs.find(t=>t.url===url || t.pendingUrl===url) ??
+        await chrome.tabs.create({url,active:false,windowId:dashboard.sender.tab.windowId});
+      const until=Date.now()+20000;
+      while(current() && Date.now()<until) {
+        if(jobs.has(tab.id)) break;
+        const live=await chrome.tabs.get(tab.id);
+        if(live.status==="complete" && !live.pendingUrl && live.url!==url && live.url!=="about:blank" && !title) throw Error();
+        if(live.status==="complete" && live.url===url && !live.pendingUrl) {
+          if(!current() || jobs.has(tab.id)) break;
+          if(!title) {
+            job.id=tab.id;
+            start(job);
+            try {await attach(job);} catch {finish(job,lost);}
+            return;
+          }
+          const target={tabId:tab.id};
+          await chrome.scripting.executeScript({target,files:["chat.js"]});
+          if(!current()) return;
+          const [result]=await chrome.scripting.executeScript({target,
+            func:source=>globalThis.radarChat(source),args:[source]});
+          if(result?.result) break;
+        }
+        await new Promise(resolve=>setTimeout(resolve,500));
+      }
+      if(!jobs.has(tab.id)) throw Error();
+    }
+  }
+}

@@ -46,8 +46,14 @@ if (!globalThis.radarChat) {
     controller.abort();
     port.disconnect();
   }
-  const active=()=>({message:"Đang theo dõi “"+session.title+"”. Giữ nguyên nhóm và mở tab Radar.",next:"stop"});
+  const active=()=>({title:session.title,message:"Đang theo dõi “"+session.title+"”. Giữ nguyên nhóm và mở tab Radar.",next:"stop"});
   globalThis.radarChat=async action=>{
+    if(typeof action==="object") {
+      if(location.href!==action.url) return false;
+      const state=await globalThis.radarChat("check");
+      if(state.next!=="start" || pending.title!==action.title) return false;
+      return (await globalThis.radarChat("start")).next==="stop";
+    }
     if(action==="stop") {
       stop();
       return {message:"Đã dừng theo dõi."};
@@ -63,7 +69,7 @@ if (!globalThis.radarChat) {
         items[0]?.closest('[data-tid="chat-pane-item"]')?.parentElement;
       if(!header || !anchor || anchor===document.body || items.some(item=>!anchor.contains(item))) return {message:"Chưa nhận diện được nhóm hoặc tin nhắn. Mở nhóm có tin đang hiển thị hoặc dán tin vào Radar."};
       pending={header,anchor,title:header.innerText.trim(),row:selected(),url:location.href};
-      return {message:"“"+pending.title+"” · Chỉ dùng với nhóm thử được phép. Tin hiển thị có dấu hiệu về hạn sẽ chuyển sang Radar trên máy này. Không gửi lên AI. Đổi nhóm sẽ dừng.",next:"start"};
+      return {title:pending.title,message:"“"+pending.title+"” · Chỉ dùng với nhóm thử được phép. Tin hiển thị có dấu hiệu về hạn sẽ chuyển sang Radar trên máy này. Không gửi lên AI. Đổi nhóm sẽ dừng.",next:"start"};
     }
     if(action!=="start" || !matches(pending)) return {message:"Nhóm đã thay đổi. Mở lại tiện ích để chọn."};
     const lock=pending;

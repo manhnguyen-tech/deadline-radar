@@ -1,10 +1,44 @@
 {
   "manifest_version": 3,
   "name": "Deadline Radar · Tin sinh viên HUST",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Theo dõi các tab FAMI, Quản lý đào tạo, eHUST, Outlook, Teams và Messenger bạn chọn.",
-  "permissions": ["activeTab", "scripting"],
-  "action": {"default_title": "Deadline Radar", "default_popup": "popup.html"},
-  "background": {"service_worker": "relay.js"},
-  "content_scripts": [{"matches":["http://127.0.0.1/*"], "include_globs":["http://127.0.0.1:3030/"], "js":["bridge.js"]}]
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Deadline Radar",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "relay.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "include_globs": [
+        "http://127.0.0.1:3030/"
+      ],
+      "js": [
+        "bridge.js"
+      ]
+    }
+  ],
+  "optional_host_permissions": [
+    "https://fami.hust.edu.vn/*",
+    "https://e.hust.edu.vn/*",
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+    "https://outlook.live.com/*",
+    "https://outlook.cloud.microsoft/*",
+    "https://teams.microsoft.com/*",
+    "https://teams.cloud.microsoft/*",
+    "https://www.messenger.com/*",
+    "https://messenger.com/*",
+    "https://www.facebook.com/*"
+  ]
 }
