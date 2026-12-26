@@ -4,16 +4,18 @@ import type { Notice } from "./feed";
 import { extract } from "./extract";
 import { mergeBulletins,readBulletins } from "./bulletins";
 
-type Session={active:boolean;chat:string;notices:Notice[]};
-const empty:Session={active:false,chat:"",notices:[]};
+type Connection={id:number;name:string;active:boolean;status:string;time:string;count:number};
+const clock=()=>new Date().toLocaleTimeString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"});
 
 export function useSources(profile:Profile|null) {
   const ref=useRef<HTMLDivElement>(null);
   const key=useMemo(()=>crypto.randomUUID(),[profile]);
-  const [session,setSession]=useState(empty);
+  const [connections,setConnections]=useState<Connection[]>([]);
+  const [notices,setNotices]=useState<Notice[]>([]);
   const [bulletins,setBulletins]=useState<ReturnType<typeof readBulletins>>([]);
   useEffect(()=>{
-    setSession(empty);
+    setConnections([]);
+    setNotices([]);
     setBulletins([]);
     const element=ref.current;
     if(!profile || !element) return;
@@ -28,19 +30,44 @@ export function useSources(profile:Profile|null) {
       setBulletins(last=>mergeBulletins(last,incoming));
       event.preventDefault();
     }
-    let chat="";
+    const live=new Map<number,Connection>();
+    function update(connection:Connection) {
+      live.set(connection.id,connection);
+      setConnections([...live.values()]);
+    }
     function receive(event:Event) {
       if(!(event instanceof CustomEvent) || typeof event.detail!=="string") return;
       let data;
       try {data=JSON.parse(event.detail);} catch {return;}
-      if(data?.type==="start") {
-        chat=data.chat==="Messenger"?"Messenger":"Teams";
-        const source=chat;
-        setSession(last=>({active:true,chat:source,notices:last.notices.filter(n=>!n.id.startsWith(source+"-"))}));
-      } else if(data?.type==="stop") {
-        chat="";
-        setSession(last=>last.active ? {...last,active:false} : last);
-      } else if(chat && data?.type==="batch" && Array.isArray(data.messages)) {
+      if(data?.type==="stop" && !data.id) {
+        for(const c of live.values()) if(c.active) update({...c,active:false,status:"Mất kết nối · Bật lại"});
+        return;
+      }
+      if(!Number.isSafeInteger(data?.id)) return;
+      const id=data.id, time=clock();
+      if(data.type==="start" && typeof data.chat==="string") {
+        update({id,name:data.chat,active:true,status:"Đang theo dõi",count:0,time});
+        return;
+      }
+      const c=live.get(id);
+      if(!c?.active) return;
+      if(data.type==="stop") {
+        update({...c,active:false,status:String(data.reason || "Đã dừng theo dõi")});
+      } else if(data.type==="ping") {
+        update({...c,time,status:data.offline?"Mất mạng":"Đang theo dõi"});
+      } else if(data.type==="scan" && element?.dataset.exams==="true" && Array.isArray(data.rows)) {
+        const rows=data.rows.slice(0,100);
+        const status=String(data.issue || "Đang theo dõi");
+        if(rows.length) {
+          if(data.exams) element.dispatchEvent(new CustomEvent("radar-exams",{detail:JSON.stringify(rows)}));
+          else {
+            const incoming=readBulletins(rows,term,profile?.courses);
+            setBulletins(last=>mergeBulletins(last,incoming));
+          }
+        }
+        update({...c,time,status,count:data.count ?? rows.length});
+      } else if(data.type==="batch" && Array.isArray(data.messages)) {
+        const chat=c.name;
         const incoming:Notice[]=[];
         for(const text of data.messages.slice(0,100)) {
           if(typeof text!=="string" || !text.trim() || text.length>6000) continue;
@@ -49,7 +76,8 @@ export function useSources(profile:Profile|null) {
           incoming.push({...parsed,text,id:chat+"-"+crypto.randomUUID(),method:chat+" · Theo quy tắc",
             items:parsed.items.map(item=>({...item,source:chat==="Teams"?"Teams Web":chat}))});
         }
-        setSession(last=>last.active ? {...last,notices:[...last.notices,...incoming].slice(0,200)} : last);
+        setNotices(last=>[...last,...incoming.filter(n=>!last.some(old=>old.method===n.method && old.text===n.text))].slice(-500));
+        update({...c,count:c.count+incoming.length,time});
       }
     }
     element.addEventListener("radar-import",receive);
@@ -59,7 +87,7 @@ export function useSources(profile:Profile|null) {
       element.removeEventListener("radar-bulletins",importPosts);
     };
   },[profile]);
-  const status=session.chat && session.chat+(session.active?" · Đang theo dõi nhóm đã chọn":" · Đã dừng theo dõi");
-  const count=session.notices.filter(n=>n.id.startsWith(session.chat+"-")).length;
-  return {...session,status,count,bulletins,ref,key,stop:()=>document.dispatchEvent(new Event("radar-stop"))};
+  const active=connections.filter(c=>c.active);
+  return {connections,active:active.length>0,chat:[...new Set(active.map(c=>c.name))].join(", "),
+    notices,bulletins,ref,key,stop:(id:number)=>document.dispatchEvent(new CustomEvent("radar-stop",{detail:id}))};
 }

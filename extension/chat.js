@@ -76,7 +76,7 @@ if (!globalThis.radarChat) {
     });
     if(!ready || !matches(lock)) {
       port.disconnect();
-      return {message:"Hãy mở đúng một tab Radar có hồ sơ, tải lại sau khi cài tiện ích và dừng phiên trước nếu có."};
+      return {message:"Hãy mở đúng một tab Radar có hồ sơ, tải lại Radar sau khi cài tiện ích."};
     }
     const seen=new Set();
     const controller=new AbortController();
@@ -95,10 +95,11 @@ if (!globalThis.radarChat) {
           !/hạn|deadline|nộp|đăng ký|dời lịch|thứ |tối mai|ngày mai|\d{1,2}[:h/]\d{1,2}|\b(?:han nop|nop bai|gia han|dang ky|dl)\b/iu.test(text.normalize("NFC"))) continue;
         seen.add(text);
         messages.push(text);
-        if(seen.size>=100) break;
+        if(seen.size>500) seen.delete(seen.values().next().value);
+        if(messages.length===100) {port.postMessage({type:"batch",messages:messages.splice(0)});}
       }
       if(messages.length) port.postMessage({type:"batch",messages});
-      if(seen.size>=100) stop();
+
     }
     function queue() {
       if(!queued) {queued=true;setTimeout(scan,250);}
@@ -111,7 +112,7 @@ if (!globalThis.radarChat) {
     });
     session={...lock,observer,controller,port,timer:setInterval(()=>{
       if(!matches(lock)) return stop();
-      port.postMessage({type:"ping"});
+      port.postMessage({type:"ping",offline:!navigator.onLine});
     },20000)};
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,
       attributeFilter:["aria-selected","aria-hidden"]});

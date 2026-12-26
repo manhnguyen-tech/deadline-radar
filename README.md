@@ -7,10 +7,10 @@ Sinh viên HUST chọn lớp, dán thông báo và kiểm tra hạn phù hợp t
 | Tính năng | Ứng dụng tự làm | Sinh viên thao tác |
 |---|---|---|
 | Hồ sơ HUST | Mở lại hồ sơ đã lưu, phát hiện trùng mã lớp | Nhập hoặc sửa khóa, khoa, kỳ, học phần, mã lớp. Thêm, bỏ hoặc hoàn tác bỏ lớp |
-| Teams Web và Messenger thử nghiệm | Lọc tin đang hiển thị, nhận tin mới, dừng khi phát hiện đổi nhóm | Cài tiện ích, bật theo dõi trên một nhóm được phép, giữ hai tab mở, dừng khi muốn |
+| Teams Web và Messenger thử nghiệm | Lọc tin đang hiển thị, nhận tin mới, dừng khi phát hiện đổi nhóm | Cài tiện ích, bật từng nhóm trong tab riêng, giữ các tab mở, dừng khi muốn |
 | FAMI Số hóa | Lọc lịch thi sắp tới theo kỳ và học phần, đối chiếu lịch đã lưu | Đăng nhập tại FAMI, mở Lịch thi, bấm Nhập lịch thi trong tiện ích Chrome và duyệt ở Radar |
-| FAMI Số hóa, Quản lý đào tạo, eHUST | Gộp tin đăng lại và giữ liên kết đối chiếu | Mở thông báo hoặc chọn nội dung, bấm Nhập thông báo |
-| Outlook Web | Đọc nội dung một thư hoặc phần bôi đen | Mở thư rồi bấm Nhập thư |
+| FAMI Số hóa, Quản lý đào tạo, eHUST | Gộp tin đăng lại và giữ liên kết đối chiếu | Theo dõi tab hoặc bấm Nhập thông báo |
+| Outlook Web | Theo dõi trích đoạn Hộp thư đến | Bật theo dõi hoặc mở thư rồi bấm Nhập thư |
 | Văn bản tự nhập | Tách từng dòng sau khi bấm phân tích | Bỏ dữ liệu riêng, dán và bấm Phân tích |
 | Bản tin | Đọc theo quy tắc, lọc lớp, vai trò, tách tin cần xác minh, ngoài lề và không áp dụng | Mở xem lý do, đối chiếu câu gốc, xác minh tin chưa rõ |
 | Hạn mới, gia hạn | Gộp trùng, so sánh hai hạn, chặn xung đột | Sửa ngày giờ, nơi thực hiện, duyệt từng việc hoặc bỏ qua |
@@ -48,13 +48,28 @@ Mỗi dòng một tin, tối đa 6.000 ký tự mỗi lượt, bỏ qua dòng tr
 
 **Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Bộ đọc tách nhãn “Thông báo”, “Nhắc hạn”, “Deadline” hoặc “Tin thử Radar” trước tên môn nếu có dấu hai chấm hoặc gạch ngang, và chấp nhận cả “hạn nộp”. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Radar không nhận thông tin đăng nhập của trường. Các nguồn được nhập bằng tiện ích Chrome hoặc dán tay. Không dùng Microsoft Graph.
 
+## Cập nhật trực tiếp trên Chrome
+
+Dùng tiện ích 0.4.0, một tab Radar với hồ sơ cá nhân và một tab riêng cho mỗi nguồn hoặc nhóm. Bấm tiện ích trên từng tab rồi chọn **Theo dõi**. Radar hiện trạng thái, giờ kiểm tra và nút dừng riêng. Số báo tính từ lần bạn xóa số báo trước. Chọn **Bật thông báo Chrome** nếu muốn nhận cảnh báo khi Radar ở nền. Cảnh báo chỉ có số tin và số hạn cần duyệt. Việc lưu lịch vẫn cần xác nhận.
+
+| Tab đang theo dõi | Phạm vi và tần suất |
+|---|---|
+| FAMI Số hóa | Thông báo, Lịch thi hoặc danh sách Thi LT, mỗi tab nền làm mới sau khoảng 5 phút. Danh sách Thi LT chỉ có tên chủ đề. Tab tài liệu theo dõi hạn khi trang thay đổi, không tự tải lại để tránh làm gián đoạn thi. |
+| Quản lý đào tạo | Danh sách hoặc bài đang mở, khoảng 5 phút khi ở nền |
+| eHUST | Chuông thông báo, khoảng 2 phút khi ở nền |
+| Outlook | Tiêu đề và trích đoạn của tối đa 50 thư trong danh sách Hộp thư đến khi giao diện thay đổi. Mở riêng thư để nhập toàn văn. |
+| Teams, Messenger | Tin hiển thị có dấu hiệu hạn khi chat thay đổi, mỗi nhóm một tab |
+| Văn bản | Dán và bấm Phân tích như trước |
+
+Các tab được theo dõi khi trang thay đổi. Chu kỳ trên là mục tiêu cho trang trường ở nền. Không tự tải lại khi có thao tác nhập liệu. Chrome có thể làm chậm hoặc tạm ngưng tab. Đổi URL, nhóm, hồ sơ, đóng tab hoặc tải lại Radar có thể ngắt kết nối. Khi đó đăng nhập lại nếu cần rồi bật lại theo dõi. Tiện ích không chạy khi Chrome đóng.
+
 ## Nhập tin từ các cổng trường và Outlook
 
 Sau khi [cài tiện ích](#thử-teams-web-trên-chrome), mở đúng một tab Radar, lưu **hồ sơ cá nhân** và đóng bảng duyệt. Đăng nhập tại nguồn nếu cần. Trong tab nguồn, chờ nội dung hiện đầy đủ, bấm Radar rồi chọn **Nhập thông báo** hoặc **Nhập thư**. Bôi đen đoạn cần nhập trước khi mở tiện ích nếu giao diện không khớp, có nhiều thư đang mở hoặc muốn chỉ lấy một phần.
 
 - [Quản lý đào tạo](https://e.hust.edu.vn/students/news) có danh sách trích đoạn và trang chi tiết. Đã thử bộ đọc trên danh sách công khai và một bài thật. Các đường dẫn con của mục news cũng mang nhãn Quản lý đào tạo.
 - [eHUST](https://e.hust.edu.vn/students) và [FAMI Số hóa](https://fami.hust.edu.vn/sohoa) hỗ trợ các khối thông báo nhận diện được hoặc phần bôi đen. [Lịch thi](#nguồn-fami) có nút nhập riêng.
-- [Outlook Web](https://outlook.office.com/mail/) chỉ nhập nội dung thư đang mở hoặc phần đã chọn. Không tải cả hộp thư, tệp đính kèm hoặc liên kết riêng của thư.
+- [Outlook Web](https://outlook.office.com/mail/) khi bấm Nhập thư chỉ lấy nội dung thư đang mở hoặc phần đã chọn. Không tải cả hộp thư, tệp đính kèm hoặc liên kết riêng của thư.
 
 Mỗi lượt tối đa 100 mục, mỗi mục tối đa 30.000 ký tự. Tin web và thư tích lũy trong phiên cho đến khi tải lại hoặc đổi hồ sơ. Mục **Thông báo** giữ tin chung. **Cần xác minh** giữ tin có dấu hiệu về hạn nhưng thiếu cấu trúc. Để phân tích riêng một dòng đúng mẫu trong bài dài, bôi đen dòng đó rồi nhập. Chỉ hạn đã duyệt và câu dẫn được lưu cùng hồ sơ.
 
@@ -67,11 +82,11 @@ Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên v
 1. Trong Chrome, mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển** → **Tải tiện ích đã giải nén** (Load unpacked) → chọn thư mục [extension](extension) chứa manifest.json. Ghim Deadline Radar.
 2. Cùng hồ sơ Chrome, mở đúng một tab [Radar trên máy](http://127.0.0.1:3000/) sau khi cài. Nếu đã mở, tải lại. Chọn hồ sơ mẫu 162345 và đặt lại ví dụ trước khi kết nối.
 3. Mở [Teams Web](https://teams.microsoft.com/) hoặc [Messenger](https://www.messenger.com/) ở tab khác, vào nhóm thử có ít nhất một tin đang hiển thị. Bấm biểu tượng Radar, kiểm tra đúng tên nhóm rồi chọn **Theo dõi nhóm này**. Nếu sai tên, đóng tiện ích. Không nhập tài khoản vào Radar.
-4. Giữ cả hai tab và nhóm đang mở. Cho một tin thử có cấu trúc như dòng gia hạn ở trên xuất hiện trong nhóm. Bản tin tự nhận đề xuất **Teams Web** hoặc **Messenger**. Không cần dán vào Radar. Xem câu gốc rồi duyệt hoặc bỏ qua. **Dừng theo dõi** ở Radar hoặc trong tiện ích. Dừng sẽ giữ kết quả đã nhận trong phiên để xem lại. Mỗi lần chỉ theo dõi một nhóm. Bắt đầu phiên mới thay tin cũ của cùng ứng dụng.
+4. Giữ cả hai tab và nhóm đang mở. Cho một tin thử có cấu trúc như dòng gia hạn ở trên xuất hiện trong nhóm. Bản tin tự nhận đề xuất **Teams Web** hoặc **Messenger**. Không cần dán vào Radar. Xem câu gốc rồi duyệt hoặc bỏ qua. **Dừng theo dõi** ở Radar hoặc trong tiện ích. Dừng sẽ giữ kết quả đã nhận trong phiên để xem lại. Có thể bật nhiều nhóm. Tin được giữ trong phiên Radar, lọc trùng theo nguồn và nội dung.
 
-Tiện ích chỉ xét phần nội dung tin nhắn hiển thị lúc bật và khi giao diện thay đổi, bỏ qua tin ngoài lề không có dấu hiệu deadline. Tối đa 100 nội dung khác nhau mỗi phiên, mỗi tin tối đa 6.000 ký tự. Không tự cuộn lấy lịch sử. Đổi nhóm, đổi hồ sơ hoặc đóng/tải lại tab sẽ ngắt phiên. Tab bị treo, tin bị ẩn, bố cục nhóm khác hoặc thay đổi có thể khiến tin bị bỏ sót hay dừng sớm. Nếu không nhận diện được nhóm, dùng bản dán tin. Không hỗ trợ cuộc họp, kênh lớp hoặc nhóm chạy ngầm khi đóng tab.
+Tiện ích chỉ xét phần nội dung tin nhắn hiển thị lúc bật và khi giao diện thay đổi, bỏ qua tin ngoài lề không có dấu hiệu deadline. Giữ tối đa 500 tin chat gần nhất trong phiên, mỗi tin tối đa 6.000 ký tự. Không tự cuộn lấy lịch sử. Đổi nhóm, đổi hồ sơ hoặc đóng/tải lại tab sẽ ngắt phiên. Tab bị treo, tin bị ẩn, bố cục nhóm khác hoặc thay đổi có thể khiến tin bị bỏ sót hay dừng sớm. Nếu không nhận diện được nhóm, dùng bản dán tin. Không hỗ trợ cuộc họp, kênh lớp hoặc nhóm chạy ngầm khi đóng tab.
 
-Đường truyền chỉ giữa hai tab qua Chrome. Không gửi hội thoại sang máy chủ hoặc AI, không đọc cookie hay mật khẩu. Tin có dấu hiệu hạn có thể chứa thông tin cá nhân trong chính nội dung. Khi duyệt, câu dẫn được lưu cùng hạn. Dùng quy tắc như tin dán, câu tự do có thể cần xác minh.
+Đường truyền giữa các tab đã bật và Radar qua Chrome. Không gửi hội thoại sang máy chủ hoặc AI, không đọc cookie hay mật khẩu. Tin có dấu hiệu hạn có thể chứa thông tin cá nhân trong chính nội dung. Khi duyệt, câu dẫn được lưu cùng hạn. Dùng quy tắc như tin dán, câu tự do có thể cần xác minh.
 
 ## Nguồn FAMI
 
@@ -98,7 +113,7 @@ Chỉ lấy giờ thi trong tương lai theo giờ Hà Nội. Cần đúng kỳ 
 
 ## AI Usage
 
-Codex hỗ trợ nhập Thi LT theo chủ đề, sửa nhận diện chuông eHUST và tên miền teams.cloud.microsoft, kiểm tra trên Chrome.
+Codex hỗ trợ theo dõi nhiều nguồn, cảnh báo Chrome, kiểm thử đồng thời và nhập Thi LT theo chủ đề, sửa nhận diện chuông eHUST và tên miền teams.cloud.microsoft, kiểm tra trên Chrome.
 
 OpenAI Codex cùng UI/UX Pro Max hỗ trợ thiết kế và kiểm thử bố cục dán tin, bản tin, thanh đếm, lịch tháng, đối chiếu lần gia hạn gần nhất và bảng duyệt trên máy tính và điện thoại. Codex hỗ trợ viết tiện ích thử nghiệm Teams, Messenger, Outlook và ba cổng trường, bộ lọc tin đăng trùng, kiểm thử với giao diện giả lập, lập kế hoạch, viết giao diện bản tin, bộ nhập lịch thi FAMI qua tiện ích Chrome và các ca thử dữ liệu đã ẩn danh, bộ đọc nhiều dòng theo quy tắc và logic đối chiếu xung đột, tạo tình huống mẫu, kiểm thử và soạn tài liệu. Bản cục bộ chưa gọi Gemini. Không gửi thông báo hay hồ sơ tới mô hình AI. Người dùng duyệt từng thay đổi.
 

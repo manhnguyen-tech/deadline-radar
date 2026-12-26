@@ -56,7 +56,7 @@ Thời lượng dự kiến, **chưa đo**. Khi thay đổi luồng, cập nhậ
 | [FAMI Số hóa](https://fami.hust.edu.vn/sohoa/lich-thi) | Sau CP2, người dùng chọn nhập từng lần bằng tiện ích Chrome từ bảng Lịch thi đang mở. Chỉ ghép kỳ và học phần khớp duy nhất, giữ riêng lớp thi. | [Cách dùng](../README.md#nguồn-fami). Giữ ví dụ Đồ án 2 ngoại tuyến có nhãn. Đã bỏ đường tự tải bài công khai. |
 | [Quản lý đào tạo](https://e.hust.edu.vn/students/news) | Nhập danh sách trích đoạn hoặc mở bài chi tiết. | Giữ tiêu đề, ngày, nội dung và liên kết nếu có. Cùng bài chỉ giữ toàn văn nếu không có mốc khác cần kiểm tra. |
 | [eHUST](https://e.hust.edu.vn/students) | Nhập các thông báo đã hiển thị sau đăng nhập. FAMI Số hóa cũng hỗ trợ nhập thông báo ngoài mục lịch thi. | Có thể bôi đen đoạn cần nhập trước khi mở tiện ích. |
-| Messenger | Theo dõi nhóm được chọn trong trình duyệt. | Cùng cơ chế dừng như Teams. Mỗi lần theo dõi một nhóm, không lấy lịch sử. |
+| Messenger | Theo dõi nhóm được chọn trong trình duyệt. | Cùng cơ chế dừng như Teams. Mỗi tab theo dõi một nhóm, không lấy lịch sử. |
 | Teams | Đội duyệt bản thử Chrome trên một nhóm được phép, chỉ xét tin hiển thị. Chưa dùng Graph. | [Cách thử](../README.md#thử-teams-web-trên-chrome). Chưa xác minh trên Teams HUST, giữ tin dán làm phương án dự phòng. |
 | Outlook | Bấm nhập thư đang mở hoặc phần bôi đen trong Outlook Web. | Không lưu đường dẫn riêng vào hộp thư. |
 | Văn bản tự nhập | Dán thủ công mỗi dòng một tin. | Giữ luồng dự phòng cho mọi nguồn. |
@@ -126,6 +126,9 @@ Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin
 
 ### Sau CP2 đến CP3
 
+- [x] 0.4.0 dùng quyền activeTab để theo dõi nhiều tab cùng lúc qua extension/relay.js, extension/watch.js và lib/useSources.ts. Bật và dừng từng nguồn, hiện số báo, giờ kiểm tra, cảnh báo Chrome tùy chọn. Thư đến lấy trích đoạn. Trang trường làm mới ở nền sau 2–5 phút, trừ tài liệu Thi LT. Dán văn bản vẫn thủ công.
+- [ ] Kiểm tra lại phiên đồng thời 0.4.0 trên Chrome thật sau khi tải lại tiện ích. Xem hướng dẫn trong README.md.
+
 - [x] Bản 0.3.1 nhập từng chủ đề Thi LT, đọc danh sách chuông eHUST và hỗ trợ Teams trên teams.cloud.microsoft. Kiểm thử bằng dữ liệu tự tạo trong tests/teams.mjs.
 
 - [x] **Bảy nguồn và lọc trùng.** `extension/chat.js` theo dõi Teams hoặc Messenger. `extension/bulletins.js` nhận tin web và Outlook. `lib/bulletins.ts` gộp tiêu đề và nội dung đã chuẩn hóa, giữ liên kết từ các nguồn. `lib/feed.ts` kiểm tra hạn và nơi nộp. Hiện tin chung và tin cần xác minh tách biệt. Đạt 19 ca logic, 20 lượt kiểm thử giao diện và thử tiện ích bằng các tab mô phỏng. Đã thử bộ đọc với [trang công khai](https://e.hust.edu.vn/students/news) và một bài chi tiết. Các luồng đăng nhập vẫn cần xác minh trên tài khoản được phép. Giữ demo chính bằng dữ liệu tự tạo.
@@ -173,7 +176,7 @@ C chuẩn bị dữ liệu công khai đã bỏ thông tin liên hệ hoặc t�
 
 ## 8. Để sau
 
-Zalo ngoài phạm vi đã chốt. Để sau việc quét khi trình duyệt đóng, thông báo đẩy, OCR, tích hợp trực tiếp hệ thống trường, đồng bộ nhiều thiết bị, xuất lịch, chatbot, điểm số, huấn luyện mô hình và trang quản trị. Không đưa kết nối đang chờ quyền vào luồng bắt buộc.
+Zalo ngoài phạm vi đã chốt. Để sau việc quét khi trình duyệt đóng, thông báo đẩy từ máy chủ, OCR, tích hợp trực tiếp hệ thống trường, đồng bộ nhiều thiết bị, xuất lịch, chatbot, điểm số, huấn luyện mô hình và trang quản trị. Không đưa kết nối đang chờ quyền vào luồng bắt buộc.
 
 ## 9. Câu hỏi mở không cản trở luồng chính
 

@@ -32,6 +32,7 @@ export function readBulletins(rows:unknown[],term:string,courses:Course[]=[]):Bu
     if(typeof text!=="string" || !text.trim() || text.length>30000 ||
       typeof source!=="string" || (source!=="Outlook" && !Object.hasOwn(portals,source))) continue;
     const ref:Reference={source};
+    if(source==="Outlook" && excerpt===true) ref.excerpt=true;
     if(source!=="Outlook") {
       if(typeof url!=="string" || url.length>2048 || !URL.canParse(url)) continue;
       const link=new URL(url);

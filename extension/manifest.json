@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Deadline Radar · Tin sinh viên HUST",
-  "version": "0.3.1",
-  "description": "Nhập thông báo từ FAMI, Quản lý đào tạo, eHUST, Outlook và lọc tin trong nhóm Teams hoặc Messenger bạn chọn.",
+  "version": "0.4.0",
+  "description": "Theo dõi các tab FAMI, Quản lý đào tạo, eHUST, Outlook, Teams và Messenger bạn chọn.",
   "permissions": ["activeTab", "scripting"],
   "action": {"default_title": "Deadline Radar", "default_popup": "popup.html"},
   "background": {"service_worker": "relay.js"},

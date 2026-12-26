@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CalendarSearch, CircleCheck, ChevronRight, ChevronDown, ClipboardPaste, GraduationCap, Radar, Radio, RotateCcw } from "lucide-react";
+import { CalendarSearch, CircleCheck, ChevronRight, ChevronDown, ClipboardPaste, GraduationCap, Radar, RotateCcw } from "lucide-react";
 import { initialCalendar, modes, type Mode } from "../fixtures/demo";
 import { initialProfile } from "../lib/domain";
 import { buildFeed, emptyReview, readBatch, type Notice } from "../lib/feed";
 import { examUrl } from "../lib/fami";
+import { LiveStatus } from "../components/LiveStatus";
 import { useSources } from "../lib/useSources";
 import { useFami } from "../lib/useFami";
 import { ClassFeed } from "../components/ClassFeed";
@@ -155,10 +156,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       <div className="inbox">
         {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
         {profile && <div id="radar-teams" data-profile={imports.key} data-exams={!demo} ref={imports.ref}>
-          {imports.status && <div className="row teams card">
-            <small className="line" aria-live="polite"><Radio/>{imports.status} · {imports.count} tin</small>
-            {imports.active && <button onClick={imports.stop}>Dừng theo dõi</button>}
-          </div>}
+          <LiveStatus imports={imports} feed={feed} />
         </div>}
         {imports.active ? <details className="manual" open={!!text}>
           <summary><ClipboardPaste/>Dán thông báo khác<ChevronDown/></summary>{composer}
@@ -174,14 +172,14 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
           </span></small>
           <details className="sources">
             <summary><ChevronRight/>Nhập tin từ web và ứng dụng</summary>
-            <p>Mở nguồn trên Chrome, đăng nhập nếu cần rồi bấm tiện ích Radar.</p>
+            <p>Mở mỗi nguồn trong một tab Chrome riêng. Bấm tiện ích Radar rồi chọn theo dõi. Giữ Radar và các tab nguồn mở.</p>
             <p>Nhập thông báo từ <a href="https://fami.hust.edu.vn/sohoa" target="_blank" rel="noreferrer">FAMI Số hóa</a> ·
               <a href="https://e.hust.edu.vn/students/news" target="_blank" rel="noreferrer">Quản lý đào tạo</a> ·
               <a href="https://e.hust.edu.vn/students" target="_blank" rel="noreferrer">eHUST</a>
               hoặc thư đang mở trên <a href="https://outlook.office.com/mail/" target="_blank" rel="noreferrer">Outlook</a>.
-              Có thể bôi đen phần cần lấy.</p>
-            <p>Theo dõi từng nhóm trên <a href="https://teams.microsoft.com/" target="_blank" rel="noreferrer">Teams</a> hoặc
-              <a href="https://www.messenger.com/" target="_blank" rel="noreferrer">Messenger</a>. Giữ hai tab mở.</p>
+              Theo dõi Outlook chỉ lấy trích đoạn Hộp thư đến. Vẫn có thể nhập thủ công phần bôi đen.</p>
+            <p>Theo dõi nhiều nhóm trên <a href="https://teams.microsoft.com/" target="_blank" rel="noreferrer">Teams</a> hoặc
+              <a href="https://www.messenger.com/" target="_blank" rel="noreferrer">Messenger</a>. Mỗi nhóm dùng một tab.</p>
           </details>
         </div>}
         {feed && <ClassFeed listening={imports.active?imports.chat:""} feed={feed} open={open} markRead={markRead} locate={id=>setLocate({id})}/>}

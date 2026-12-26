@@ -24,6 +24,7 @@ if (["http://127.0.0.1:3000/","http://127.0.0.1:3030/"].includes(location.href) 
     if(!element || channel || !chrome.runtime?.id) return;
     const port=chrome.runtime.connect({name:"radar"});
     channel={port,element,key:element.dataset.profile};
+    port.postMessage({type:"profile",personal:element.dataset.exams==="true"});
     port.onMessage.addListener(data=>{
       if(channel?.port===port && target()===element && channel.key===element.dataset.profile)
         send(element,data);
@@ -35,8 +36,14 @@ if (["http://127.0.0.1:3000/","http://127.0.0.1:3030/"].includes(location.href) 
       setTimeout(sync,500);
     });
   }
+  setInterval(()=>channel?.port.postMessage({type:"ping"}),20000);
   new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["data-profile"]});
-  document.addEventListener("radar-stop",()=>{
+  document.addEventListener("radar-count",event=>{
+    const count=Number(event.detail);
+    if(Number.isSafeInteger(count) && count>=0) channel?.port.postMessage({type:"count",count});
+  });
+  document.addEventListener("radar-stop",event=>{
+    if(event.detail) return channel?.port.postMessage({type:"stop",id:Number(event.detail)});
     if(!channel) return;
     const {port,element}=channel;
     channel=null;

@@ -82,7 +82,8 @@ textarea:focus {background:var(--paper)}
 .options button {width:100%;justify-content:flex-start;padding-inline:var(--m)}
 .controls small {font-size:var(--tiny)}
 .manual>summary {color:var(--accent);margin-bottom:var(--s)}
-.teams {padding:var(--m) var(--l)}
+.teams {padding:var(--m) var(--l);display:grid;gap:var(--s)}
+.teams .row {flex-wrap:wrap}
 .feed,.agenda,.month,.changes {overflow:hidden;min-width:0}
 .groups>*+*,.groups details>*+*,article+article {border-top:var(--line)}
 .feed summary,.evidence,.feedRow {padding:var(--m) var(--pad)}

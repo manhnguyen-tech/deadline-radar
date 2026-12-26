@@ -10,6 +10,10 @@ import { examUrl } from "../lib/fami.ts";
 // Grant only the intercepted test origin in a temporary copy, never in extension/.
 const ext=mkdtempSync(resolve(tmpdir(),"radar-fixture-"));
 cpSync("extension",ext,{recursive:true});
+// Accelerate the two-minute background refresh for a single synthetic portal.
+const watchPath=resolve(ext,"watch.js");
+writeFileSync(watchPath,readFileSync(watchPath,"utf8").replace("minutes*60000",
+  '(url.endsWith("/students/refresh")?900:minutes*60000)'));
 const path=resolve(ext,"manifest.json");
 const manifest=JSON.parse(readFileSync(path,"utf8"));
 expect(manifest.permissions).toEqual(["activeTab","scripting"]);
@@ -215,4 +219,57 @@ try {
   await expect(feed).toContainText("Thi LT · CĐ10");
   expect(errors).toEqual([]);
   console.log("Web, Outlook and Messenger fixtures passed");
+  const inbox=await mock("https://outlook.office.com/mail/",
+    '<div data-app-section="MessageList"><div role="listbox"><div role="option"><input type="checkbox">T<br>Ban tin<br>Chủ đề thử<br>12:30<br>Tin đầu</div></div></div>');
+  const follow=async(tab,name="Theo dõi tab này")=>{
+    const ui=await launch(tab);
+    await ui.getByText(name,{exact:true}).click();
+    await expect(ui.locator("#status")).toContainText("Đang theo dõi");
+    await ui.close();
+  };
+  for(const tab of [bell,news,portal,fami]) await follow(tab);
+  await follow(lt,"Theo dõi chủ đề này");
+  await follow(inbox,"Theo dõi trích đoạn hộp thư đến");
+  await follow(teams,"Theo dõi nhóm này");
+  await follow(chat,"Theo dõi nhóm này");
+  await expect(radar.locator(".teams button").filter({hasText:"Dừng theo dõi"})).toHaveCount(8);
+  const append=async(tab,selector,html)=>tab.locator(selector).first().evaluate((el,s)=>el.insertAdjacentHTML("beforeend",s),html);
+  const addMail=i=>append(inbox,'[role=listbox]','<div role="option">'+post.replace("tập 7","tập "+i)+'</div>');
+  await expect(feed).toContainText("Chủ đề thử");
+  await expect(feed).not.toContainText("Ban tin");
+  await addMail(21);
+  await append(bell,'.ks-uni-portal-noti-popover','<div class="ant-list-item">'+post.replace("tập 7","tập 22")+'</div>');
+  await append(chat,'[role=grid]','<div role="row"><span dir="auto">'+post.replace("tập 7","tập 23")+'</span></div>');
+  await add(row(post.replace("tập 7","tập 24")));
+  for(const i of [21,22,23,24]) await expect(feed).toContainText("Bài tập "+i);
+  await radar.getByTitle("Dừng Outlook",{exact:true}).click();
+  await addMail(25);
+  await news.reload();
+  await append(news,"body",'<article>'+post.replace("tập 7","tập 26")+'</article>');
+  await expect(feed).toContainText("Bài tập 26");
+  await expect(feed).not.toContainText("Bài tập 25");
+  await expect(radar.locator(".teams")).toContainText("tin mới");
+  expect(errors).toEqual([]);
+  console.log("Concurrent live sources, refresh and per-tab stop passed");
+  const topicList=await mock("https://fami.hust.edu.vn/sohoa/thi-lt",
+    "<table><thead><tr><th>Mã lớp</th><th>Mã học phần</th><th>Tên chủ đề</th><th>Điểm thi</th></tr></thead>"+
+    "<tbody><tr><td>900002</td><td>MI1111E</td><td>CĐ9 - Mẫu</td><td>PRIVATE_SCORE</td></tr></tbody></table>");
+  await follow(topicList);
+  await expect(feed).toContainText("CĐ9 - Mẫu");
+  await expect(feed).not.toContainText("PRIVATE_SCORE");
+  let loads=0;
+  const refreshed=await ctx.newPage();
+  await refreshed.route("**/students/refresh",route=>route.fulfill({contentType:"text/html",body:
+    '<meta charset="utf-8"><button class="btn-noti" onclick="this.nextElementSibling.hidden=false">Chuông</button>'+
+    '<div hidden class="ks-uni-portal-noti-popover ant-popover-hidden"><div class="ant-list-item">'+
+    post.replace("tập 7","tập "+(30+(++loads)))+'</div></div>'}));
+  await refreshed.goto("https://e.hust.edu.vn/students/refresh");
+  await follow(refreshed);
+  await radar.bringToFront();
+  await expect(feed).toContainText("Bài tập 31");
+  await expect(feed).toContainText("Bài tập 32",{timeout:15000});
+  await refreshed.close();
+  await expect(radar.locator(".teams")).toContainText("Đã đóng tab");
+  expect(errors).toEqual([]);
+  console.log("Topic list, bell, scheduled background refresh and reconnect passed");
 } finally {await ctx.close();}
