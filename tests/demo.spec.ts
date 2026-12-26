@@ -23,6 +23,8 @@ test("Hồ sơ, hai lớp, xác nhận, xung đột và khôi phục",async({pag
   const dialog=page.locator("dialog"), list=page.locator("article");
   await expect(dialog).toBeVisible();
   await page.getByLabel("Khóa",{exact:true}).fill("K69");
+  await expect(page.getByLabel("Khoa",{exact:true})).toHaveValue("");
+  await page.getByLabel("Khoa",{exact:true}).fill("Toán - Tin");
   await page.getByLabel("Học phần",{exact:true}).fill("Đồ án 2");
   await page.getByLabel("Mã lớp",{exact:true}).fill("162345");
   await shot("profile");

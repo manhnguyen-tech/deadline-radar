@@ -28,7 +28,7 @@ export function Profile({value,change,close,save,demo,error}:{
       <div className="profileGrid">
         <label>Khóa<input required placeholder="K69" list="cohorts" value={value.cohort} onChange={e=>update({cohort:e.target.value})}/></label>
         <datalist id="cohorts">{["K66","K67","K68","K69","K70","K71"].map(k=><option key={k}>{k}</option>)}</datalist>
-        <label>Khoa<input required value={value.faculty} onChange={e=>update({faculty:e.target.value})}/></label>
+        <label>Khoa<input required placeholder="Tên khoa hoặc trường" value={value.faculty} onChange={e=>update({faculty:e.target.value})}/></label>
         <label>Học kỳ<input required value={value.term} onChange={e=>update({term:e.target.value})}/></label>
       </div>
       <h3 className="line"><BookOpen/>Học phần của bạn</h3>

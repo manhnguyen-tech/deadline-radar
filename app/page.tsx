@@ -108,7 +108,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
       </div> : <button id="profile" onClick={()=>{request.current++;setBusy(false);setPanel("profile");}}><GraduationCap/>Lớp của tôi</button>}
     </div></header>
     <main>
-      <div className="row context"><span>HUST &nbsp;/&nbsp; {profile?.faculty || "Toán - Tin"}</span>
+      <div className="row context"><span>HUST &nbsp;/&nbsp; {profile?.faculty || "Chưa chọn lớp"}</span>
         <span>Học kỳ {profile?.term || initialProfile.term}</span></div>
       {blocked && <p role="alert">Không đọc được dữ liệu đã lưu. Kiểm tra quyền lưu trữ và tải lại trang.</p>}
       <NoticeInput text={text} setText={input} example={example} busy={busy} resume={!!review} run={analyze}/>

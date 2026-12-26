@@ -23,5 +23,5 @@ export function displayTime(value: string) {
 export const faculty = "Toán - Tin";
 export const blankCourse = {name:"", code:"", section:""};
 export const initialProfile: Profile = {
-  cohort:"", faculty, term:"2026.2", courses:[blankCourse]
+  cohort:"", faculty:"", term:"2026.2", courses:[blankCourse]
 };

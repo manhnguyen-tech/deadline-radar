@@ -1,6 +1,6 @@
 # Deadline Radar cho HUST — Kế hoạch triển khai từ CP1 đến CP2
 
-**Ngày 26/12/2026, giờ Hà Nội.** Đội xác nhận đã nộp CP1. Hướng ưu tiên đã chốt, các bước triển khai bên dưới chờ duyệt. **CP2 lúc 12:30**. Chốt nội dung lúc 12:15. Dừng thêm tính năng lúc 14:06, CP3 trước 15:30.
+**Ngày 26/12/2026, giờ Hà Nội.** Đội xác nhận đã nộp CP1. Đội đã duyệt kế hoạch, hoàn thiện luồng chính trước, Gemini để sau. **CP2 lúc 12:30**. Chốt nội dung lúc 12:15. Dừng thêm tính năng lúc 14:06, CP3 trước 15:30.
 
 Đọc [quy tắc dự án](../AGENTS.md), [CP1 chốt ở 9e26a01](../output/pdf/Deadline-Radar-HUST-CP1.md), [README](../README.md) và [DEMO](../DEMO.md). Khi tiếp tục, kiểm tra giờ, Git và ô chưa xong ở mục 6. Giữ nguyên các mốc nộp nếu bắt đầu muộn.
 
@@ -58,7 +58,7 @@ Thời lượng dự kiến, **chưa đo**. Khi thay đổi luồng, cập nhậ
 | Teams | Khi có quyền, thử Microsoft Graph với chat nhóm đã chọn. Xác minh quyền kênh lớp riêng. | Chưa có quyền thì dùng đoạn tin tự tạo, ghi rõ nguồn mô phỏng. Không hiển thị kết nối giả. |
 | Outlook | Khi có quyền, dùng Microsoft Graph đọc nội dung thư được phép để lọc hạn. | Chưa có quyền thì dùng thư tự tạo có nhãn. Không thu mật khẩu hay đưa mã truy cập vào hồ sơ. |
 
-**Đề xuất kỹ thuật chờ duyệt.** Một trang, bản tin là phần chính. Giữ ô nhập để bổ sung tin và giữ lịch đã duyệt ở cùng trang. Không tạo bốn trang theo nguồn. Bản tin và tin ngoài lề nằm trong bộ nhớ phiên trang. Chỉ hồ sơ, lịch đã duyệt và câu dẫn cần thiết được lưu cục bộ như hiện nay. Khi tải lại, xây lại bản tin từ các nguồn hiện có, nói rõ tin dán cần nhập lại. Không lưu toàn bộ hội thoại để giả lập đồng bộ.
+**Kỹ thuật đã duyệt.** Một trang, bản tin là phần chính. Giữ ô nhập để bổ sung tin và giữ lịch đã duyệt ở cùng trang. Không tạo bốn trang theo nguồn. Bản tin và tin ngoài lề nằm trong bộ nhớ phiên trang. Chỉ hồ sơ, lịch đã duyệt và câu dẫn cần thiết được lưu cục bộ như hiện nay. Khi tải lại, xây lại bản tin từ các nguồn hiện có, nói rõ tin dán cần nhập lại. Không lưu toàn bộ hội thoại để giả lập đồng bộ.
 
 **AI có điều kiện.** Codex hỗ trợ phát triển. Chưa thấy khóa Gemini ở môi trường chạy hoặc tệp cấu hình cục bộ khi rà soát. Nếu được cấp khóa và đủ thời gian kiểm chứng, chỉ gửi văn bản đã bỏ thông tin cá nhân qua máy chủ, không gửi hồ sơ hoặc lịch. Khóa ở môi trường máy chủ, không ghi nội dung vào log. Hủy sau 8 giây, kiểm tra cấu trúc, ngày và câu gốc trước khi cho duyệt. Hiện nhãn AI. Nếu lỗi thì dùng quy tắc nội bộ hoặc yêu cầu xác minh, không dùng đáp án mẫu cho tin mới.
 
@@ -104,7 +104,7 @@ Kỳ vọng trước khi duyệt là **1 gia hạn, 1 tin cần xác minh, 1 tin
 
 ### Từ 10:00 đến CP2
 
-- [ ] **1 · 10:05–10:15 · Hồ sơ và đáp án.** A bỏ khoa mặc định cho hồ sơ mới trong `lib/domain.ts`, `app/page.tsx`, `components/Profile.tsx`. Giữ trường khoa theo kiểm tra hiện có. Đồng bộ `tests/demo.spec.ts` để điền khoa rõ ràng. B ghi bộ ba dòng và đáp án vào `tests/cases.md`, dùng lại `fixtures/demo.ts` cho lịch ban đầu. Kiểm tra hồ sơ mới ngoài Toán - Tin, đọc lại lịch cũ, chuyển lớp và đặt lại mẫu.
+- [x] **1 · 10:05–10:15 · Hồ sơ và đáp án.** A bỏ khoa mặc định cho hồ sơ mới trong `lib/domain.ts`, `app/page.tsx`, `components/Profile.tsx`. Giữ trường khoa theo kiểm tra hiện có. Đồng bộ `tests/demo.spec.ts` để điền khoa rõ ràng. B ghi bộ ba dòng và đáp án vào `tests/cases.md`, dùng lại `fixtures/demo.ts` cho lịch ban đầu. Kiểm tra hồ sơ mới ngoài Toán - Tin, đọc lại lịch cũ, chuyển lớp và đặt lại mẫu. Đã đạt 2 ca Chrome 1366×768, gồm hồ sơ Điện tử, Mạch điện, lớp 012347.
 - [ ] **2 · 10:15–10:45 · Lọc nhiều tin.** B giữ `extract` cho từng tin, bổ sung xử lý theo đợt trong `lib/extract.ts` hoặc `lib/feed.ts` nếu cần. Dùng lại `lib/domain.ts`, `lib/match.ts` và `lib/validate.ts`. Viết `tests/feed.test.ts` cho bộ ba dòng, mâu thuẫn trong cùng đợt, tin lặp, đổi nguồn và mẫu FAMI. A chuẩn bị hiển thị theo dữ liệu đã thống nhất, chưa đổi luồng đang chạy. Kiểm tra bằng `npm.cmd test` và một tin cũ ngoài mẫu.
 - [ ] **3 · 10:45–11:15 · Bản tin chạy từ đầu đến cuối.** B kiểm tra tình trạng khóa Gemini lúc 10:45, không chờ khóa. A nối `components/NoticeInput.tsx` và `app/page.tsx` vào bản tin, tách `components/ClassFeed.tsx` nếu cần. Dùng lại `components/ReviewPanel.tsx` và `components/DeadlineList.tsx`. B kiểm tra quyết định trên từng tin khi sửa, duyệt và bỏ qua. Đồng bộ nhãn, số đếm, phần ngoài lề, lịch trống và cách thử trong README, DEMO. Chạy đủ bốn khung hình và tải lại. Chưa đạt thì ưu tiên sửa luồng này trước mọi tích hợp.
 - [ ] **Nhánh song song · 10:05–10:35 · Thử FAMI, không chặn bước 1–3.** C phác trước khung CP2 theo mục 5 và thử nguồn công khai trên máy thi và so sánh bài gốc với `fixtures/demo.ts`. Nếu khả thi, dùng đường đọc phía máy chủ `app/api/fami/route.ts` giới hạn ở trang FAMI đã chọn, không nhận URL tùy ý, giới hạn thời gian 8 giây, không gửi hồ sơ. Thử danh sách, bài chi tiết, trang lỗi và mất mạng. Ghi mức đạt ở đây. Nếu sau 15 phút chưa rõ cách đọc ổn định, chuyển sang bản rút gọn có nhãn. Không bắt buộc phát hành đường đọc thử.

@@ -4,12 +4,13 @@ test("Quy tắc ngoại tuyến, sửa ngày, giữ nháp và đổi hồ sơ",a
   const click=(name:string)=>page.getByRole("button",{name,exact:true}).click();
   await page.goto("/");
   await page.getByLabel("Khóa",{exact:true}).fill("K70");
-  await page.getByLabel("Học phần",{exact:true}).fill("Đồ án 2");
+  await page.getByLabel("Khoa",{exact:true}).fill("Điện tử");
+  await page.getByLabel("Học phần",{exact:true}).fill("Mạch điện");
   await page.getByLabel("Mã lớp",{exact:true}).fill("012347");
   await click("Lưu hồ sơ");
   await context.setOffline(true);
   const notice=page.locator("#notice"),dialog=page.locator("dialog");
-  const text="Đồ án 2, lớp 012347, Bài tập số 5, hạn 09:30 ngày 19/02/2027";
+  const text="Mạch điện, lớp 012347, Bài tập số 5, hạn 09:30 ngày 19/02/2027";
   await notice.fill(text.replace("19/02","31/02"));
   await click("Phân tích");
   await expect(dialog).toContainText("Cần xác minh");
@@ -89,6 +90,7 @@ test("Không ghi đè khi một tab khác đã cập nhật",async({page,context
 test("Đổi hồ sơ trước khi phân tích xong",async({page})=>{
   await page.goto("/");
   await page.getByLabel("Khóa",{exact:true}).fill("K70");
+  await page.getByLabel("Khoa",{exact:true}).fill("Điện tử");
   await page.getByLabel("Học phần",{exact:true}).fill("Đồ án 2");
   await page.getByLabel("Mã lớp",{exact:true}).fill("162345");
   await page.getByText("Lưu hồ sơ",{exact:true}).click();
