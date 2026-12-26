@@ -1,3 +1,4 @@
+import {examProfile} from "../fixtures/sohoa.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { examples,initialCalendar } from "../fixtures/demo.ts";
@@ -64,4 +65,20 @@ test("Tin nhắc cùng hạn với tin gia hạn giữ đủ hai căn cứ, khô
     assert.equal(p.evidence.length,2);
     assert.equal(p.item.quote,extension);
   }
+});
+
+test("Tách nhãn tin khỏi học phần, giữ câu gốc và kiểm tra đúng lớp",()=>{
+  const text="Tin thử Radar — Giải tích I, lớp 900002, Bài tập mẫu, hạn 20:00 ngày 10/01/2027";
+  const student=examProfile;
+  const parse=(line:string)=>readBatch(line,null,student.term);
+  const feed=buildFeed(parse(text),student,[]);
+  assert.equal(feed.warnings.length,0);
+  const [p]=feed.proposals;
+  assert.ok(canApprove(p));
+  assert.equal(p.item.course,"Giải tích I");
+  assert.equal(p.item.quote,text);
+  assert.equal(p.item.due,"2027-01-10T20:00");
+  assert.equal(buildFeed(parse(text.replace("900002","900003")),student,[]).proposals[0].decision.kind,"excluded");
+  assert.equal(parse(text.replace("Tin thử Radar","Chỉ tổ 2"))[0].items.length,0);
+  assert.equal(parse(text.replace("hạn ","hạn nộp "))[0].items[0].due,p.item.due);
 });

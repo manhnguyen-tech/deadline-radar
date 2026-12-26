@@ -43,7 +43,7 @@ Mỗi dòng một tin, tối đa 6.000 ký tự mỗi lượt, bỏ qua dòng tr
 
 > Đồ án 2, lớp 162345, Bài tập số 5 trên LMS, gia hạn từ 09:30 ngày 19/02/2027 đến 15:00 ngày 21/02/2027
 
-**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Radar không nhận thông tin đăng nhập của trường. Các nguồn được nhập bằng tiện ích Chrome hoặc dán tay. Không dùng Microsoft Graph.
+**Theo quy tắc** chỉ đọc bốn phần phân cách bằng dấu phẩy như trên. Bộ đọc tách nhãn “Thông báo”, “Nhắc hạn”, “Deadline” hoặc “Tin thử Radar” trước tên môn nếu có dấu hai chấm hoặc gạch ngang, và chấp nhận cả “hạn nộp”. Có thể bỏ nơi thực hiện hoặc ghi trên LMS, eHUST, Teams, Outlook, Zalo. Học phần khớp theo tên, mã lớp giữ cả số 0 đầu. Giờ Hà Nội. Cần giờ và ngày tuyệt đối. Chưa hỗ trợ nhiều việc trong một dòng, mốc tương đối và điều kiện nhóm. Với tin tự do, dấu hiệu về hạn chỉ giúp phân loại sơ bộ. Kiểm tra lại cả mục ngoài lề. **Dữ liệu mẫu** chỉ dùng khi chọn đúng ví dụ và chưa sửa nội dung. Radar không nhận thông tin đăng nhập của trường. Các nguồn được nhập bằng tiện ích Chrome hoặc dán tay. Không dùng Microsoft Graph.
 
 ## Nhập tin từ các cổng trường và Outlook
 
@@ -59,7 +59,7 @@ Bài trùng tiêu đề và nội dung sau khi chuẩn hóa chữ hoa, chữ th�
 
 ## Thử Teams Web trên Chrome
 
-Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Đã thử trên Chrome với tài khoản thật** cho Teams (chat cá nhân), FAMI Thi LT và chuông eHUST. Outlook nhận một thư, gộp lần nhập lại và nhận riêng phần bôi đen. Messenger nhận một tin đang hiện và một tin khi cuộn trong cùng nhóm, sau đó dừng theo dõi thành công. Khi bật lại theo dõi, tin thử vừa gửi vào nhóm tự xuất hiện đúng một lần trong mục Cần xác minh. Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
+Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Đã thử trên Chrome với tài khoản thật** cho Teams (chat cá nhân), FAMI Thi LT và chuông eHUST. Outlook nhận một thư, gộp lần nhập lại và nhận riêng phần bôi đen. Messenger nhận một tin đang hiện và một tin khi cuộn trong cùng nhóm, sau đó dừng theo dõi thành công. Sau khi sửa bộ đọc, quét lại tin có nhãn “Tin thử Radar —” trong nhóm đã tạo đúng một đề xuất Hạn mới, giữ nguyên câu gốc. Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
 
 1. Trong Chrome, mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển** → **Tải tiện ích đã giải nén** (Load unpacked) → chọn thư mục [extension](extension) chứa manifest.json. Ghim Deadline Radar.
 2. Cùng hồ sơ Chrome, mở đúng một tab [Radar trên máy](http://127.0.0.1:3000/) sau khi cài. Nếu đã mở, tải lại. Chọn hồ sơ mẫu 162345 và đặt lại ví dụ trước khi kết nối.
