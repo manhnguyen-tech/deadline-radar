@@ -22,7 +22,7 @@ export function NoticeInput({text,setText,example,busy,run,resume}:{
       </details>
     </div>
     <textarea id="notice" value={text} rows={5} maxLength={6000}
-      placeholder="Dán nội dung từ eHUST, LMS, Teams hoặc nhóm lớp…"
+      placeholder="Đồ án 2, lớp 162345, Báo cáo tuần 3 trên LMS, hạn 17:00 ngày 06/01/2027"
       onChange={e=>setText(e.target.value,null)}/>
     <div className="row controls">
       <small className="line"><LockKeyhole/>{example!==null?"Dữ liệu mẫu · Kết quả soạn sẵn":"Bỏ thông tin riêng tư. Chỉ xử lý trên máy."}</small>

@@ -11,7 +11,7 @@ Mở bản cục bộ. Chọn **Lớp của tôi → Dùng hồ sơ mẫu**. Ch�
 | 0:50–1:45 | Đây là bản rút gọn có kết quả trích sẵn. Việc sinh viên cần làm là đăng ký nguyện vọng giảng viên hướng dẫn trên eHUST trước 15 giờ ngày 10 tháng 1. Mốc 12 tháng 1 là của giảng viên, còn mốc tháng 3 thuộc thực tập. | Phân tích → chỉ Câu gốc → mở 2 mốc bị loại → Lưu hạn. | Nếu trùng, chỉ việc đã lưu. Nếu lỗi lưu, chỉ đề xuất và nói rõ chưa ghi được. |
 | 1:45–2:45 | Tin lớp sau đây là giả lập. Hạn báo cáo tuần 3 đang là 17 giờ ngày 6. Chỉ lớp 162345 được lùi đến 20 giờ ngày 8. Trước khi tôi bấm, lịch vẫn ghi ngày 6. | Ví dụ mẫu → Gia hạn lớp 162345 → Phân tích → so sánh → Cập nhật hạn. Đổi 162346, phân tích cùng ví dụ, chỉ hạn cũ. Quay lại → 162345. | Nếu đã gia hạn, đặt lại đúng lớp mẫu và chạy lại. |
 | 2:45–3:25 | Một tin khác ghi ngày 7. Không có câu nào xác nhận thay thế hạn cũ nên cần hỏi lại lớp. | Hai hạn mâu thuẫn → Phân tích → chỉ hai căn cứ, Bỏ qua. Hạn vẫn là ngày 8. | Nếu nhầm hồ sơ, chọn lại 162345. |
-| 3:25–4:10 | Đọc tay đòi hỏi nhớ người duyệt, đúng lớp và tin trước đó. Radar đặt câu gốc cạnh hạn đã lưu. TypeScript kiểm tra đối tượng, công việc và hạn cũ ở trình duyệt. Nhóm dùng Codex để phát triển, chưa dùng Gemini trong bản này. | Đối chiếu lịch với ô dán. | Dùng sơ đồ CP2 nếu trình duyệt gặp sự cố. |
+| 3:25–4:10 | Khi đọc tay, tôi phải nhớ ai duyệt và tìm lại tin trước. Radar đặt câu gốc cạnh hạn đã lưu. Thử một tin mới, ứng dụng đọc theo quy tắc ngay trên máy. Câu này có một việc, một lớp và hạn tuyệt đối. Nhóm dùng Codex để phát triển, chưa dùng Gemini trong bản này. | Dán câu Bài tập số 5 ngày 19/02 trong README ở lớp 162345. Phân tích, chỉ nhãn Theo quy tắc và Bỏ qua. | Mở [sơ đồ CP2](output/cp2/luong.png) nếu trình duyệt gặp sự cố. Nói rõ đây là ảnh luồng mẫu. |
 | 4:10–4:40 | Trên cùng một tin, ta thấy hai lớp giữ hai hạn khác nhau. Chúng tôi chưa đo thời gian tiết kiệm. Bước tiếp theo là thử thêm cách viết với sinh viên và đối chiếu với cách đọc tay. | Chỉ hai hồ sơ. | Nêu giới hạn, không suy rộng. |
 | 4:40–5:00 | Quay lại câu hỏi đầu, sinh viên phải đăng ký trước 15 giờ ngày 10. Ngày 12 là lúc giảng viên hoàn tất duyệt. Xin mời câu hỏi từ ban giám khảo. | Dừng đúng 5:00, rút ngắn câu đầu nếu chậm. | Kết bằng lời. |
 
@@ -19,7 +19,7 @@ Mở bản cục bộ. Chọn **Lớp của tôi → Dùng hồ sơ mẫu**. Ch�
 
 - **A · Có thay lịch tự động?** Chỉ nút xác nhận mới ghi. Chỉ thao tác Esc và Xem lại.
 - **B · Vì sao lớp kia không đổi?** Mã lớp là điều kiện bắt buộc của tin gia hạn. Chỉ lý do loại ở 162346 và mô tả việc so khớp hạn cũ.
-- **B · AI làm gì?** Mẫu lưu sẵn, không phải kết quả AI. Chỉ nhãn trên bảng duyệt.
+- **B · AI làm gì?** Codex hỗ trợ viết mã. Chỉ hai nhãn Dữ liệu mẫu và Theo quy tắc. Bộ đọc cục bộ chỉ hỗ trợ câu có cấu trúc như trong README. Không có API đang chạy.
 - **C · Dữ liệu và tác động?** Hồ sơ cục bộ, lớp tự tạo, [nguồn FAMI trong README](README.md). Mở [bộ ca và cách đo](tests/cases.md). Chưa có số đo người dùng.
 
 Kết thúc pitch thực tế **chưa đo**. Diễn tập hỏi đáp **chưa đo**. Đọc thành tiếng cùng thao tác thật, đo riêng hai phần, thử HDMI và quay video dự phòng 1–2 phút.

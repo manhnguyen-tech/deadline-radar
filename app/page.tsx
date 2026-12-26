@@ -105,7 +105,7 @@ function Workspace({mode,switchMode}:{mode:Mode;switchMode:(next:Mode)=>void}) {
         <button className="plain" onClick={()=>{
           if(save(initialCalendar(mode))) {input("",null);setMessage("Đã đặt lại ví dụ cho lớp "+mode+".");}
         }}><RotateCcw/>Đặt lại ví dụ</button>
-      </div> : <button onClick={()=>{request.current++;setBusy(false);setPanel("profile");}}><GraduationCap/>Lớp của tôi</button>}
+      </div> : <button id="profile" onClick={()=>{request.current++;setBusy(false);setPanel("profile");}}><GraduationCap/>Lớp của tôi</button>}
     </div></header>
     <main>
       <div className="row context"><span>HUST &nbsp;/&nbsp; {profile?.faculty || "Toán - Tin"}</span>

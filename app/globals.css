@@ -113,7 +113,7 @@ blockquote p {color:var(--ink)}
   .compare div {padding:var(--s)}
   .compare strong {font-size:var(--sm)}
   article {gap:var(--s);align-items:start}
-  time {min-width:56px;padding:var(--xs)}
+  time {min-width:66px;padding:var(--xs)}
   .grow h3 {font-size:var(--base)}
   .hour {font-size:var(--sm)}
 }

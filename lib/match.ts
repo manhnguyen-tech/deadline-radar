@@ -3,7 +3,8 @@ import { validTime } from "./validate.ts";
 
 function exclusion(item: Scope, p: Profile) {
   if (item.term !== p.term) return "Khác học kỳ";
-  if (item.faculty && normalize(item.faculty) !== normalize(p.faculty)) return "Khác khoa";
+  const facultyName=(s:string)=>normalize(s).replace(/^khoa /,"").replace(/\s*[-–]\s*/g,"-");
+  if (item.faculty && facultyName(item.faculty) !== facultyName(p.faculty)) return "Khác khoa";
   if (item.cohort && normalize(item.cohort) !== normalize(p.cohort)) return "Khác khóa";
   const courses = p.courses.filter(c => normalize(c.name) === normalize(item.course));
   if (!courses.length) return item.course + " không thuộc hồ sơ";
@@ -12,7 +13,13 @@ function exclusion(item: Scope, p: Profile) {
 }
 
 export function visible(items: Deadline[], profile: Profile) {
-  return items.filter(d => !exclusion(d,profile)).sort((a,b) => a.due.localeCompare(b.due));
+  const applicable=items.filter(d => !exclusion(d,profile));
+  // A class exception shadows the general date only for that class.
+  return applicable.filter(d => d.section || profile.courses.some(c =>
+    normalize(c.name)===normalize(d.course) && !applicable.some(other=>
+      other.section===c.section && normalize(other.task)===normalize(d.task)
+      && normalize(other.course)===normalize(d.course))))
+    .sort((a,b) => a.due.localeCompare(b.due));
 }
 
 export type Decision = {
@@ -37,7 +44,7 @@ export function decide(item: Candidate, text:string, profile:Profile, saved: Dea
   if (reason) return {kind:"excluded",reason};
   if (!item.task.trim() || !validTime(item.due) || (item.previous && !validTime(item.previous)))
     return verify("Kiểm tra lại tên việc, ngày và giờ.");
-  const candidates = visible(saved,profile).filter(d => normalize(d.course) === normalize(item.course)
+  const candidates = saved.filter(d => !exclusion(d,profile) && normalize(d.course) === normalize(item.course)
     && (d.section === item.section || !d.section));
   const exact = candidates.filter(d => normalize(d.task) === normalize(item.task));
   const same = exact.filter(d => d.section === item.section);

@@ -14,7 +14,7 @@ export function DeadlineList({items,highlight}:{items:Deadline[];highlight:strin
       </div>}
       {items.map(item=><article key={item.id} className={highlight===item.id?"highlight":""}>
         <time dateTime={item.due+"+07:00"} aria-label={displayTime(item.due)}>
-          <strong>{item.due.slice(8,10)}</strong>Thg {item.due.slice(5,7)}
+          <strong>{item.due.slice(8,10)}</strong>{item.due.slice(5,7)}/{item.due.slice(0,4)}
         </time>
         <div className="grow"><h3>{item.task}</h3>
           <small>{item.course} · {item.section ? "Lớp "+item.section : "Toàn học phần"}</small>
