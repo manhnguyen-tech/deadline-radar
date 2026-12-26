@@ -59,7 +59,7 @@ Bài trùng tiêu đề và nội dung sau khi chuẩn hóa chữ hoa, chữ th�
 
 ## Thử Teams Web trên Chrome
 
-Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Chưa kiểm chứng trên tài khoản thật** với Teams, Messenger, Outlook hoặc các mục thông báo sau đăng nhập. Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
+Chỉ dùng nhóm thử được phép, có sự đồng ý của thành viên và nội dung tự tạo. Nếu trường cấm tiện ích hoặc thu thập tự động, không bật. **Đã thử trên Chrome với tài khoản thật** cho Teams (chat cá nhân), FAMI Thi LT và chuông eHUST. Outlook nhận một thư, gộp lần nhập lại và nhận riêng phần bôi đen. Messenger nhận một tin đang hiện và một tin khi cuộn trong cùng nhóm, sau đó dừng theo dõi thành công. Chưa thử tin vừa được gửi đến nhóm trong lúc theo dõi trên tài khoản thật. Bộ thử dùng giao diện mô phỏng và cấp quyền cho trang giả lập trong bản sao tạm. Trên Teams, bản thật chỉ xin quyền tạm thời khi bạn bấm tiện ích. Trên Radar, tiện ích tự kết nối với trang cục bộ ở đúng địa chỉ bên dưới.
 
 1. Trong Chrome, mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển** → **Tải tiện ích đã giải nén** (Load unpacked) → chọn thư mục [extension](extension) chứa manifest.json. Ghim Deadline Radar.
 2. Cùng hồ sơ Chrome, mở đúng một tab [Radar trên máy](http://127.0.0.1:3000/) sau khi cài. Nếu đã mở, tải lại. Chọn hồ sơ mẫu 162345 và đặt lại ví dụ trước khi kết nối.
